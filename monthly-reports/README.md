@@ -28,4 +28,5 @@
 | 202610_monthly_mkt_report.html | 2026年10月市场报告 | [打开](https://jingruyi.github.io/my-reports/monthly-reports/202610_monthly_mkt_report.html) |
 | 202610_monthly_out-game_report.html | 2026年10月CP社区报告 | [打开](https://jingruyi.github.io/my-reports/monthly-reports/202610_monthly_out-game_report.html) |
 | 202610_monthly_report.html | 2026年10月竞品报告 | [打开](https://jingruyi.github.io/my-reports/monthly-reports/202610_monthly_report.html) |
+| 202611_monthly_out-game_report.html | 2026年11月CP社区报告 | [打开](https://jingruyi.github.io/my-reports/monthly-reports/202611_monthly_out-game_report.html) |
 | monthly_report_data_mar2026.html | 竞品报告 | [打开](https://jingruyi.github.io/my-reports/monthly-reports/monthly_report_data_mar2026.html) |
