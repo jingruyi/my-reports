@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.11 CP Out-Game Monthly Review · KR / CN</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg:#ffffff; --surface:#fff; --surface2:#f7f8fa; --border:#e4e7ed;
+  --text:#1c1f2e; --text-dim:#6b7280; --text-muted:#9ca3af;
+  --primary:#1d5fa8; --primary-light:#dbeafe;
+  --positive:#15803d; --positive-bg:#f0fdf4; --positive-border:#86efac;
+  --negative:#b91c1c; --negative-bg:#fef2f2; --negative-border:#fca5a5;
+  --orange:#c2410c; --orange-bg:#fff7ed;
+  --purple:#6d28d9; --purple-bg:#f5f3ff;
+  --teal:#0e7490; --teal-bg:#ecfeff;
+  --pink:#be185d; --pink-bg:#fdf2f8;
+  --radius:12px; --shadow:0 1px 3px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.05);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Microsoft YaHei","微软雅黑","PingFang SC","DM Sans","Malgun Gothic",sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.65;padding:32px 28px 60px;width:100%;box-sizing:border-box;margin:0 auto;}
+
+/* ── Language Toggle ──────────────────────────────────────────── */
+.lang-toggle{position:fixed;top:20px;right:24px;display:flex;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.12);z-index:999;border:1.5px solid #e4e7ed;}
+.lang-toggle button{padding:7px 16px;font-size:13px;font-weight:700;border:none;cursor:pointer;transition:all 0.15s;font-family:inherit;}
+#btn-kr{background:#1d5fa8;color:#fff;}
+#btn-cn{background:#fff;color:#9ca3af;}
+body.lang-cn #btn-kr{background:#fff;color:#9ca3af;}
+body.lang-cn #btn-cn{background:#1d5fa8;color:#fff;}
+.txt-cn{display:none;}
+body.lang-cn .txt-kr{display:none;}
+body.lang-cn .txt-cn{display:inline;}
+.blk-cn{display:none;}
+body.lang-cn .blk-kr{display:none;}
+body.lang-cn .blk-cn{display:block;}
+
+/* ── Header ───────────────────────────────────────────────────── */
+.report-header{background:linear-gradient(135deg,#1c3a6e 0%,#1d5fa8 55%,#2980d4 100%);border-radius:var(--radius);padding:28px 32px 24px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden;}
+.report-header::before{content:'';position:absolute;top:-40px;right:-40px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.report-header::after{content:'';position:absolute;bottom:-60px;left:30%;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;position:relative;}
+.header-game{font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-bottom:6px;}
+.header-title{font-family:"DM Serif Display",serif;font-size:28px;font-weight:400;line-height:1.2;color:#fff;margin-bottom:4px;}
+.header-sub{font-size:14px;color:rgba(255,255,255,0.75);font-weight:300;}
+.header-badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:8px;padding:8px 16px;text-align:center;flex-shrink:0;}
+.header-badge-label{font-size:11px;color:rgba(255,255,255,0.6);letter-spacing:0.05em;}
+.header-badge-value{font-size:20px;font-weight:700;color:#fff;margin-top:2px;}
+.header-meta{display:flex;gap:24px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.15);position:relative;flex-wrap:wrap;}
+.meta-item{display:flex;align-items:center;gap:6px;}
+.meta-label{font-size:12px;color:rgba(255,255,255,0.55);}
+.meta-value{font-size:13px;color:rgba(255,255,255,0.9);font-weight:500;}
+
+/* ── Section Titles ───────────────────────────────────────────── */
+.section-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--text);margin:28px 0 14px;}
+.section-title .icon{width:30px;height:30px;border-radius:8px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.section-line{flex:1;height:1px;background:var(--border);}
+
+/* ── Summary Cards ────────────────────────────────────────────── */
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:8px;}
+.summary-card{background:var(--surface);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);border-top:3px solid;}
+.summary-card.trend{border-color:var(--primary);}
+.summary-card.strategy{border-color:var(--positive);}
+.summary-card-title{font-size:15px;font-weight:700;letter-spacing:0.01em;color:var(--text);margin-bottom:12px;}
+.summary-card p,.summary-card li{font-size:13px;color:var(--text);line-height:1.75;}
+.summary-card ul{padding-left:18px;}
+.summary-card li{margin-bottom:6px;}
+.highlight{font-weight:700;color:var(--primary);}
+
+/* ── Info Table ───────────────────────────────────────────────── */
+.info-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px;box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden;}
+.info-table th{background:var(--surface2);color:var(--text-dim);font-weight:600;font-size:12px;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);width:160px;}
+.info-table td{padding:10px 14px;border-bottom:1px solid #f3f4f6;vertical-align:top;color:var(--text);}
+.info-table tr:last-child th,.info-table tr:last-child td{border-bottom:none;}
+
+/* ── Event Tables ─────────────────────────────────────────────── */
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px;}
+.event-table{width:100%;border-collapse:collapse;font-size:13px;}
+.event-table th{background:var(--surface2);color:var(--text-dim);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;padding:11px 16px;text-align:left;border-bottom:1px solid var(--border);}
+.event-table td{padding:12px 16px;border-bottom:1px solid #f3f4f6;vertical-align:top;color:var(--text);line-height:1.65;font-size:13px;}
+.event-table tr:last-child td{border-bottom:none;}
+.event-table tr:hover td{background:#fafbfc;}
+.td-date{white-space:nowrap;color:var(--text-dim);font-size:12px;min-width:130px;}
+.td-link a{color:var(--primary);text-decoration:none;font-weight:500;font-size:12px;display:inline-block;margin:2px 0;}
+.td-link a:hover{text-decoration:underline;}
+.td-effect{font-size:12.5px;color:var(--text-dim);line-height:1.6;}
+.td-type{width:108px;vertical-align:top;}
+.td-content{min-width:220px;}
+.td-location{min-width:80px;white-space:nowrap;color:var(--text-dim);font-size:12.5px;}
+.topic-link{display:inline;color:var(--primary);font-size:inherit;text-decoration:none;font-weight:600;}
+.topic-link:hover{text-decoration:underline;}
+.effect-num{color:#dc2626;font-weight:700;}
+.b-commerce{background:var(--orange-bg);color:var(--orange);}
+.b-event{background:var(--teal-bg);color:var(--teal);}
+.b-esports{background:#ede9fe;color:#5b21b6;}
+.b-ugc{background:var(--purple-bg);color:var(--purple);}
+.b-welfare{background:#f0fdf4;color:#166534;}
+.b-music{background:#eef2ff;color:#4338ca;}
+.b-merch{background:var(--pink-bg);color:var(--pink);}
+.b-seasonal{background:#ecfdf5;color:#065f46;}
+.b-collab-c{background:#fdf4ff;color:#7e22ce;}
+
+/* ── Badge ─────────────────────────────────────────────────────── */
+.badge{display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap;}
+.b-version{background:var(--primary-light);color:var(--primary);}
+.b-collab{background:var(--purple-bg);color:var(--purple);}
+.b-live{background:#fdf4ff;color:#7e22ce;}
+.b-offline{background:#f0fdf4;color:#166534;}
+.b-online{background:#dbeafe;color:#1e40af;}
+.b-brand{background:var(--orange-bg);color:var(--orange);}
+.b-celeb{background:var(--pink-bg);color:var(--pink);}
+
+/* ── Trend image placeholder ───────────────────────────────────── */
+.img-placeholder{background:var(--surface2);border:1px dashed var(--border);border-radius:8px;height:160px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:12px;text-align:center;line-height:1.5;}
+.trend-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+.trend-label{font-size:12px;font-weight:600;color:var(--text-dim);margin-bottom:6px;text-align:center;}
+
+/* ── Section divider ───────────────────────────────────────────── */
+.section-div{border:none;border-top:1px solid var(--border);margin:6px 0 14px;}
+
+/* ── Sub section ───────────────────────────────────────────────── */
+.sub-section{font-size:14px;font-weight:700;color:var(--text);margin:18px 0 10px;display:flex;align-items:center;gap:8px;}
+.sub-section::before{content:'';display:inline-block;width:4px;height:16px;background:var(--primary);border-radius:2px;}
+
+/* ── Calendar ──────────────────────────────────────────────────── */
+.calendar-section{margin-top:30px;}
+.cal-cur{background:#dbeafe !important;color:#1d5fa8 !important;font-weight:700;}
+
+.cal-table{width:100%;border-collapse:collapse;font-size:11.5px;box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden;}
+.cal-table th{background:var(--primary);color:#fff;font-weight:600;padding:9px 10px;text-align:center;border-right:1px solid rgba(255,255,255,0.2);}
+.cal-table th:last-child{border-right:none;}
+.cal-table td{padding:8px 10px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);vertical-align:top;color:var(--text);font-size:11px;line-height:1.5;}
+.cal-table td:last-child{border-right:none;}
+.cal-table tr:last-child td{border-bottom:none;}
+.cal-table tr:nth-child(even) td{background:var(--surface2);}
+.cal-row-label{background:var(--surface2)!important;font-weight:700;color:var(--text-dim);text-align:center;white-space:nowrap;}
+
+/* ── Footnote ──────────────────────────────────────────────────── */
+.footnote{font-size:11.5px;color:var(--text-dim);line-height:1.8;margin-top:16px;padding:14px 16px;background:var(--surface2);border-radius:8px;border-left:3px solid var(--border);}
+.report-footer{text-align:center;margin-top:36px;font-size:12px;color:var(--text-muted);}
+
+/* ── Charts ────────────────────────────────────────────────────── */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px;}
+.chart-card{
+  background:#ffffff;
+  border:1px solid #dde2ea;
+  border-radius:16px;
+  padding:20px 24px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,0.07);
+}
+.chart-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,#1d5fa8,transparent);
+  opacity:0.6;
+}
+.chart-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+.chart-card-title{font-size:13px;font-weight:700;color:#374151;letter-spacing:0.04em;}
+.chart-card-sub{font-size:11px;color:#9ca3af;margin-top:3px;}
+/* Legend */
+.clegend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.clegend-item{display:flex;align-items:center;gap:6px;cursor:pointer;opacity:1;transition:opacity 0.2s;user-select:none;}
+.clegend-item.dimmed{opacity:0.28;}
+.clegend-line{width:20px;height:3px;border-radius:2px;flex-shrink:0;}
+.clegend-label{font-size:12px;font-weight:600;color:#374151;}
+/* Chart wrapper + hover panel */
+.chart-wrapper{position:relative;height:280px;}
+.hover-panel{
+  position:absolute;top:0;right:0;
+  background:#ffffff;border:1px solid #dde2ea;border-radius:10px;
+  padding:11px 13px;min-width:180px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.12);
+  opacity:0;transition:opacity 0.18s;pointer-events:none;z-index:50;
+}
+.hover-panel.visible{opacity:1;}
+.hover-date{font-size:11px;color:#6b7280;margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid #e5e7eb;letter-spacing:0.04em;}
+.hover-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0;}
+.hover-game{display:flex;align-items:center;gap:6px;font-size:11px;color:#6b7280;}
+.hover-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.hover-val{font-size:12px;color:#111827;font-weight:600;}
+/* Stat strip — Image-2 style cards */
+.stat-strip{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.stat-card2{background:#ffffff;border:1px solid #e4e7ed;border-radius:10px;padding:11px 16px;min-width:110px;flex:1;}
+.sc2-header{display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+.sc2-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.sc2-label{font-size:11px;font-weight:600;color:#6b7280;letter-spacing:0.02em;font-family:"Microsoft YaHei","微软雅黑",sans-serif;}
+.sc2-main{display:flex;align-items:baseline;gap:3px;margin-bottom:1px;}
+.sc2-rank{font-size:26px;font-weight:800;color:#111827;line-height:1;}
+.sc2-unit{font-size:13px;font-weight:600;color:#374151;}
+.sc2-badge{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;margin-left:4px;}
+.sc2-badge.up{color:#ef4444;background:rgba(239,68,68,0.1);}
+.sc2-badge.down{color:#3b82f6;background:rgba(59,130,246,0.1);}
+.sc2-badge.flat{color:#9ca3af;background:#f3f4f6;}
+.sc2-sub{font-size:10px;color:#9ca3af;margin-bottom:5px;}
+.sc2-best{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#374151;padding-top:5px;border-top:1px solid #e4e7ed;}
+.sc2-star{font-size:13px;color:#f59e0b;line-height:1;font-style:normal;}
+.sc2-bdate{font-size:10px;color:#9ca3af;margin-left:2px;font-weight:400;}
+canvas{display:block;width:100%!important;}
+@media(max-width:700px){.charts-grid{grid-template-columns:1fr;}.chart-wrapper{height:220px;}}
+
+/* ── Key-number chips in summary ─────────────────────────────── */
+.plat-tag{display:inline-block;background:#f1f5f9;color:#64748b;font-size:11px;font-weight:600;padding:1px 7px;border-radius:4px;margin:0 2px 0 0;white-space:nowrap;letter-spacing:0.01em;}
+.evt-mark{display:inline;background:#fef3c7;color:#92400e;padding:1px 5px;
+border-radius:3px;font-weight:600;font-size:12.5px;}
+.num-chip{display:inline-block;font-weight:700;font-size:12px;padding:1px 7px;border-radius:5px;line-height:1.6;white-space:nowrap;}
+.num-chip.blue{background:#dbeafe;color:#1d5fa8;}
+.num-chip.red{background:#fee2e2;color:#dc2626;}
+.num-chip.green{background:#d1fae5;color:#065f46;}
+.summary-card li{margin-bottom:8px;font-size:13px;line-height:1.75;}
+.summary-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.summary-kv{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-dim);}
+.summary-kv .lbl{font-weight:600;color:var(--text);}
+/* ── Lightbox ──────────────────────────────────────────────────── */
+.lb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out;}
+.lb-overlay.open{display:flex;}
+.lb-overlay img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,0.5);}
+.lb-close{position:fixed;top:20px;right:28px;font-size:32px;color:#fff;cursor:pointer;line-height:1;opacity:0.8;}
+.lb-close:hover{opacity:1;}
+
+@media(max-width:700px){
+  .summary-grid{grid-template-columns:1fr;}
+  .trend-grid{grid-template-columns:1fr;}
+  body{padding:20px 14px 48px;}
+  .event-table th,.event-table td{padding:8px 12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── Language Toggle ─────────────────────────────────────────── -->
+<div class="lang-toggle">
+  <button id="btn-kr" onclick="setLang('kr')">KR</button>
+  <button id="btn-cn" onclick="setLang('cn')">CN</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════════════════════════ -->
+<div class="report-header">
+  <div class="header-top">
+    <div>
+      <div class="header-game">화평정영 PUBG Mobile · PUBGM Operations &amp; Coordination Team</div>
+      <div class="header-title">
+        <span class="txt-kr">CP Out-Game Monthly Review</span>
+        <span class="txt-cn">CP Out-Game Monthly Review</span>
+      </div>
+      <div class="header-sub">
+        <span class="txt-kr">2026년 11월　|　2026.11.01 — 2026.11.30</span>
+        <span class="txt-cn">2026年 11月　|　2026.11.01 — 2026.11.30</span>
+      </div>
+    </div>
+    <div class="header-badge">
+      <div class="header-badge-label">PERIOD</div>
+      <div class="header-badge-value">2026.11</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="meta-item">
+      <span class="meta-label">📋 <span class="txt-kr">담당팀</span><span class="txt-cn">负责团队</span></span>
+      <span class="meta-value">PUBGM Operation &amp; Coordination Team</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">👤 <span class="txt-kr">담당자</span><span class="txt-cn">负责人</span></span>
+      <span class="meta-value">Ru Yi Jing (经如一)</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">📅 <span class="txt-kr">조사 기간</span><span class="txt-cn">调查期间</span></span>
+      <span class="meta-value">2026.11.01 ~ 2026.11.30</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">📡 <span class="txt-kr">홍보 플랫폼</span><span class="txt-cn">调查平台</span></span>
+      <span class="meta-value"><span class="txt-kr">화평캠프, 웨이보, 틱톡, 샤오홍슈, Kwai, Bilibili 등</span><span class="txt-cn">和平营地、weibo、抖音、小红书、快手、Bilibili等</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SUMMARY
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-title">
+  <div class="icon">📊</div>
+  <span class="txt-kr">Summary</span>
+  <span class="txt-cn">Summary</span>
+  <div class="section-line"></div>
+</div>
+
+<!-- KR Summary -->
+<div class="blk-kr">
+  <div class="summary-grid">
+    <div class="summary-card trend">
+      <div class="summary-card-title">📈 인기도 상승 시점</div>
+      <ul>
+        <li><span class="highlight">iOS 랭킹:</span> 11월 iOS 다운로드 순위는 평균 <span class="num-chip blue">4위(10월 대비 2계단 상승)</span>, 매출 순위는 평균 <span class="num-chip blue">5위(10월 대비 1계단 하락)</span>. <span class="evt-mark">11월 14일 SS42 시즌 수첩과 스파이더맨 2차 콜라보 출시</span> 시점에 당월 최고점 기록</li>
+        <li><span class="highlight">위챗/바이두 지수:</span> 바이두 지수는 <span class="evt-mark">11월 14일 SS42 시즌 및 스파이더맨 2차 콜라보 출시</span> 시점에 월간 최고치인 2.34만 기록. 위챗 지수는 <span class="evt-mark">11월 28일 대학 이스포츠 파티와 스킨 재출시 투표</span> 기간에 월간 최고치인 <span class="num-chip red">2.58억</span> 기록. 월평균은 위챗 지수 <span class="num-chip blue">1.91억</span>(10월 대비 3.4% 하락), 바이두 지수 <span class="num-chip blue">1.42만</span>(10월 대비 12.1% 하락)</li>
+      </ul>
+    </div>
+    <div class="summary-card strategy">
+      <div class="summary-card-title">🎯 마케팅 동향</div>
+      <ul>
+        <li><strong>버전 홍보:</strong> <strong>겨울 버전 ‘겨울 설전’ 단계적 홍보</strong>. 중순 11월 14일 출시한 스파이더맨 2차 콜라보 함께 홍보, 하순 11월 20일 출시한 ‘네온 비트’ 시리즈 세트 홍보 및 글로벌 파이널 예고.<br>
+          &nbsp;&nbsp;📌 <span class="topic-link">#CP겨울설전#</span> 조회수 <span class="num-chip red">1,884.9만</span> · <span class="topic-link">#CP스파이더맨브랜드뉴데이콜라보#</span> 468만 · <span class="topic-link">#CP네온비트#</span> 22만</li>
+        <li><strong>유료화:</strong> 시즌 업데이트와 테마 상품 출시를 중심으로 인게임 유료화 <span class="num-chip blue">3건</span>（SS42 시즌 수첩/스파이더맨 2차 콜라보 패키지/‘네온 비트’ 시리즈 세트） ｜ <span class="topic-link">#CP스파이더맨브랜드뉴데이콜라보#</span> 조회수 468만</li>
+        <li><strong>Seasonal Marketing:</strong> 입동 및 겨울 테마 커뮤니티 이벤트와 크리에이터 공모전, 겨울 테마에 대한 관심과 커뮤니티 참여 유지</li>
+        <li><strong>콜라보:</strong> <span class="num-chip blue">1건</span>（스파이더맨 2차 콜라보） ｜ 관련 해시태그 조회수 468만</li>
+        <li><strong>IP 파생:</strong> <span style="background:#e2e8f0;color:#475569;font-size:11px;padding:1px 7px;border-radius:4px;font-weight:600;display:inline-block;white-space:nowrap">온라인</span> PEL 선수 콘텐츠 공모·추억 콘텐츠（<span class="topic-link">#CP대추억시대#</span> 누적 조회수 285.7만） ｜ <span style="background:#e2e8f0;color:#475569;font-size:11px;padding:1px 7px;border-radius:4px;font-weight:600;display:inline-block;white-space:nowrap">오프라인</span> 대학 이스포츠 파티（<span class="topic-link">#CP대학이스포츠파티#</span> 누적 조회수 450.7만）</li>
+        <li><strong>라이브:</strong> PEL 대회·글로벌 파이널 시청 이벤트·아러타이 빙설 테마 라이브 ｜ <span class="topic-link">#2026CP글로벌파이널#</span> 조회수 <span class="num-chip red">6,059.8만</span> · <span class="topic-link">#CP빙설아러타이#</span> 조회수 <span class="num-chip red">1,149.7만</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CN Summary -->
+<div class="blk-cn">
+  <div class="summary-grid">
+    <div class="summary-card trend">
+      <div class="summary-card-title">📈 热度较高时间点</div>
+      <ul>
+        <li><span class="highlight">iOS排名:</span> 11月，iOS下载榜平均排名第<span class="num-chip blue">4位（*较10月上升2位）</span>；iOS畅销榜平均排名第<span class="num-chip blue">5位（*较10月下降1位）</span>，在<span class="evt-mark">11月14日SS42赛季手册及蜘蛛侠二期联动上线</span>时达到本月peak</li>
+        <li><span class="highlight">微信/百度指数:</span> 百度指数在<span class="evt-mark">11月14日SS42赛季与蜘蛛侠二期联动上线</span>期间达到月内峰值2.34万；微信指数在<span class="evt-mark">11月28日高校电竞派对、皮肤返场票选</span>期间达到月内峰值<span class="num-chip red">2.58亿</span>。微信指数月均 <span class="num-chip blue">1.91亿</span>（较10月下降3.4%），百度指数月均 <span class="num-chip blue">1.42万</span>（较10月下降12.1%）</li>
+      </ul>
+    </div>
+    <div class="summary-card strategy">
+      <div class="summary-card-title">🎯 市场动态</div>
+      <ul>
+        <li><strong>版本宣推:</strong> <strong>围绕“雪战冬日”冬季版本分阶段推进</strong>；月中同步宣推11月14日上线的蜘蛛侠二期联动，下旬宣推11月20日上线的「霓虹潮音」系列套装，并预热全球总决赛.<br>
+          &nbsp;&nbsp;📌 <span class="topic-link">#和平精英雪战冬日#</span> 阅读量<span class="num-chip red">1884.9w</span> · <span class="topic-link">#和平精英蜘蛛侠崭新之日联动#</span> 468w · <span class="topic-link">#和平精英霓虹潮音#</span> 22w</li>
+        <li><strong>商业化:</strong> 围绕赛季更新与主题商品推出，游戏内商业化 <span class="num-chip blue">3次</span>（SS42赛季手册/蜘蛛侠二期联动礼盒/「霓虹潮音」系列套装） ｜ <span class="topic-link">#和平精英蜘蛛侠崭新之日联动#</span> 阅读量468w</li>
+        <li><strong>Seasonal Marketing:</strong> 立冬和冬季主题社群互动与创作者征稿，延续冬季主题热度、提升社群参与</li>
+        <li><strong>合作联动:</strong> <span class="num-chip blue">1项</span>（蜘蛛侠二期联动） ｜ 相关话题阅读量468w</li>
+        <li><strong>IP衍生:</strong> <span style="background:#e2e8f0;color:#475569;font-size:11px;padding:1px 7px;border-radius:4px;font-weight:600;display:inline-block;white-space:nowrap">线上</span> PEL选手内容征集与怀旧内容（<span class="topic-link">#和平精英大回忆时代#</span> 累计阅读量285.7w） ｜ <span style="background:#e2e8f0;color:#475569;font-size:11px;padding:1px 7px;border-radius:4px;font-weight:600;display:inline-block;white-space:nowrap">线下</span> 高校电竞派对（<span class="topic-link">#和平精英高校电竞派对#</span> 累计阅读量450.7w）</li>
+        <li><strong>直播活动:</strong> PEL赛事、全球总决赛观赛传播及阿勒泰冰雪主题直播 ｜ <span class="topic-link">#2026和平精英全球总决赛#</span> 阅读量<span class="num-chip red">6059.8w</span> · <span class="topic-link">#和平精英冰雪阿勒泰#</span> 阅读量<span class="num-chip red">1149.7w</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     TREND
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-title">
+  <div class="icon">📈</div>
+  <span class="txt-kr">트렌드 추이</span>
+  <span class="txt-cn">热度趋势</span>
+  <div class="section-line"></div>
+</div>
+
+<div class="charts-grid">
+
+  <!-- ── iOS Ranking Chart ── -->
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-card-title">
+          <span class="txt-kr">🏆 iOS 게임 순위 추세</span>
+          <span class="txt-cn">🏆 iOS 游戏排名趋势</span>
+        </div>
+        <div class="chart-card-sub">CN App Store · Games · 2026.11 · Sensor Tower</div>
+      </div>
+    </div>
+    <!-- Image-2 style stat cards -->
+    <div class="stat-strip">
+      <div class="stat-card2">
+        <div class="sc2-header"><span class="sc2-dot" style="background:#1d5fa8"></span><span class="sc2-label"><span class="txt-kr">다운로드 랭킹</span><span class="txt-cn">下载榜</span></span></div>
+        <div class="sc2-main">
+          <span class="sc2-rank" id="iosAvgFree">—</span>
+          <span class="sc2-unit"><span class="txt-kr">위</span><span class="txt-cn">位</span></span>
+          <span class="sc2-badge" id="iosFreeBadge"></span>
+        </div>
+        <div class="sc2-sub"><span class="txt-kr">2026.11 · 월평균</span><span class="txt-cn">2026.11 · 月均</span></div>
+        <div class="sc2-best"><span class="sc2-star">★</span><span id="iosBestFree">—</span><span class="sc2-bdate" id="iosBestFreeDate"></span></div>
+      </div>
+      <div class="stat-card2">
+        <div class="sc2-header"><span class="sc2-dot" style="background:#d97706"></span><span class="sc2-label"><span class="txt-kr">인기 랭킹</span><span class="txt-cn">畅销榜</span></span></div>
+        <div class="sc2-main">
+          <span class="sc2-rank" id="iosAvgGross">—</span>
+          <span class="sc2-unit"><span class="txt-kr">위</span><span class="txt-cn">位</span></span>
+          <span class="sc2-badge" id="iosGrossBadge"></span>
+        </div>
+        <div class="sc2-sub"><span class="txt-kr">2026.11 · 월평균</span><span class="txt-cn">2026.11 · 月均</span></div>
+        <div class="sc2-best"><span class="sc2-star">★</span><span id="iosBestGross">—</span><span class="sc2-bdate" id="iosBestGrossDate"></span></div>
+      </div>
+    </div>
+    <div class="clegend" id="iosLegend"></div>
+    <div class="chart-wrapper" onmouseleave="hidePanel('iosHover')">
+      <canvas id="chartIOS"></canvas>
+      <div class="hover-panel" id="iosHover">
+        <div class="hover-date" id="iosHoverDate">—</div>
+        <div id="iosHoverRows"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Heat Index Chart ── -->
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-card-title">
+          <span class="txt-kr">🔥 플랫폼 인기도 지수</span>
+          <span class="txt-cn">🔥 平台热度指数</span>
+        </div>
+        <div class="chart-card-sub"><span class="txt-kr">wechat · baidu · 귀일화지수(각 피크값=100%) · 2026.11</span><span class="txt-cn">微信 · 百度 · 归一化指数(各自峰值=100%) · 2026.11</span></div>
+      </div>
+    </div>
+    <div class="stat-strip">
+      
+      <div class="stat-card2">
+        <div class="sc2-header"><span class="sc2-dot" style="background:#16a34a"></span><span class="sc2-label"><span class="txt-kr">wechat 지수</span><span class="txt-cn">微信指数</span></span></div>
+        <div class="sc2-main"><span class="sc2-rank" id="wxPeak">—</span></div>
+        <div class="sc2-sub"><span class="txt-kr">피크 원시값</span><span class="txt-cn">峰值原始数据</span></div>
+        <div class="sc2-best"><span class="sc2-star">★</span><span id="wxPeakDate">—</span></div>
+      </div>
+      <div class="stat-card2">
+        <div class="sc2-header"><span class="sc2-dot" style="background:#2563eb"></span><span class="sc2-label"><span class="txt-kr">baidu 지수</span><span class="txt-cn">百度指数</span></span></div>
+        <div class="sc2-main"><span class="sc2-rank" id="bdPeak">—</span></div>
+        <div class="sc2-sub"><span class="txt-kr">피크 원시값</span><span class="txt-cn">峰值原始数据</span></div>
+        <div class="sc2-best"><span class="sc2-star">★</span><span id="bdPeakDate">—</span></div>
+      </div>
+    </div>
+    <div class="clegend" id="heatLegend"></div>
+    <div class="chart-wrapper" onmouseleave="hidePanel('heatHover')">
+      <canvas id="chartHeat"></canvas>
+      <div class="hover-panel" id="heatHover">
+        <div class="hover-date" id="heatHoverDate">—</div>
+        <div id="heatHoverRows"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     1. VERSION PROMO
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-title">
+  <div class="icon">📣</div>
+  <span class="txt-kr">1. 버전 홍보</span>
+  <span class="txt-cn">1. 版本宣推</span>
+  <div class="section-line"></div>
+</div>
+<!-- KR -->
+<div class="blk-kr">
+<p style="font-size:13px;color:var(--text-dim);line-height:1.75;margin-bottom:6px;">주요 홍보 플랫폼: 화평캠프, 웨이보, 틱톡, 샤오홍슈, Kwai, Bilibili, Douyu, Huya 등</p><p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:14px;">11월에는 겨울 버전 ‘겨울 설전’을 단계적으로 홍보. 중순에는 11월 14일 출시한 스파이더맨 2차 콜라보를 함께 홍보하고, 하순에는 11월 20일 출시한 ‘네온 비트’ 시리즈 세트를 홍보하며 글로벌 파이널을 예고. 관련 해시태그 중 <span class="topic-link">#CP겨울설전#</span> 조회수 <span class="effect-num">1,884.9만</span>, <span class="topic-link">#CP스파이더맨브랜드뉴데이콜라보#</span> 조회수 468만, <span class="topic-link">#CP네온비트#</span> 조회수 22만 기록</p><div class="card"><table class="event-table"><thead><tr><th class="td-date">일자</th><th class="td-type">홍보 내용</th><th class="td-content">홍보 활동</th><th>효과 데이터</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">상순 2026.11.01~2026.11.10</td><td class="td-type"><span class="badge b-version">버전 티징</span><div style="font-weight:700;font-size:12px;margin-top:5px;color:#1e40af;background:#dbeafe;padding:3px 8px;border-radius:5px;display:inline-block;line-height:1.4">‘겨울 설전’ 버전 티징</div></td><td class="td-content">11월 11일 겨울 버전의 주요 콘텐츠를 소개. 신장 아러타이의 설경을 담은 테마 에란겔, 스노보드, 얼음늑대 썰매, 대형 보급 상자 및 초체대항 ‘시공매영’ 리메이크를 공개하고, 녹주기원 워크숍 모드 영상 공모전을 함께 시작</td><td class="td-effect"><span class="topic-link">#CP겨울설전#</span> 조회수 <span class="effect-num">1,884.9만</span></td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18936748.html" target="_blank">Link 1 ↗</a><br><a href="https://m.weibo.cn/status/5362712689248886" target="_blank">Link 2 ↗</a></td></tr><tr><td class="td-date">중순 2026.11.11~2026.11.19</td><td class="td-type"><span class="badge b-version">버전 출시+콜라보</span><div style="font-weight:700;font-size:12px;margin-top:5px;color:#1e40af;background:#dbeafe;padding:3px 8px;border-radius:5px;display:inline-block;line-height:1.4">겨울 버전 출시 및 모드 업데이트, 스파이더맨 2차 콜라보</div></td><td class="td-content">‘겨울 설전’ 버전 출시. 빙설 아러타이 테마 에란겔, 메트로 로얄 신규 버전 및 초체대항 업데이트를 선보임. 11월 10일 공식 채널에서 스파이더맨 2차 콜라보를 예고하고, 11월 14일 엘리트 전장에 콜라보 세트와 시리즈 아이템 출시</td><td class="td-effect"><span class="topic-link">#CP겨울설전#</span> 조회수 <span class="effect-num">1,884.9만</span><br><span class="topic-link">#CP빙설아러타이#</span> 조회수 <span class="effect-num">1,149.7만</span><br><span class="topic-link">#메트로로얄강철의울림#</span> 조회수 42.7만<br><span class="topic-link">#CP스파이더맨브랜드뉴데이콜라보#</span> 조회수 468만</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1135/0/3996/1.html" target="_blank">Link 1 ↗</a><br><a href="https://m.weibo.cn/status/5362712689248886" target="_blank">Link 2 ↗</a><br><a href="https://m.weibo.cn/2/detail/5363794805003579" target="_blank">Link 3 ↗</a></td></tr><tr><td class="td-date">하순 2026.11.20~2026.11.30</td><td class="td-type"><span class="badge b-version">겨울 테마+대회 티징</span><div style="font-weight:700;font-size:12px;margin-top:5px;color:#1e40af;background:#dbeafe;padding:3px 8px;border-radius:5px;display:inline-block;line-height:1.4">겨울 테마 이벤트 및 대회 티징</div></td><td class="td-content">‘겨울 설전’ 및 빙설 테마 크리에이터 이벤트를 이어가며 글로벌 파이널 시청 콘텐츠를 예고. 11월 23~25일 핫픽스와 화평캠프 ‘귀여운 스킨 추천 기획’ 2탄을 공개했으며, 11월 20일에는 ‘네온 비트’ 시리즈 세트 출시</td><td class="td-effect"><span class="topic-link">#2026CP글로벌파이널#</span> 조회수 <span class="effect-num">6,059.8만</span><br><span class="topic-link">#CP네온비트#</span> 조회수 22만(12월 2일 확인 시점 누적)</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18959424.html" target="_blank">Link 1 ↗</a><br><a href="https://gp.qq.com/gicp/news/1134/18962036.html" target="_blank">Link 2 ↗</a><br><a href="https://weibo.com/7095404909/RrYvF02qI" target="_blank">Link 3 ↗</a></td></tr></tbody></table></div>
+</div>
+<!-- CN -->
+<div class="blk-cn">
+<p style="font-size:13px;color:var(--text-dim);line-height:1.75;margin-bottom:6px;">宣推平台集中在和平营地、weibo、抖音、小红书、快手、Bilibili、斗鱼、虎牙等</p><p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:14px;">11月，版本宣推围绕“雪战冬日”冬季版本分阶段推进；月中同步宣推11月14日上线的蜘蛛侠二期联动，下旬宣推11月20日上线的「霓虹潮音」系列套装，并预热全球总决赛。其中 <span class="topic-link">#和平精英雪战冬日#</span> 阅读量<span class="effect-num">1884.9w</span>，<span class="topic-link">#和平精英蜘蛛侠崭新之日联动#</span> 阅读量468w，<span class="topic-link">#和平精英霓虹潮音#</span> 阅读量22w。</p><div class="card"><table class="event-table"><thead><tr><th class="td-date">日期</th><th class="td-type">宣推内容</th><th class="td-content">宣推活动</th><th>效果数据</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">上旬 2026.11.01~2026.11.10</td><td class="td-type"><span class="badge b-version">版本预热</span><div style="font-weight:700;font-size:12px;margin-top:5px;color:#1e40af;background:#dbeafe;padding:3px 8px;border-radius:5px;display:inline-block;line-height:1.4">“雪战冬日”版本预热</div></td><td class="td-content">介绍11月11日冬季版本内容，包括冰雪新疆·阿勒泰主题海岛、滑雪板、冰狼雪橇、巨大空投及超体对抗“时空魅影”重制；同步开启绿洲启元工坊玩法视频征稿。</td><td class="td-effect"><span class="topic-link">#和平精英雪战冬日#</span> 阅读量<span class="effect-num">1884.9w</span></td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18936748.html" target="_blank">Link 1 ↗</a><br><a href="https://m.weibo.cn/status/5362712689248886" target="_blank">Link 2 ↗</a></td></tr><tr><td class="td-date">中旬 2026.11.11~2026.11.19</td><td class="td-type"><span class="badge b-version">版本上线+联动</span><div style="font-weight:700;font-size:12px;margin-top:5px;color:#1e40af;background:#dbeafe;padding:3px 8px;border-radius:5px;display:inline-block;line-height:1.4">冬季版本上线及玩法更新+蜘蛛侠二期联动</div></td><td class="td-content">“雪战冬日”版本上线，涵盖冰雪阿勒泰主题海岛、地铁逃生新版本及超体对抗更新；11月10日官方预告蜘蛛侠二期联动，相关套装及系列道具于11月14日上线精英战场。</td><td class="td-effect"><span class="topic-link">#和平精英雪战冬日#</span> 阅读量<span class="effect-num">1884.9w</span><br><span class="topic-link">#和平精英冰雪阿勒泰#</span> 阅读量<span class="effect-num">1149.7w</span><br><span class="topic-link">#地铁逃生钢铁之鸣#</span> 阅读量42.7w<br><span class="topic-link">#和平精英蜘蛛侠崭新之日联动#</span> 阅读量468w</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1135/0/3996/1.html" target="_blank">Link 1 ↗</a><br><a href="https://m.weibo.cn/status/5362712689248886" target="_blank">Link 2 ↗</a><br><a href="https://m.weibo.cn/2/detail/5363794805003579" target="_blank">Link 3 ↗</a></td></tr><tr><td class="td-date">下旬 2026.11.20~2026.11.30</td><td class="td-type"><span class="badge b-version">冬日延续+赛事预热</span><div style="font-weight:700;font-size:12px;margin-top:5px;color:#1e40af;background:#dbeafe;padding:3px 8px;border-radius:5px;display:inline-block;line-height:1.4">冬日主题延续+赛事预热</div></td><td class="td-content">持续开展“雪战冬日”及冰雪主题创作者活动；预热全球总决赛观赛内容，发布11月23–25日热更及和平营地“萌趣皮肤种草企划”第二期；11月20日上线“霓虹潮音”系列套装。</td><td class="td-effect"><span class="topic-link">#2026和平精英全球总决赛#</span> 阅读量<span class="effect-num">6059.8w</span><br><span class="topic-link">#和平精英霓虹潮音#</span> 阅读量22w（截至12月2日核查时累计值）</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18959424.html" target="_blank">Link 1 ↗</a><br><a href="https://gp.qq.com/gicp/news/1134/18962036.html" target="_blank">Link 2 ↗</a><br><a href="https://weibo.com/7095404909/RrYvF02qI" target="_blank">Link 3 ↗</a></td></tr></tbody></table></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     2. COMMERCIALIZATION
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-title">
+  <div class="icon">💰</div>
+  <span class="txt-kr">2. 유료화</span>
+  <span class="txt-cn">2. 商业化</span>
+  <div class="section-line"></div>
+</div>
+<!-- KR -->
+<div class="blk-kr">
+<p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:14px;">11월에는 시즌 업데이트와 테마 상품 출시를 중심으로 인게임 유료화 3건 진행</p><div class="card"><table class="event-table"><thead><tr><th class="td-date">일자</th><th class="td-type">유료화 유형</th><th class="td-content">내용</th><th>효과</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.14</td><td class="td-type"><span class="badge b-version">시즌 수첩</span></td><td>시즌 업데이트와 함께 SS42 시즌 수첩 출시</td><td class="td-effect">—</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18950450.html" target="_blank">Link ↗</a></td></tr><tr><td class="td-date">2026.11.14~2027.01.22</td><td class="td-type"><span class="badge b-collab">스파이더맨 콜라보 패키지/엘리트 전장</span></td><td>CP × 《스파이더맨: 브랜드 뉴 데이》 2차 콜라보 세트와 시리즈 아이템을 엘리트 전장에 출시. 엘리트 조각으로 보물 상자 교환 가능</td><td class="td-effect"><span class="topic-link">#CP스파이더맨브랜드뉴데이콜라보#</span> 조회수 468만</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18951091.html" target="_blank">Link 1 ↗</a><br><a href="https://m.weibo.cn/status/5365215573314209" target="_blank">Link 2 ↗</a></td></tr><tr><td class="td-date">2026.11.20</td><td class="td-type"><span class="badge b-version">시리즈 세트/기원</span></td><td>신규 ‘네온 비트’ 시리즈 세트 출시. 12라운드에 걸친 선 연결 기원으로 전체 보상 획득 가능</td><td class="td-effect"><span class="topic-link">#CP네온비트#</span> 조회수 22만 기록</td><td class="td-link"><a href="https://weibo.com/7095404909/RrYvF02qI" target="_blank">Link ↗</a></td></tr></tbody></table></div>
+</div>
+<!-- CN -->
+<div class="blk-cn">
+<p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:14px;">11月，游戏内共进行了3次商业化，围绕赛季更新与主题商品推出。</p><div class="card"><table class="event-table"><thead><tr><th class="td-date">日期</th><th class="td-type">商业化类型</th><th class="td-content">内容</th><th>效果</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.14</td><td class="td-type"><span class="badge b-version">赛季手册</span></td><td>SS42赛季手册随赛季更新上线。</td><td class="td-effect">—</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18950450.html" target="_blank">Link ↗</a></td></tr><tr><td class="td-date">2026.11.14~2027.01.22</td><td class="td-type"><span class="badge b-collab">蜘蛛侠联动礼盒/精英战场</span></td><td>《和平精英》×《蜘蛛侠：崭新之日》二期联动套装及系列道具进入精英战场；珍宝礼盒可通过精英碎片兑换。</td><td class="td-effect"><span class="topic-link">#和平精英蜘蛛侠崭新之日联动#</span> 阅读量468w</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18951091.html" target="_blank">Link 1 ↗</a><br><a href="https://m.weibo.cn/status/5365215573314209" target="_blank">Link 2 ↗</a></td></tr><tr><td class="td-date">2026.11.20</td><td class="td-type"><span class="badge b-version">系列套装/祈愿</span></td><td>全新系列套装“霓虹潮音”上线，通过12轮连线祈愿获取全套奖励。</td><td class="td-effect"><span class="topic-link">#和平精英霓虹潮音#</span> 阅读量22w</td><td class="td-link"><a href="https://weibo.com/7095404909/RrYvF02qI" target="_blank">Link ↗</a></td></tr></tbody></table></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     3. SEASONAL MARKETING
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-title">
+  <div class="icon">🗓️</div>
+  <span>3. Seasonal Marketing</span>
+  <div class="section-line"></div>
+</div>
+<!-- KR -->
+<div class="blk-kr">
+<p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:12px;">11월에는 입동 및 겨울 테마에 맞춰 커뮤니티 이벤트와 크리에이터 공모전 진행. 이용자가 빙설 버전을 소재로 콘텐츠를 제작하고 경험을 공유하도록 유도해 겨울 테마에 대한 관심과 커뮤니티 참여를 이어감</p><div class="card"><table class="event-table"><thead><tr><th class="td-date">일자</th><th class="td-type">이벤트 테마</th><th class="td-content">이벤트 내용</th><th>효과</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.07</td><td class="td-type"><span class="badge b-seasonal">입동 커뮤니티 이벤트</span></td><td><span class="plat-tag">웨이보</span> ‘입동, 이제 겨울이 시작됐어요’ 절기 콘텐츠 게시. 이용자가 입동에 먹는 음식과 게임 속 장면을 공유하도록 참여 유도</td><td class="td-effect">—</td><td class="td-link"><a href="https://m.weibo.cn/status/5362557491348062" target="_blank">Link ↗</a></td></tr><tr><td class="td-date">2026.11.11~2026.11.30</td><td class="td-type"><span class="badge b-seasonal">겨울 설전/빙설 아러타이 테마 창작</span></td><td>화평캠프와 웨이보에서 겨울 테마 영상 공모전 진행. 테마 에란겔과 모드 플레이 영상, 버전 가이드 등 이용자 제작 콘텐츠 모집</td><td class="td-effect"><span class="topic-link">#CP겨울설전#</span> 조회수 <span class="effect-num">1,884.9만</span></td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18949615.html" target="_blank">Link 1 ↗</a><br><a href="https://weibo.com/7095404909/Rr0Wq5ufv" target="_blank">Link 2 ↗</a></td></tr><tr><td class="td-date">2026.11.20~2026.11.22</td><td class="td-type"><span class="badge b-seasonal">겨울 커뮤니티 이벤트</span></td><td>11월 20일 아러타이 겨울 사진 공유 추첨 이벤트 진행. 11월 22일에는 절기 ‘소설’을 맞아 경품 이벤트 진행</td><td class="td-effect">—</td><td class="td-link"><a href="https://weibo.com/7095404909/Rsfx35xeJ" target="_blank">Link 1 ↗</a><br><a href="https://weibo.com/7095404909/RswOCzRjO" target="_blank">Link 2 ↗</a></td></tr></tbody></table></div>
+</div>
+<!-- CN -->
+<div class="blk-cn">
+<p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:12px;">11月，围绕立冬和冬季主题开展社群互动与创作者征稿，鼓励玩家围绕冰雪版本内容进行创作与交流，以延续冬季主题热度、提升社群参与。</p><div class="card"><table class="event-table"><thead><tr><th class="td-date">日期</th><th class="td-type">活动主题</th><th class="td-content">活动内容</th><th>效果</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.07</td><td class="td-type"><span class="badge b-seasonal">立冬社群互动</span></td><td><span class="plat-tag">weibo</span> 围绕“立冬，冬天正式上岗啦”发布节气内容，引导玩家分享立冬饮食及游戏场景。</td><td class="td-effect">—</td><td class="td-link"><a href="https://m.weibo.cn/status/5362557491348062" target="_blank">Link ↗</a></td></tr><tr><td class="td-date">2026.11.11~2026.11.30</td><td class="td-type"><span class="badge b-seasonal">雪战冬日/冰雪阿勒泰主题创作</span></td><td>在和平营地及微博开展冬季主题视频征稿，征集主题海岛、玩法及版本教学等玩家内容。</td><td class="td-effect"><span class="topic-link">#和平精英雪战冬日#</span> 阅读量<span class="effect-num">1884.9w</span></td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18949615.html" target="_blank">Link 1 ↗</a><br><a href="https://weibo.com/7095404909/Rr0Wq5ufv" target="_blank">Link 2 ↗</a></td></tr><tr><td class="td-date">2026.11.20~2026.11.22</td><td class="td-type"><span class="badge b-seasonal">冬日社群互动</span></td><td>11月20日发起阿勒泰冬日照片互动抽奖，11月22日围绕“小雪”节气开展有奖互动。</td><td class="td-effect">—</td><td class="td-link"><a href="https://weibo.com/7095404909/Rsfx35xeJ" target="_blank">Link 1 ↗</a><br><a href="https://weibo.com/7095404909/RswOCzRjO" target="_blank">Link 2 ↗</a></td></tr></tbody></table></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     4. COLLABORATION
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-title">
+  <div class="icon">🤝</div>
+  <span class="txt-kr">4. 콜라보</span>
+  <span class="txt-cn">4. 合作联动</span>
+  <div class="section-line"></div>
+</div>
+<!-- KR -->
+<div class="blk-kr">
+<p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:14px;">11월에는 스파이더맨 IP 콜라보 1건 진행. 관련 해시태그 조회수 468만을 기록하며 유명 IP를 활용해 이벤트를 알리고 이용자의 관심을 모음</p><div class="card"><table class="event-table"><thead><tr><th class="td-date">일자</th><th class="td-type">콜라보 유형</th><th class="td-content">콜라보 내용</th><th>효과</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.14</td><td class="td-type"><span class="badge b-event">IP 콜라보/인게임·아웃게임 협업</span></td><td>CP × 《스파이더맨: 브랜드 뉴 데이》 2차 콜라보로 테마 패키지 및 시리즈 외형 출시</td><td class="td-effect"><span class="topic-link">#CP스파이더맨브랜드뉴데이콜라보#</span> 조회수 468만</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18951091.html" target="_blank">Link 1 ↗</a><br><a href="https://m.weibo.cn/status/5365215573314209" target="_blank">Link 2 ↗</a></td></tr></tbody></table></div>
+</div>
+<!-- CN -->
+<div class="blk-cn">
+<p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:14px;">11月，共进行了1项合作，围绕蜘蛛侠开展IP联动，相关话题阅读量达468w，借助知名IP扩大活动传播与玩家关注。</p><div class="card"><table class="event-table"><thead><tr><th class="td-date">日期</th><th class="td-type">合作类型</th><th class="td-content">合作内容</th><th>效果</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.14</td><td class="td-type"><span class="badge b-event">IP联动/游戏内外合作</span></td><td>《和平精英》×《蜘蛛侠：崭新之日》二期联动上线，推出主题礼盒及系列外观。</td><td class="td-effect"><span class="topic-link">#和平精英蜘蛛侠崭新之日联动#</span> 阅读量468w</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18951091.html" target="_blank">Link 1 ↗</a><br><a href="https://m.weibo.cn/status/5365215573314209" target="_blank">Link 2 ↗</a></td></tr></tbody></table></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     5. IP DERIVATIVE
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-title">
+  <div class="icon">🎪</div>
+  <span class="txt-kr">5. IP 파생</span>
+  <span class="txt-cn">5. IP衍生</span>
+  <div class="section-line"></div>
+</div>
+<!-- KR -->
+<div class="blk-kr">
+<p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:10px;">11월 온라인에서는 PEL 선수 콘텐츠 공모와 추억을 되새기는 콘텐츠를 통해 이용자의 호응을 유도. 추억 콘텐츠 관련 해시태그 조회수 285.7만 기록. 오프라인에서는 대학 이스포츠 파티를 개최해 대학생 이용자와 대회의 접점을 넓혔으며, 관련 해시태그 조회수 450.7만 기록</p><div class="sub-section">온라인 이벤트 <span class="badge b-online">Online</span></div><div class="card"><table class="event-table"><thead><tr><th class="td-date">일자</th><th class="td-type">이벤트 유형</th><th class="td-content">이벤트 내용</th><th>이벤트 효과</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.09~2026.12.31</td><td class="td-type"><span class="badge b-esports">PEL 대회 콘텐츠 공모</span></td><td>화평캠프에서 ‘PEL 선수 명장면’ 공모전 개시. 선수들의 슈퍼 플레이와 대회 관련 콘텐츠 모집</td><td class="td-effect">—</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18945979.html" target="_blank">Link ↗</a></td></tr><tr><td class="td-date">2026.11.24, 11.28</td><td class="td-type"><span class="badge b-music">추억 영상/소셜 미디어 콘텐츠</span></td><td>공식 채널에서 지난 추억을 돌아보는 ‘CP 대추억 시대’ 콘텐츠를 연이어 공개</td><td class="td-effect"><span class="topic-link">#CP대추억시대#</span> 누적 조회수 285.7만</td><td class="td-link"><a href="https://weibo.com/7095404909/RsS1Kjw0n" target="_blank">Link 1 ↗</a><br><a href="https://weibo.com/7095404909/RttJJxmeT" target="_blank">Link 2 ↗</a></td></tr></tbody></table></div><div class="sub-section">오프라인 이벤트 <span class="badge b-offline">Offline</span></div><div class="card"><table class="event-table"><thead><tr><th class="td-date">일자</th><th class="td-type">이벤트 유형</th><th class="td-content">이벤트 내용</th><th>이벤트 효과</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.28</td><td class="td-type"><span class="badge b-event">대학 기관/캠퍼스 이스포츠 협업</span></td><td>구이저우 첸난경제학원에서 CP 대학 이스포츠 파티 개최. 대학팀 16개가 참가했으며 PEL 선수와의 교류, 댄스 및 코스프레 이벤트 진행</td><td class="td-effect"><span class="topic-link">#CP대학이스포츠파티#</span> 누적 조회수 450.7만</td><td class="td-link"><a href="https://weibo.com/7095404909/RsHOxjwyl" target="_blank">Link ↗</a></td></tr></tbody></table></div>
+</div>
+<!-- CN -->
+<div class="blk-cn">
+<p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:10px;">11月，线上通过PEL选手内容征集与怀旧内容传播唤起玩家记忆，相关话题阅读量285.7w；线下举办高校电竞派对，相关话题阅读量450.7w，增强赛事与高校玩家的连接。</p><div class="sub-section">线上活动 <span class="badge b-online">Online</span></div><div class="card"><table class="event-table"><thead><tr><th class="td-date">日期</th><th class="td-type">活动类型</th><th class="td-content">活动内容</th><th>活动效果</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.09~2026.12.31</td><td class="td-type"><span class="badge b-esports">PEL赛事内容征集</span></td><td>和平营地开启“PEL选手名场面”征稿，征集选手精彩操作与赛事内容。</td><td class="td-effect">—</td><td class="td-link"><a href="https://gp.qq.com/gicp/news/1134/18945979.html" target="_blank">Link ↗</a></td></tr><tr><td class="td-date">2026.11.24、11.28</td><td class="td-type"><span class="badge b-music">怀旧短片/社媒内容</span></td><td>官方连续发布“和平精英大回忆时代”怀旧内容。</td><td class="td-effect"><span class="topic-link">#和平精英大回忆时代#</span> 累计阅读量285.7w</td><td class="td-link"><a href="https://weibo.com/7095404909/RsS1Kjw0n" target="_blank">Link 1 ↗</a><br><a href="https://weibo.com/7095404909/RttJJxmeT" target="_blank">Link 2 ↗</a></td></tr></tbody></table></div><div class="sub-section">线下活动 <span class="badge b-offline">Offline</span></div><div class="card"><table class="event-table"><thead><tr><th class="td-date">日期</th><th class="td-type">活动类型</th><th class="td-content">活动内容</th><th>活动效果</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.28</td><td class="td-type"><span class="badge b-event">高校机构/校园电竞合作</span></td><td>和平精英高校电竞派对在贵州黔南经济学院举办，包含16支高校战队、PEL选手互动、舞蹈及COS活动。</td><td class="td-effect"><span class="topic-link">#和平精英高校电竞派对#</span> 累计阅读量450.7w</td><td class="td-link"><a href="https://weibo.com/7095404909/RsHOxjwyl" target="_blank">Link ↗</a></td></tr></tbody></table></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     6. LIVE PLATFORM
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-title">
+  <div class="icon">📡</div>
+  <span class="txt-kr">6. 라이브 플랫폼 이벤트</span>
+  <span class="txt-cn">6. 直播平台活动</span>
+  <div class="section-line"></div>
+</div>
+<!-- KR -->
+<div class="blk-kr">
+<p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:14px;">11월에는 PEL 대회, 글로벌 파이널 시청 이벤트 및 아러타이 빙설 테마 라이브 방송이 모두 높은 노출을 기록. 이 중 <span class="topic-link">#2026CP글로벌파이널#</span> 조회수 <span class="effect-num">6,059.8만</span>, <span class="topic-link">#CP빙설아러타이#</span> 조회수 <span class="effect-num">1,149.7만</span> 기록</p><div class="card"><table class="event-table"><thead><tr><th class="td-date">일자</th><th class="td-type">유형</th><th class="td-content">이벤트 내용</th><th>이벤트 효과</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.18</td><td class="td-type"><span class="badge b-esports">대회 프로그램</span></td><td>Huya에서 《PEL! 뭐 하는 거야?》 번외편 공개</td><td class="td-effect">—</td><td class="td-link"><a href="https://weibo.com/2698412232/RrYfu9hU1" target="_blank">Link 1 ↗</a><br><a href="https://weibo.com/2698412232/RrYjxlvQ1" target="_blank">Link 2 ↗</a></td></tr><tr><td class="td-date">2026.11.20~2026.11.22</td><td class="td-type"><span class="badge b-esports">이스포츠 대회</span></td><td>Huya에서 2026 PEL 정상 챌린지 파이널을 생중계하고 시청 보상 제공</td><td class="td-effect">—</td><td class="td-link"><a href="https://weibo.com/2698412232/RsdTS4nqI" target="_blank">Link ↗</a></td></tr><tr><td class="td-date">2026.11.26~2026.12.13</td><td class="td-type"><span class="badge b-esports">글로벌 대회 라이브 방송</span></td><td><span class="plat-tag">Douyu, Huya, Kwai, 틱톡, Tencent Video, 위챗 채널 PEL 공식 라이브 방송</span> CP 글로벌 파이널 시청 가이드를 공개하고 실물 경품 및 인게임 아이템 보상 제공</td><td class="td-effect"><span class="topic-link">#2026CP글로벌파이널#</span> 조회수 <span class="effect-num">6,059.8만</span></td><td class="td-link"><a href="https://sina.cn/news/detail/5369171069111077.html" target="_blank">Link 1 ↗</a><br><a href="https://www.sina.cn/news/detail/5369556174638014.html" target="_blank">Link 2 ↗</a></td></tr><tr><td class="td-date">2026.11.25~2026.11.29</td><td class="td-type"><span class="badge b-event">테마 라이브 방송/오프라인 전시</span></td><td>Douyu가 신장 아러타이에서 ‘CP 모험 여행·빙설편’을 생중계하고 스킨 코스프레를 선보임. ‘레오파드 스타일’과 재출시 패키지도 함께 홍보</td><td class="td-effect"><span class="topic-link">#CP빙설아러타이#</span> 조회수 <span class="effect-num">1,149.7만</span> 기록</td><td class="td-link"><a href="https://weibo.com/3982726153/RsZSQ2nNo" target="_blank">Link 1 ↗</a><br><a href="https://weibo.com/3982726153/RtnbBm771" target="_blank">Link 2 ↗</a></td></tr></tbody></table></div>
+</div>
+<!-- CN -->
+<div class="blk-cn">
+<p style="font-size:13px;color:var(--text);line-height:1.75;margin-bottom:14px;">11月，直播平台活动覆盖PEL赛事、全球总决赛观赛传播及阿勒泰冰雪主题直播，并都取得了良好的曝光；其中<span class="topic-link">#2026和平精英全球总决赛#</span> 阅读量<span class="effect-num">6059.8w</span>，<span class="topic-link">#和平精英冰雪阿勒泰#</span> 阅读量<span class="effect-num">1149.7w</span></p><div class="card"><table class="event-table"><thead><tr><th class="td-date">日期</th><th class="td-type">类型</th><th class="td-content">活动内容</th><th>活动效果</th><th>LINK</th></tr></thead><tbody><tr><td class="td-date">2026.11.18</td><td class="td-type"><span class="badge b-esports">赛事节目</span></td><td>虎牙发布《PEL！搞什么》番外内容。</td><td class="td-effect">—</td><td class="td-link"><a href="https://weibo.com/2698412232/RrYfu9hU1" target="_blank">Link 1 ↗</a><br><a href="https://weibo.com/2698412232/RrYjxlvQ1" target="_blank">Link 2 ↗</a></td></tr><tr><td class="td-date">2026.11.20~2026.11.22</td><td class="td-type"><span class="badge b-esports">电竞赛事</span></td><td>虎牙直播2026 PEL巅峰挑战赛总决赛并推出观赛福利。</td><td class="td-effect">—</td><td class="td-link"><a href="https://weibo.com/2698412232/RsdTS4nqI" target="_blank">Link ↗</a></td></tr><tr><td class="td-date">2026.11.26~2026.12.13</td><td class="td-type"><span class="badge b-esports">全球赛事直播</span></td><td><span class="plat-tag">斗鱼/虎牙/快手/抖音/腾讯视频/视频号PEL官方直播间</span> 围绕和平精英全球总决赛发布观赛指南及实物/游戏道具奖励。</td><td class="td-effect"><span class="topic-link">#2026和平精英全球总决赛#</span> 阅读量<span class="effect-num">6059.8w</span></td><td class="td-link"><a href="https://sina.cn/news/detail/5369171069111077.html" target="_blank">Link 1 ↗</a><br><a href="https://www.sina.cn/news/detail/5369556174638014.html" target="_blank">Link 2 ↗</a></td></tr><tr><td class="td-date">2026.11.25~2026.11.29</td><td class="td-type"><span class="badge b-event">主题直播/线下展示</span></td><td>斗鱼“和平精英冒险之旅·冰雪篇”在新疆阿勒泰开展直播及皮肤COS展示，并推广“豹纹风尚”和返场礼包。</td><td class="td-effect"><span class="topic-link">#和平精英冰雪阿勒泰#</span> 阅读量<span class="effect-num">1149.7w</span></td><td class="td-link"><a href="https://weibo.com/3982726153/RsZSQ2nNo" target="_blank">Link 1 ↗</a><br><a href="https://weibo.com/3982726153/RtnbBm771" target="_blank">Link 2 ↗</a></td></tr></tbody></table></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CALENDAR / INDEX NOTE
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-title" style="margin-top:32px;">
+  <div class="icon">📅</div>
+  <span class="txt-kr">연간 캘린더</span>
+  <span class="txt-cn">年度日历</span>
+  <div class="section-line"></div>
+</div>
+
+<div style="overflow-x:auto;">
+  <table class="cal-table">
+    <thead>
+      <tr>
+        <th style="min-width:70px;">月份</th>
+        <th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th>
+        <th>7月</th><th>8月</th><th>9月</th><th>10月</th><th class="cal-cur">11月</th><th>12月</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cal-row-label">节日</td>
+        <td>元旦/新年<br>春节(农历除夕至初六)<br>元宵节(正月十五)</td>
+        <td>情人节(2.14)<br>复活节</td>
+        <td>植树节(3.12)</td>
+        <td>清明节(4.4-4.6)</td>
+        <td>五一劳动节(5.1-5.5)<br>网络情人节(5.20)<br>端午节(农历五月初五)</td>
+        <td>儿童节(6.1)<br>端午节(农历五月初五)</td>
+        <td>—</td>
+        <td>七夕节(七月初七)</td>
+        <td>开学季 新学期活动<br>正月十五 中秋节</td>
+        <td>国庆节(10.1-10.7)<br>万圣节(10.31)</td>
+        <td class="cal-cur">双十一(11.11)<br>感恩节</td>
+        <td>双十二(12.12)<br>圣诞节(12.25)<br>跨年(12.31)</td>
+      </tr>
+      <tr>
+        <td class="cal-row-label">季节</td>
+        <td colspan="2">寒假/冬季活动</td>
+        <td colspan="3">春季主题活动</td>
+        <td colspan="3">暑假/夏季活动</td>
+        <td colspan="2">秋季活动</td>
+        <td class="cal-cur" colspan="2">冬季活动</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Footnote -->
+<div class="footnote">
+  <strong>*说明：</strong><br>
+  <strong>weibo指数：</strong>综合测算品牌在weibo平台上的社交声量、社交用户、与社交口碑三大维度数据，衡量品牌在平台上的社交资产经营表现，反应行业品牌格局变化；<br>
+  <strong>微信指数：</strong>基于微信大数据的移动端指数产品，能反映关键词在微信内的热度变化，来源于对微信搜索、公众号文章以及朋友圈公开转发文章形成的综合分析；<br>
+  <strong>百度指数：</strong>显示互联网用户对关键词搜索关注程度及持续变化情况，以网民在百度的搜索量为数据基础；
+</div>
+
+<!-- ── FOOTER ───────────────────────────────────────────────────── -->
+<div class="report-footer">
+  <p>PUBGM Operations &amp; Coordination Team　·　2026.11.01 – 2026.11.30</p>
+  <p style="margin-top:6px;">
+    <a href="https://krafton.atlassian.net/wiki/x/BpiIVw" target="_blank" style="color:var(--primary);text-decoration:none;font-size:12px;">CN Version (Confluence) ↗</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="https://krafton.atlassian.net/wiki/x/1S_RVw" target="_blank" style="color:var(--primary);text-decoration:none;font-size:12px;">KR Version (Confluence) ↗</a>
+  </p>
+</div>
+
+<!-- ── LIGHTBOX ────────────────────────────────────────────────── -->
+<div class="lb-overlay" id="lbOverlay" onclick="closeLB()">
+  <span class="lb-close" onclick="closeLB()">✕</span>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// ★ 2026.11 MONTHLY DATA
+// ═══════════════════════════════════════════════════════════════
+const DATES=['11/1','11/2','11/3','11/4','11/5','11/6','11/7','11/8','11/9','11/10','11/11','11/12','11/13','11/14','11/15','11/16','11/17','11/18','11/19','11/20','11/21','11/22','11/23','11/24','11/25','11/26','11/27','11/28','11/29','11/30'];
+
+const iosData={
+  dates:DATES,
+  download:[4, 4, 5, 5, 4, 4, 3, 3, 5, 5, 2, 2, 2, 1, 2, 2, 3, 2, 3, 3, 2, 3, 3, 5, 5, 6, 5, 5, 4, 3],
+  revenue: [6, 5, 6, 9, 9, 8, 5, 5, 4, 4, 6, 6, 4, 2, 2, 3, 3, 3, 3, 4, 4, 3, 3, 4, 5, 6, 7, 5, 5, 4]
+};
+
+const heatData={
+  dates:DATES,
+  weibo: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+  wechat:[237036633, 162496587, 146677718, 142224140, 145224179, 187603498, 251790514, 247211633, 173477138, 156374690, 163734333, 165811406, 186701321, 256645003, 250760816, 184466071, 167037236, 167317950, 159072822, 181496873, 248866604, 243164972, 175801573, 154869725, 160620459, 153426006, 177297497, 257682509, 249263109, 178133323],
+  baidu: [17512, 11236, 12031, 12174, 11985, 15079, 21297, 18039, 10782, 10444, 13637, 9784, 20076, 23430, 15670, 9560, 9005, 9037, 9240, 14582, 20251, 18207, 11841, 11758, 12008, 12129, 14874, 20092, 17302, 11620]
+};
+
+const KEY_EVENTS={
+  '11/11': {kr:'겨울 설전 버전 출시', cn:'雪战冬日版本上线'},
+  '11/14': {kr:'SS42 시즌+스파이더맨 2차', cn:'SS42赛季+蜘蛛侠二期'},
+  '11/20': {kr:'네온 비트 세트 출시', cn:'霓虹潮音套装上线'},
+};
+
+const HEAT_PEAK_LABELS=[
+  {kr:'대학 이스포츠 파티', cn:'高校电竞派对'},
+  {kr:'SS42 시즌+스파이더맨 2차', cn:'SS42赛季+蜘蛛侠二期'},
+];
+
+// ─── Utilities ─────────────────────────────────────────────────
+function fmt(v,d=1){if(v==null)return'—';if(v>=1e8)return(v/1e8).toFixed(d)+'亿';if(v>=1e4)return(v/1e4).toFixed(d)+'w';return v.toLocaleString();}
+function avg(a){const v=a.filter(x=>x!=null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):0;}
+function minIdx(a){let m=Infinity,r=0;a.forEach((v,i)=>{if(v!=null&&v<m){m=v;r=i;}});return r;}
+function maxIdx(a){let m=-Infinity,r=0;a.forEach((v,i)=>{if(v!=null&&v>m){m=v;r=i;}});return r;}
+function normalize(a){const vals=a.filter(x=>x!=null);if(!vals.length)return a.map(()=>null);const mx=Math.max(...vals);return a.map(v=>v==null?null:+(v/mx*100).toFixed(1));}
+function hidePanel(id){document.getElementById(id).classList.remove('visible');}
+function el(id){return document.getElementById(id);}
+function setText(id,v){const e=el(id);if(e)e.textContent=v;}
+function isKR(){return!document.body.classList.contains('lang-cn');}
+function getLabel(lbl){return typeof lbl==='object'&&lbl!==null?(isKR()?lbl.kr:lbl.cn):lbl;}
+function fmtLang(v,d=1){if(v==null)return'—';const u=isKR()?'억':'亿';if(v>=1e8)return(v/1e8).toFixed(d)+u;if(v>=1e4)return(v/1e4).toFixed(d)+'w';return v.toLocaleString();}
+
+const _rawPeaks={};
+function refreshPeakDisplay(){
+  if(_rawPeaks.wx!==undefined) setText('wxPeak',fmtLang(_rawPeaks.wx));
+  if(_rawPeaks.bd!==undefined) setText('bdPeak',fmtLang(_rawPeaks.bd,0));
+}
+const _charts=[];
+
+// ─── Star plugin ──────────────────────────────────────────────
+function makeStarPlugin(markers,peakLabels){
+  return{id:'starMarkers',afterDraw(chart){
+    const{ctx,scales,chartArea}=chart;if(!chartArea)return;
+    const{top:topY,bottom:bottomY,left:leftX,right:rightX}=chartArea;
+    const drawnX=[];
+    markers.forEach(({dsIdx,ptIdx,color},mi)=>{
+      if(ptIdx==null)return;
+      const meta=chart.getDatasetMeta(dsIdx);if(meta.hidden)return;
+      const pt=meta.data[ptIdx];if(!pt)return;
+      const cx=pt.x,cy=pt.y,outerR=10,innerR=4,spikes=5;
+      ctx.save();
+      ctx.setLineDash([4,4]);ctx.strokeStyle=color+'77';ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.moveTo(cx,topY);ctx.lineTo(cx,bottomY);ctx.stroke();ctx.setLineDash([]);
+      ctx.beginPath();
+      for(let s=0;s<spikes*2;s++){const angle=(s*Math.PI/spikes)-Math.PI/2,r=s%2===0?outerR:innerR;ctx.lineTo(cx+Math.cos(angle)*r,cy+Math.sin(angle)*r);}
+      ctx.closePath();
+      ctx.shadowColor='rgba(0,0,0,0.25)';ctx.shadowBlur=8;ctx.shadowOffsetX=1;ctx.shadowOffsetY=2;
+      ctx.fillStyle=color;ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
+      ctx.strokeStyle='#ffffff';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();
+      const lblObj=peakLabels?peakLabels[mi]:null;
+      if(lblObj){
+        const label=getLabel(lblObj);
+        ctx.font='bold 9px "Microsoft YaHei","微软雅黑","DM Sans",sans-serif';
+        ctx.textAlign='center';ctx.textBaseline='top';
+        const tw=ctx.measureText(label).width,bw=tw+20,bh=17;
+        let bx=cx-bw/2;bx=Math.max(leftX+2,Math.min(bx,rightX-bw-2));
+        let by=3;drawnX.forEach(px=>{if(Math.abs(px-cx)<bw+8)by=22;});drawnX.push(cx);
+        ctx.fillStyle=color;ctx.fillText(label,bx+bw/2,by+4);
+      }
+      ctx.restore();
+    });
+  }};
+}
+
+const eventLinesPlugin={id:'eventLines',afterDraw(chart){
+  if(!chart._eventDates)return;
+  const{ctx,chartArea,scales:{x}}=chart;if(!chartArea)return;
+  const{top,bottom,left,right}=chartArea;const drawnX=[];
+  Object.entries(chart._eventDates).forEach(([date,lbl])=>{
+    const label=getLabel(lbl),idx=DATES.indexOf(date);if(idx<0)return;
+    const xPos=x.getPixelForValue(idx);
+    ctx.save();ctx.font='bold 9px "Microsoft YaHei","微软雅黑","DM Sans",sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='top';
+    const tw=ctx.measureText(label).width,bw=tw+20,bh=17;
+    let bx=xPos-bw/2;bx=Math.max(left+2,Math.min(bx,right-bw-2));
+    let by=3;drawnX.forEach(px=>{if(Math.abs(px-xPos)<bw+8)by=22;});drawnX.push(xPos);
+    ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(100,116,139,0.42)';ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.moveTo(xPos,by+bh+2);ctx.lineTo(xPos,bottom);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#374151';ctx.fillText(label,bx+bw/2,by+4);ctx.restore();
+  });
+}};
+Chart.register(eventLinesPlugin);
+
+function buildLegend(id,datasets,chart){
+  const wrap=el(id);if(!wrap)return;wrap.innerHTML='';
+  datasets.forEach((ds,i)=>{
+    const item=document.createElement('div');item.className='clegend-item';
+    item.innerHTML=`<div class="clegend-line" style="background:${ds.borderColor}"></div><span class="clegend-label">${ds.label}</span>`;
+    item.onclick=()=>{const m=chart.getDatasetMeta(i);m.hidden=!m.hidden;item.classList.toggle('dimmed',m.hidden);chart.update();};
+    wrap.appendChild(item);
+  });
+}
+
+const dsBase={borderWidth:2.2,tension:0.4,fill:false,backgroundColor:'transparent',
+  pointRadius:0,pointHoverRadius:5,pointHoverBackgroundColor:'#fff',pointHoverBorderWidth:2,spanGaps:true};
+
+// ═══ iOS RANKING CHART ════════════════════════════════════════
+(function(){
+  const canvas=el('chartIOS');if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const bfI=minIdx(iosData.download),bgI=minIdx(iosData.revenue);
+  setText('iosAvgFree',avg(iosData.download));
+  setText('iosBestFree',`${iosData.download[bfI]}위`);setText('iosBestFreeDate','· '+DATES[bfI]);
+  setText('iosAvgGross',avg(iosData.revenue));
+  setText('iosBestGross',`${iosData.revenue[bgI]}위`);setText('iosBestGrossDate','· '+DATES[bgI]);
+  const BLUE='#1d5fa8',GOLD='#d97706';
+  const datasets=[
+    {label:'iOS 다운로드 랭킹',data:iosData.download,borderColor:BLUE,pointHoverBorderColor:BLUE,...dsBase},
+    {label:'iOS 인기 랭킹',data:iosData.revenue,borderColor:GOLD,pointHoverBorderColor:GOLD,...dsBase},
+  ];
+  const chart=new Chart(ctx,{type:'line',data:{labels:DATES,datasets},
+    options:{responsive:true,maintainAspectRatio:false,animation:{duration:700,easing:'easeInOutQuart'},
+      interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{enabled:false}},
+      layout:{padding:{top:52}},
+      onHover:(e,items)=>{
+        const panel=el('iosHover');
+        if(!items.length){panel.classList.remove('visible');return;}
+        const i=items[0].index;if(i==null){panel.classList.remove('visible');return;}
+        setText('iosHoverDate',`📅 ${DATES[i]}`);
+        el('iosHoverRows').innerHTML=datasets.map(ds=>`<div class="hover-row"><span class="hover-game"><span class="hover-dot" style="background:${ds.borderColor}"></span>${ds.label}</span><span class="hover-val" style="color:${ds.borderColor}">${ds.data[i]!=null?ds.data[i]+'위':'—'}</span></div>`).join('');
+        panel.classList.add('visible');
+      },
+      scales:{
+        x:{grid:{color:'#f0f2f5'},ticks:{font:{size:10,family:'"Microsoft YaHei",sans-serif'},color:'#9ca3af',maxTicksLimit:12}},
+        y:{reverse:true,min:1,grid:{color:'#f0f2f5'},
+          ticks:{font:{size:10,family:'"Microsoft YaHei",sans-serif'},color:'#9ca3af',callback:v=>`${v}위`},
+          title:{display:true,text:'↑ 낮을수록 순위 높음',font:{size:9},color:'#9ca3af'}}
+      }
+    },
+    plugins:[makeStarPlugin([{dsIdx:0,ptIdx:bfI,color:BLUE},{dsIdx:1,ptIdx:bgI,color:GOLD}])]
+  });
+  chart._eventDates=KEY_EVENTS;_charts.push(chart);
+  buildLegend('iosLegend',datasets,chart);
+})();
+
+// ═══ HEAT INDEX CHART (weibo=null 지속) ════════════
+(function(){
+  const canvas=el('chartHeat');if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const wxN=normalize(heatData.wechat),bdN=normalize(heatData.baidu);
+  const wxI=maxIdx(heatData.wechat),bdI=maxIdx(heatData.baidu);
+  _rawPeaks.wx=heatData.wechat[wxI];setText('wxPeak',fmtLang(_rawPeaks.wx));setText('wxPeakDate',DATES[wxI]);
+  _rawPeaks.bd=heatData.baidu[bdI]; setText('bdPeak',fmtLang(_rawPeaks.bd,0));setText('bdPeakDate',DATES[bdI]);
+  const GREEN='#16a34a',BLUE='#2563eb';
+  const hDs={...dsBase,tension:0.38};
+  const datasets=[
+    {label:'wechat',data:wxN,raw:heatData.wechat,borderColor:GREEN,pointHoverBorderColor:GREEN,...hDs},
+    {label:'baidu',data:bdN,raw:heatData.baidu,borderColor:BLUE,pointHoverBorderColor:BLUE,...hDs},
+  ];
+  const chart=new Chart(ctx,{type:'line',data:{labels:DATES,datasets},
+    options:{responsive:true,maintainAspectRatio:false,animation:{duration:700,easing:'easeInOutQuart'},
+      interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{enabled:false}},
+      layout:{padding:{top:52}},
+      onHover:(e,items)=>{
+        const panel=el('heatHover');
+        if(!items.length){panel.classList.remove('visible');return;}
+        const i=items[0].index;if(i==null){panel.classList.remove('visible');return;}
+        setText('heatHoverDate',`📅 ${DATES[i]}`);
+        el('heatHoverRows').innerHTML=datasets.map(ds=>`<div class="hover-row"><span class="hover-game"><span class="hover-dot" style="background:${ds.borderColor}"></span>${ds.label}</span><span class="hover-val" style="color:${ds.borderColor}">${ds.raw[i]!=null?fmtLang(ds.raw[i]):'—'}<span style="font-size:10px;opacity:0.5;margin-left:3px">${ds.data[i]!=null?'('+ds.data[i]+'%)':''}</span></span></div>`).join('');
+        panel.classList.add('visible');
+      },
+      scales:{
+        x:{grid:{color:'#f0f2f5'},ticks:{font:{size:10,family:'"Microsoft YaHei",sans-serif'},color:'#9ca3af',maxTicksLimit:12}},
+        y:{min:0,max:108,grid:{color:'#f0f2f5'},
+          ticks:{font:{size:10,family:'"Microsoft YaHei",sans-serif'},color:'#9ca3af',stepSize:25,callback:v=>v+'%'},
+          title:{display:true,text:'귀일화지수 (각 피크값=100%)',font:{size:9},color:'#9ca3af'}}
+      }
+    },
+    plugins:[makeStarPlugin([{dsIdx:0,ptIdx:wxI,color:GREEN},{dsIdx:1,ptIdx:bdI,color:BLUE}],HEAT_PEAK_LABELS)]
+  });
+  _charts.push(chart);buildLegend('heatLegend',datasets,chart);
+})();
+
+// ── Language + Lightbox ────────────────────────────────────────
+function setLang(lang){
+  document.body.classList.toggle('lang-cn',lang==='cn');
+  localStorage.setItem('reportLang',lang);
+  refreshPeakDisplay();
+  _charts.forEach(c=>{try{c.update();}catch(e){}});
+}
+function closeLB(){document.getElementById('lbOverlay').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();});
+(function(){const saved=localStorage.getItem('reportLang');if(saved==='cn')setLang('cn');})();
+</script>
+</body>
+</html>
