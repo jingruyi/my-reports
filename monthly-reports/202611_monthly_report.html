@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>경쟁사 월간 리포트 · 2026년 11월</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface2: #f5f7fa;
+    --border: #dde2ea;
+    --border2: #c5ccd8;
+    --text: #000000;
+    --text-dim: #111111;
+    --text-muted: #444444;
+    --heping: #c97a00;
+    --wangzhe: #1d5fa8;
+    --delta: #007a47;
+    --wuwei: #a0201b;
+    --accent: #c97a00;
+    --up: #d32f2f;
+    --down: #1565c0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    font-size: 15px;
+  }
+  .container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 16px 20px;
+  }
+
+  /* ── HEADER ── */
+  .report-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .report-header::before {
+    content: none;
+  }
+  .report-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .report-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 22px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .report-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .report-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── SECTION ── */
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-dim);
+    margin: 24px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: none;
+  }
+
+  /* ── SUMMARY CARDS ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 20px 16px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    border-top: 3px solid transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .summary-card.heping {
+    border-top-color: var(--heping);
+    border-top-width: 4px;
+    background: linear-gradient(160deg, #fffbf2 0%, #ffffff 60%);
+    box-shadow: 0 2px 12px rgba(201,122,0,0.12);
+  }
+  .summary-card.wangzhe { border-top-color: var(--wangzhe); }
+  .summary-card.delta { border-top-color: var(--delta); }
+  .summary-card.wuwei { border-top-color: var(--wuwei); }
+
+  /* Game name */
+  .card-game {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .card-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .heping .card-game { color: var(--heping); font-size: 16px; }
+  .heping .card-dot { display: none; }
+  .heping .card-star {
+    font-size: 14px;
+    line-height: 1;
+    margin-right: 2px;
+  }
+  .wangzhe .card-game { color: var(--wangzhe); }
+  .wangzhe .card-dot { background: var(--wangzhe); }
+  .delta .card-game { color: var(--delta); }
+  .delta .card-dot { background: var(--delta); }
+  .wuwei .card-game { color: var(--wuwei); }
+  .wuwei .card-dot { background: var(--wuwei); }
+
+  .card-rank-row {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .card-rank-val { font-weight: 700; color: var(--text-dim); white-space: nowrap; }
+
+  /* Metric blocks */
+  .card-metric-block {
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+  .card-metric-block:first-child { border-top: none; }
+  .card-metric-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .card-metric-main {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-big-val {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .card-mom-badges {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .metric-mom {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 5px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .metric-mom.up { color: var(--up); background: rgba(211,47,47,0.09); }
+  .metric-mom.down { color: var(--down); background: rgba(21,101,192,0.09); }
+  .metric-mom.flat { color: var(--text-muted); background: var(--bg); }
+
+  /* ── CHART CARD ── */
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    padding: 20px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .chart-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.5;
+  }
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chart-title { font-size: 15px; font-weight: 600; color: var(--text-dim); }
+  .chart-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+
+  /* Period tabs */
+  .period-group {
+    display: flex;
+    gap: 3px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .period-btn {
+    padding: 5px 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .period-btn.active { background: var(--accent); color: #fff; font-weight: 700; }
+  .period-btn:hover:not(.active) { color: var(--text); background: var(--border); }
+
+  /* Legend */
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    cursor: pointer; opacity: 1; transition: opacity 0.2s; user-select: none;
+  }
+  .legend-item.dimmed { opacity: 0.3; }
+  .legend-line { width: 18px; height: 3px; border-radius: 2px; }
+  .legend-line.bold { height: 4px; }
+  .legend-label { font-size: 11px; font-weight: 500; color: var(--text-dim); }
+  .legend-item.heping .legend-label { color: var(--heping); font-weight: 700; }
+
+  .chart-wrapper { position: relative; height: 320px; }
+
+  /* Hover panel */
+  .hover-panel {
+    position: absolute; top: 0; right: 0;
+    background: #fff;
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    min-width: 190px;
+    opacity: 0; transition: opacity 0.15s;
+    pointer-events: none; z-index: 50;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .hover-panel.visible { opacity: 1; }
+  .hover-date { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .hover-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 0; }
+  .hover-game { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-dim); }
+  .hover-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .hover-val { font-size: 12px; color: var(--text); font-weight: 600; }
+  .hover-mom { font-size: 10px; padding: 1px 4px; border-radius: 3px; }
+  .hover-mom.up { color: var(--up); }
+  .hover-mom.down { color: var(--down); }
+
+  /* ── TOP TEXT SECTION ── */
+  .top-text-section {
+    background: #fffbeb;
+    border: 1px solid #f5d98a;
+    border-left: 4px solid #f0b429;
+    border-radius: 0;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .top-text-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #92580a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .top-text-body {
+    font-size: 14px;
+    color: #3a2a00;
+    line-height: 1.9;
+  }
+  .top-text-body ul {
+    list-style: none;
+    padding: 0; margin: 0;
+  }
+  .top-text-body li {
+    padding-left: 1.2em;
+    text-indent: -1.2em;
+    margin-bottom: 4px;
+  }
+  .top-text-body li::before {
+    content: "• ";
+    color: #f0b429;
+    font-weight: 700;
+  }
+  .top-text-body .g-tag { font-weight: 700; padding: 1px 6px; border-radius: 4px; font-size: 12px; color: #6b7280; background: rgba(107,114,128,0.1); }
+  .g-tag.gn-hp { color: #c97a00 !important; background: rgba(201,122,0,0.1) !important; }
+  .g-tag.gn-wz { color: #1d5fa8 !important; background: rgba(29,95,168,0.1) !important; }
+  .g-tag.gn-df { color: #007a47 !important; background: rgba(0,122,71,0.1) !important; }
+  .g-tag.gn-vm { color: #a0201b !important; background: rgba(160,32,27,0.1) !important; }
+  .top-text-body .note {
+    color: #a07840;
+    font-size: 12px;
+  }
+  /* ── TOP TABLE ── */
+  .top-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .top-table {
+    width: auto;
+    min-width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .top-table th {
+    background: #f5f7fa;
+    color: #6b7280;
+    font-weight: 600;
+    padding: 8px 12px;
+    text-align: center;
+    border: 1px solid #dde2ea;
+    border-bottom: 2px solid #dde2ea;
+    letter-spacing: 0.02em;
+    font-size: 13px;
+  }
+  .top-table td {
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    text-align: center;
+    color: #000000;
+    font-size: 13px;
+  }
+  .top-table tr:hover td { background: #fafafa; }
+  .top-table td.game-name { text-align: left; font-weight: 700; color: #6b7280; }
+  .top-table td.game-name.gn-hp { color: #c97a00; }
+  .top-table td.game-name.gn-wz { color: #1d5fa8; }
+  .top-table td.game-name.gn-df { color: #007a47; }
+  .top-table td.game-name.gn-vm { color: #a0201b; }
+  .top-table td.rank { font-weight: 700; color: #374151; }
+  .top-table tr.highlight-hp td { background: #fffbeb; }
+  .top-table tr.highlight-df td { background: #f0fdf4; }
+  .top-table tr.highlight-vm td { background: #fff1f0; }
+  .top-table tr.highlight-cf td { background: #fff7ed; }
+  .mom-up   { color: #c0392b !important; font-weight: 700; }
+  .mom-down { color: #1a56db !important; font-weight: 700; }
+  .mkt-table .mom-up   { color: #c0392b !important; font-weight: 700; }
+  .mkt-table .mom-down { color: #1a56db !important; font-weight: 700; }
+  .mom-flat { color: #9ca3af !important; }
+
+  .top-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  /* ── ANALYSIS SECTION ── */
+  .analysis-card {
+    padding: 4px 0 16px 0;
+  }
+  .analysis-block {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .analysis-block:last-child { border-bottom: none; }
+  .analysis-metric-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+  .analysis-text {
+    font-size: 14px;
+    color: #111111;
+    line-height: 2;
+  }
+  .game-tag {
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .game-tag.heping  { color: var(--heping);  background: rgba(201,122,0,0.1); }
+  .game-tag.wangzhe { color: var(--wangzhe); background: rgba(29,95,168,0.1); }
+  .game-tag.delta   { color: var(--delta);   background: rgba(0,122,71,0.1);  }
+  .game-tag.wuwei   { color: var(--wuwei);   background: rgba(160,32,27,0.1); }
+  .event-tag {
+    font-weight: 700;
+    color: #b45309;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+  }
+  /* Analysis section + mkt-panel game content: gray-box style */
+  .analysis-text .event-tag,
+  .mkt-panel .event-tag {
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  /* ── LANG TOGGLE ── */
+  .lang-toggle {
+    position: fixed; top: 14px; right: 20px; z-index: 999;
+    display: flex; gap: 2px;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 2px;
+  }
+  .lang-btn {
+    padding: 3px 10px; border: none; background: transparent;
+    color: var(--text-muted); cursor: pointer; border-radius: 4px;
+    font-size: 11px; font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700; transition: all 0.15s; letter-spacing: 0.05em;
+  }
+  .lang-btn.active { background: var(--accent); color: #fff; }
+  .lang-btn:hover:not(.active) { color: var(--text); }
+
+  /* CN font */
+  body.lang-cn, body.lang-cn button, body.lang-cn div, body.lang-cn span, body.lang-cn h1, body.lang-cn p {
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", sans-serif !important;
+  }
+
+  @media (max-width: 900px) {
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  #sectionMkt::after { display: none; }
+
+  /* ── MERGED MARKET SECTION ── */
+  .merged-divider { height: 1px; background: var(--border); margin: 28px 0 20px; }
+  .merged-wrap { margin-top: 4px; }
+  .mkt-summary-card, .mkt-panel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+  }
+  .mkt-panel-card {
+    border-radius: 0 0 14px 14px;
+    border-top: none;
+  }
+  .mkt-summary-card {
+    padding: 20px 24px;
+    background: #fffbeb;
+    border: 1px solid #f5d98a;
+    border-left: 4px solid #f0b429;
+    box-shadow: none;
+  }
+  .mkt-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .mkt-kpi-badges { display: flex; flex-direction: column; gap: 5px; margin: 8px 0 10px; }
+  .mkt-kpi-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
+    white-space: nowrap;
+  }
+  .mkt-kpi-badge.b-rank  { background: #f1f5f9; color: #374151; border: 1px solid #d1d5db; }
+  .mkt-kpi-badge.b-rev   { background: #eff6ff; color: #374151; border: 1px solid #bfdbfe; }
+  .mkt-kpi-badge.b-dau   { background: #f0fdf4; color: #374151; border: 1px solid #bbf7d0; }
+  .mkt-kpi-note {
+    font-size: 12px; color: #4b5563; line-height: 1.75;
+    padding: 8px 10px; background: #fafafa;
+    border-left: 3px solid #e5e7eb; border-radius: 0 4px 4px 0;
+    margin-bottom: 10px;
+  }
+  .mkt-summary-item.g1 .mkt-kpi-note { border-left-color: #1d5fa8; }
+  .mkt-summary-item.g2 .mkt-kpi-note { border-left-color: #007a47; }
+  .mkt-summary-item.g3 .mkt-kpi-note { border-left-color: #a0201b; }
+  .mkt-summary-item { border-top: 4px solid transparent; padding-top: 10px; }
+  .mkt-summary-item.g1 { border-top-color: #1d5fa8; }
+  .mkt-summary-item.g2 { border-top-color: #007a47; }
+  .mkt-summary-item.g3 { border-top-color: #a0201b; }
+  .mkt-summary-game { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .mkt-summary-item.g1 .mkt-summary-game { color: #1d5fa8; }
+  .mkt-summary-item.g2 .mkt-summary-game { color: #007a47; }
+  .mkt-summary-item.g3 .mkt-summary-game { color: #a0201b; }
+  .mkt-bullets { margin: 0; padding: 0; list-style: none; }
+  .mkt-bullets li { margin-bottom: 4px; line-height: 1.9; font-size: 13px; color: #3a2a00; padding-left: 1.2em; text-indent: -1.2em; }
+  .mkt-bullets li::before { content: "• "; color: #f0b429; font-weight: 700; }
+  .mkt-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 0;
+    border-bottom: none;
+    align-items: flex-end;
+  }
+  .mkt-tab-btn {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-top: 4px solid transparent;
+    border-radius: 14px 14px 0 0;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--surface2);
+    color: var(--text-dim);
+    transition: all 0.15s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .mkt-tab-btn.active.g1 { background: rgba(29,95,168,0.08); border-top-color: #1d5fa8; color: #1d5fa8; box-shadow: 0 2px 8px rgba(29,95,168,0.12); }
+  .mkt-tab-btn.active.g2 { background: rgba(0,122,71,0.08);  border-top-color: #007a47; color: #007a47; box-shadow: 0 2px 8px rgba(0,122,71,0.12); }
+  .mkt-tab-btn.active.g3 { background: rgba(160,32,27,0.08); border-top-color: #a0201b; color: #a0201b; box-shadow: 0 2px 8px rgba(160,32,27,0.12); }
+  .mkt-tab-btn:hover:not(.active) { background: var(--border); color: var(--text); }
+  .mkt-panel { display: none; }
+  .mkt-panel.active { display: block; }
+  .mkt-panel-card { padding: 20px 24px; border-top: none; }
+  .mkt-kpi-list { list-style: none; padding: 0; margin: 6px 0 0; }
+  .mkt-kpi-list li { padding-left: 1.2em; text-indent: -1.2em; margin-bottom: 4px; line-height: 1.85; font-size: 13px; }
+  .mkt-kpi-list li::before { content: "• "; color: var(--text-muted); font-weight: 700; }
+  .mkt-kpi {
+    font-size: 13px; line-height: 1.85; color: var(--text-dim);
+    margin-bottom: 16px;
+  }
+  .mkt-kpi-rank-line {
+    font-size: 13px; line-height: 1.85; color: var(--text-dim);
+    margin-bottom: 8px; font-weight: 500;
+  }
+  .mkt-panel[data-game="1"] .mkt-kpi { color: var(--text-dim); }
+  .mkt-panel[data-game="2"] .mkt-kpi { color: var(--text-dim); }
+  .mkt-panel[data-game="3"] .mkt-kpi { color: var(--text-dim); }
+  .mkt-subtitle { font-size: 13px; font-weight: 700; color: var(--text-dim); margin: 20px 0 10px; }
+  .mkt-note { font-size: 13px; line-height: 1.85; color: var(--text-dim); margin-bottom: 10px; }
+  .mkt-table-wrap { overflow-x: auto; margin-bottom: 14px; -webkit-overflow-scrolling: touch; }
+  .mkt-table { width: auto; min-width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+  .mkt-table th {
+    background: #f5f7fa; color: #6b7280; font-weight: 600; padding: 8px 12px; text-align: center;
+    border: 1px solid #dde2ea; border-bottom: 2px solid #dde2ea;
+    letter-spacing: 0.02em; font-size: 13px;
+  }
+  .mkt-table td {
+    padding: 8px 12px; border: 1px solid #e5e7eb; text-align: center;
+    color: #000000; font-size: 13px; vertical-align: middle;
+  }
+  .mkt-table td.left { text-align: left; white-space: normal; min-width: 260px; }
+  .mkt-table tr:hover td { background: #fafafa; }
+  .mkt-row-label { font-weight: 700; color: #374151; }
+  .mkt-highlight-col { box-shadow: inset 2px 0 0 #c97a00, inset -2px 0 0 #c97a00; }
+  .mkt-top-border { box-shadow: inset 2px 0 0 #c97a00, inset -2px 0 0 #c97a00, inset 0 2px 0 #c97a00; }
+  .mkt-bottom-border { box-shadow: inset 2px 0 0 #c97a00, inset -2px 0 0 #c97a00, inset 0 -2px 0 #c97a00; }
+  .mkt-badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .b-version{ background:#dbeafe; color:#1d4ed8; }
+  .b-commerce{ background:#fef3c7; color:#92400e; }
+  .b-event{ background:#dcfce7; color:#166534; }
+  .b-collab{ background:#f3e8ff; color:#7e22ce; }
+  .b-esports{ background:#ffedd5; color:#9a3412; }
+  .b-ip{ background:#fce7f3; color:#9d174d; }
+  .b-ugc{ background:#ecfeff; color:#0e7490; }
+  .b-other{ background:#f3f4f6; color:#374151; }
+  /* ── Event table fixed columns ── */
+  .mkt-table colgroup + thead th { white-space: nowrap; }
+  .mkt-table:has(colgroup) { table-layout: fixed; width: 100%; }
+  .mkt-table:has(colgroup) td.left { white-space: normal; word-break: break-all; }
+  /* ── Revenue/A.DAU tables: fixed px width, columns always aligned ── */
+  .mkt-table.mkt-color-scale {
+    table-layout: fixed;
+    width: 1700px;
+  }
+  .mkt-table.mkt-color-scale th:first-child,
+  .mkt-table.mkt-color-scale td:first-child {
+    width: 155px;
+    white-space: nowrap;
+  }
+  /* ── Color-scale data rows ── */
+  .mkt-table tr.row-2025 td,
+  .mkt-table tr.row-2026 td { font-weight: 500; }
+  .lang-cn .txt-kr, body:not(.lang-cn) .txt-cn { display: none !important; }
+  .lang-cn .txt-cn, body:not(.lang-cn) .txt-kr { display: inline !important; }
+  .lang-cn .txt-cn.block, body:not(.lang-cn) .txt-kr.block { display: block !important; }
+  .lang-cn .txt-cn.inline-block, body:not(.lang-cn) .txt-kr.inline-block { display: inline-block !important; }
+
+  /* Color-scale table row backgrounds */
+  .mkt-table tr.row-2025 { background: #f9fafb; }
+  .mkt-table tr.row-2026 { background: #eff6ff !important; font-weight: 600; }
+  .mkt-table tr.row-mom  { background: #fffdf0 !important; }
+  .mkt-table tr.row-yoy  { background: #f7fdf9 !important; }
+  @media (max-width: 900px) {
+    .mkt-summary-grid { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('kr')">KR</button>
+  <button class="lang-btn" onclick="setLang('cn')">CN</button>
+</div>
+
+<div class="container">
+
+
+
+  <!-- TOP TEXT SECTION -->
+  <div class="top-text-section">
+    <div class="top-text-title" id="topTitle">⭐ 11月 iOS畅销榜Top10</div>
+    <div class="top-text-body" id="topBody">
+      <ul>
+        <li>Top3与上月一致，合计占11月Top10游戏iOS流水的61.2%，头部格局保持稳定。</li>
+        <li><span class="g-tag">Delta Force</span>本月受新赛季以及与《影之刃零》联动影响，流水环比上涨51%，保持榜单第2位；<span class="g-tag">Valorant Mobile</span>由第5位升至第4位，两款射击竞品进入前四。</li>
+        <li>Top10中有3款射击游戏</li>
+        <li>本月<span class="g-tag">Arknights</span><span class="note">（*11月开启感谢庆典及限定寻访）</span>流水环比上涨249.1%，<span class="g-tag">LOL M</span><span class="note">（*月初上线K/DA系列皮肤，月底上线JackeyLove联动皮肤）</span>流水环比上涨59.0%，重新回到畅销榜Top10，《蛋仔派对》本月退出榜单Top10。</li>
+        <li>其他重点游戏：<span class="g-tag">CF M</span>-14位</li>
+      </ul>
+    </div>
+  </div>
+  <!-- TOP TABLE -->
+  <div class="top-table-wrap">
+    <table class="top-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Game Name</th>
+          <th>iOS Downloads</th>
+          <th>iOS Revenue (SUM)</th>
+          <th>Average DAU</th>
+          <th>Rev MoM</th>
+          <th>Rev YoY</th>
+          <th>DAU MoM</th>
+          <th>DAU YoY</th>
+          <th>Developer</th>
+          <th>Publisher</th>
+          <th>Game Genre</th>
+          <th>Artstyle</th>
+          <th>Dimension</th>
+          <th>IP</th>
+          <th><span class="txt-kr">IP 출처</span><span class="txt-cn">IP 来源</span></th>
+        </tr>
+      </thead>
+                  <tbody>
+        <tr class="highlight-wz">
+          <td class="rank">1</td><td class="game-name gn-wz"><span class="txt-kr">왕자영요</span><span class="txt-cn">王者荣耀</span></td>
+          <td>1,478,328</td><td>$70,624,139</td><td>9,114,939</td>
+          <td class="mom-down">▼40.5%</td><td class="mom-down">▼6.1%</td>
+          <td class="mom-up">▲0.9%</td><td class="mom-down">▼3.7%</td>
+          <td>Tencent</td><td>Tencent</td><td>Action, MOBA</td><td>Cartoony</td><td>3D</td><td>-</td><td>Original</td>
+        </tr>
+        <tr class="highlight-df">
+          <td class="rank">2</td><td class="game-name gn-df">Delta Force</td>
+          <td>1,478,073</td><td>$46,740,601</td><td>2,378,198</td>
+          <td class="mom-up">▲51.0%</td><td class="mom-down">▼12.6%</td>
+          <td class="mom-down">▼2.7%</td><td class="mom-up">▲12.0%</td>
+          <td>Tencent</td><td>Tencent</td><td>Survival, Shooting</td><td>Realistic</td><td>3D</td><td>Delta Force</td><td>Console / PC</td>
+        </tr>
+        <tr class="highlight-hp">
+          <td class="rank">3</td><td class="game-name gn-hp"><span class="txt-kr">⭐ 화평정영</span><span class="txt-cn">⭐ 和平精英</span></td>
+          <td>1,399,436</td><td>$25,452,516</td><td>5,725,736</td>
+          <td class="mom-down">▼9.9%</td><td class="mom-down">▼5.0%</td>
+          <td class="mom-down">▼0.2%</td><td class="mom-down">▼5.6%</td>
+          <td>Tencent</td><td>Tencent</td><td>Shooting, Battle Royale</td><td>Realistic</td><td>3D</td><td>PUBG</td><td>Console / PC</td>
+        </tr>
+        <tr class="highlight-vm">
+          <td class="rank">4</td><td class="game-name gn-vm">Valorant Mobile</td>
+          <td>1,085,251</td><td>$18,154,106</td><td>260,935</td>
+          <td class="mom-up">▲2.7%</td><td class="mom-up">▲13.6%</td>
+          <td class="mom-down">▼5.7%</td><td class="mom-down">▼31.5%</td>
+          <td>Tencent</td><td>Tencent</td><td>Shooting, Action, Strategy</td><td>Realistic</td><td>3D</td><td>Valorant</td><td>Console / PC</td>
+        </tr>
+        <tr>
+          <td class="rank">5</td><td class="game-name">TFT: Teamfight Tactics</td>
+          <td>593,015</td><td>$15,554,394</td><td>557,891</td>
+          <td class="mom-down">▼42.3%</td><td class="mom-down">▼49.8%</td>
+          <td class="mom-down">▼2.0%</td><td class="mom-down">▼20.8%</td>
+          <td>Tencent</td><td>Tencent</td><td>Strategy, Auto Chess</td><td>Cartoony</td><td>2D</td><td>LOL</td><td>Console / PC</td>
+        </tr>
+        <tr>
+          <td class="rank">6</td><td class="game-name">Whiteout Survival</td>
+          <td>73,077</td><td>$12,472,994</td><td>27,664</td>
+          <td class="mom-down">▼21.4%</td><td class="mom-down">▼55.8%</td>
+          <td class="mom-down">▼5.5%</td><td class="mom-down">▼64.0%</td>
+          <td>Century Games</td><td>Century Games</td><td>Strategy</td><td>Cartoony</td><td>2D</td><td>-</td><td>Original</td>
+        </tr>
+        <tr>
+          <td class="rank">7</td><td class="game-name"><span class="txt-kr">몽환서유</span><span class="txt-cn">梦幻西游</span></td>
+          <td>148,191</td><td>$11,545,432</td><td>121,094</td>
+          <td class="mom-down">▼16.9%</td><td class="mom-down">▼32.7%</td>
+          <td class="mom-up">▲0.4%</td><td class="mom-up">▲29.3%</td>
+          <td>NetEase</td><td>NetEase</td><td>RPG, MMORPG</td><td>Cartoony</td><td>3D</td><td><span class="txt-kr">몽환서유</span><span class="txt-cn">梦幻西游</span></td><td>Console / PC</td>
+        </tr>
+        <tr>
+          <td class="rank">8</td><td class="game-name">Arknights</td>
+          <td>85,257</td><td>$10,993,966</td><td>295,640</td>
+          <td class="mom-up">▲249.1%</td><td class="mom-down">▼16.4%</td>
+          <td class="mom-up">▲1.5%</td><td class="mom-down">▼6.1%</td>
+          <td>Hypergryph</td><td>Hypergryph</td><td>Strategy, RPG</td><td>Anime</td><td>2D</td><td>-</td><td>Original</td>
+        </tr>
+        <tr>
+          <td class="rank">9</td><td class="game-name">League of Legends: Wild Rift</td>
+          <td>277,773</td><td>$10,896,323</td><td>228,116</td>
+          <td class="mom-up">▲59.0%</td><td class="mom-down">▼47.9%</td>
+          <td class="mom-up">▲5.4%</td><td class="mom-down">▼25.9%</td>
+          <td>Tencent</td><td>Tencent</td><td>MOBA</td><td>Cartoony</td><td>3D</td><td>League of Legends</td><td>Console / PC</td>
+        </tr>
+        <tr>
+          <td class="rank">10</td><td class="game-name">Naruto Mobile</td>
+          <td>413,870</td><td>$10,814,462</td><td>287,019</td>
+          <td class="mom-up">▲3.1%</td><td class="mom-up">▲51.5%</td>
+          <td class="mom-up">▲1.2%</td><td class="mom-down">▼11.5%</td>
+          <td>Tencent</td><td>Tencent</td><td>Action, MOBA</td><td>Anime</td><td>2D</td><td>Naruto</td><td>Anime</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="top-divider"></div>
+
+  <!-- SUMMARY SECTION -->
+  <div class="section-title" id="sectionSummary">📊 월간 핵심 지표 요약</div>
+  <div class="summary-grid" id="summaryGrid"></div>
+
+    <!-- CHART SECTION -->
+  <div class="section-title" id="sectionChart">📈 월별 추이</div>
+
+  <div class="analysis-card">
+    <div class="analysis-block">
+      <div class="analysis-metric-title" id="analysisRankTitle">📱 iOS 순위</div>
+      <div class="analysis-text" id="analysisRank">
+        • <span class="game-tag wangzhe">왕자영요</span>: 11월 월간 매출 1위. iPhone 매출 순위는 월평균 1.4위로, 1~4위 사이에서 변동했다. <span class="event-tag">13일 한신 KPL 한정 스킨 출시 당일</span> 1위를 되찾았고, 이후 ‘오악’ 기원과 한정 스킨 복각이 이어지며 30일까지 1위를 유지했다.<br>• <span class="game-tag delta">Delta Force</span>: 11월 월간 매출 2위. iPhone 매출 순위는 월평균 2.6위로, 1~6위 사이에서 변동했다. <span class="event-tag">5일 ‘미광’ 시즌과 《Phantom Blade Zero》 콜라보 출시 당일</span> 1위에 올라 10일까지 유지했다.<br>• <span class="game-tag wuwei">Valorant Mobile</span>: 11월 월간 매출 4위. iPhone 매출 순위는 월평균 5.2위로, 3~9위 사이에서 변동했다. 월초 <span class="event-tag">발로란트 모바일 야시장 할인 기간</span>에 여러 날 3위를 기록했고, <span class="event-tag">26일 ‘새로운 주파수의 공명’ 버전 및 ‘그림자 포식자’ 시리즈 출시 후</span> 27일 다시 3위에 올랐다.
+      </div>
+    </div>
+    <div class="analysis-block">
+      <div class="analysis-metric-title" id="analysisRevenueTitle">💰 iOS 수익</div>
+      <div class="analysis-text" id="analysisRevenue">
+        • <span class="game-tag wangzhe">왕자영요</span>: 11월 매출은 약 $70.62M(MoM <span class="mom-down">▼40.5%</span>)이었다. <span class="event-tag">11월 26일 요와 샬롯의 한정 스킨이 복각되고 WB 우승 기념 사인이 출시되면서</span> 당월 일 매출 최고치인 약 $5.21M을 기록했다.<br>• <span class="game-tag delta">Delta Force</span>: 11월 매출은 약 $46.74M(MoM <span class="mom-up">▲51.0%</span>)이었다. <span class="event-tag">11월 5일 ‘미광’ 시즌 및 《Phantom Blade Zero》 콜라보 출시 당일</span> 매출이 당월 최고치인 약 $4.83M을 기록했다.<br>• <span class="game-tag wuwei">Valorant Mobile</span>: 11월 매출은 약 $18.15M(MoM <span class="mom-up">▲2.7%</span>)이었다. <span class="event-tag">발로란트 모바일 야시장 오픈 시점</span>에 당월 일 매출 최고치인 약 $1.04M을 기록했다.
+      </div>
+    </div>
+    <div class="analysis-block">
+      <div class="analysis-metric-title" id="analysisDauTitle">👥 DAU</div>
+      <div class="analysis-text" id="analysisDau">
+        • <span class="game-tag wangzhe">왕자영요</span>: A.DAU는 9,114,939(MoM <span class="mom-up">▲0.9%</span>)로 전월과 비슷한 수준이었다.<br>• <span class="game-tag delta">Delta Force</span>: A.DAU는 2,378,198(MoM <span class="mom-down">▼2.7%</span>)로 전월 대비 소폭 감소했다.<br>• <span class="game-tag wuwei">Valorant Mobile</span>: A.DAU는 260,935(MoM <span class="mom-down">▼5.7%</span>)로 전월 대비 감소했다.
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title" id="chartTitle">iOS 최고 매출 순위</div>
+        <div class="chart-subtitle"><span class="txt-kr">화평정영 · 왕자영요 · Delta Force · Valorant M　|　2026년 11월</span><span class="txt-cn">和平精英 · 王者荣耀 · Delta Force · 无畏契约手游　|　2026年11月</span></div>
+      </div>
+      <div class="period-group">
+        <button class="period-btn active" id="mRank" onclick="setMetric('rank')">📱 <span id="mRankLabel">iOS 순위</span></button>
+        <button class="period-btn" id="mRevenue" onclick="setMetric('revenue')">💰 <span id="mRevenueLabel">매출</span></button>
+        <button class="period-btn" id="mDau" onclick="setMetric('dau')">👥 <span id="mDauLabel">DAU</span></button>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="chart-wrapper" onmouseleave="hideHoverPanel()">
+      <canvas id="mainChart"></canvas>
+      <div class="hover-panel" id="hoverPanel">
+        <div class="hover-date" id="hoverDate">—</div>
+        <div id="hoverRows"></div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="merged-divider"></div>
+  <div class="section-title" id="sectionMkt">🧭 <span class="txt-kr">시장 동향 및 마케팅</span><span class="txt-cn">市场动向及营销</span></div>
+
+  <div class="merged-wrap" id="marketMergedSection">
+    <div class="mkt-summary-card">
+      <div class="top-text-title"><span class="txt-kr">⭐ 경쟁 게임 현황 비교</span><span class="txt-cn">⭐ 竞品游戏情况对比</span></div>
+      <div class="mkt-kpi-note" style="margin-bottom:18px;border-left:3px solid #b45309;padding-left:12px;">
+        <span class="txt-kr">11월 왕자영요는 KPL 연간 파이널과 글로벌 영웅 파티를 통해 대회와 커뮤니티의 관심을 이어갔고, ‘오악’ 기원과 한정 스킨 복각으로 BM 콘텐츠에 대한 관심도 유지했다. Delta Force는 ‘미광’ 시즌과 《Phantom Blade Zero》 콜라보에 이어 대회 혜택, 시리즈 외형, 《메탈 기어 솔리드 Δ: 스네이크 이터》 콜라보 뽑기를 선보였다. Valorant Mobile은 발로란트 모바일 야시장 할인을 이어가며 시리즈 스킨을 순차 출시하고 ‘새로운 주파수의 공명’ 버전을 공개했다. 발로란트 PC와 모바일의 누적 가입자가 각각 1억 명을 돌파했다는 소식도 발표했다. 두 슈팅 경쟁작 모두 매출은 증가했지만 일평균 활성 이용자 수는 감소했다.<span style="color:#c0392b;">(CP 관점에서 왕자영요의 대회와 한정 스킨 복각은 외부 화제성을 선점할 수 있다. 두 슈팅 경쟁작의 신규 시즌, IP 콜라보, 야시장 할인 및 신규 외형은 같은 장르 이용자의 관심과 지출을 분산시킬 가능성이 있다.)</span></span><span class="txt-cn">11月，王者荣耀围绕KPL年度总决赛和全球英雄派对延续赛事与社群话题，并以“五岳”祈愿及限定皮肤返场延续商业化热度。Delta Force上线“微光”赛季与《影之刃零》联动，随后以赛事福利、系列外观和《潜龙谍影Δ：食蛇者》联动抽奖接续新赛季热度。Valorant Mobile延续“手瓦夜市”折扣，连续上架系列皮肤并推出“新频共振”版本；月内官宣端手游注册用户分别突破1亿。两款射击竞品收入均有所增长，但日均活跃用户有所回落。<span style="color:#c0392b;">（*对CP而言，王者荣耀的赛事与限定返场可能占据外部声量；两款射击竞品的新赛季、IP联动、夜市折扣和外观上新则可能分散同类玩家的注意力与付费。）</span></span>
+      </div>
+      <div class="mkt-summary-grid">
+        <div class="mkt-summary-item g1">
+          <div class="mkt-summary-game"><span class="txt-kr">왕자영요</span><span class="txt-cn">王者荣耀</span></div>
+          <div class="mkt-kpi-badges">
+            <span class="mkt-kpi-badge b-rank"><span class="txt-kr">iOS 평균 순위 1.43위 (<span class="mom-down">▼0.43</span>)</span><span class="txt-cn">iOS平均排名 第1.43位（<span class="mom-down">▼0.43</span>）</span></span>
+            <span class="mkt-kpi-badge b-rev"><span class="txt-kr">매출 MoM <span class="mom-down">▼40.5%</span>　YoY <span class="mom-down">▼5.9%</span></span><span class="txt-cn">流水 MoM <span class="mom-down">▼40.5%</span>　YoY <span class="mom-down">▼5.9%</span></span></span>
+            <span class="mkt-kpi-badge b-dau"><span class="txt-kr">A.DAU MoM <span class="mom-up">▲0.9%</span>　YoY <span class="mom-down">▼3.6%</span></span><span class="txt-cn">A.DAU MoM <span class="mom-up">▲0.9%</span>　YoY <span class="mom-down">▼3.6%</span></span></span>
+          </div>
+          <div class="mkt-kpi-note">
+            <span class="txt-kr">11월 왕자영요의 iPhone 매출 순위는 월평균 1.4위였으며, 11월 13일부터 30일까지 1위를 유지했다. iOS 매출은 약 <strong>$70.62M</strong>(MoM <span class="mom-down">▼40.5%</span>), A.DAU는 <strong>9,114,939</strong>(MoM <span class="mom-up">▲0.9%</span>)였다. 26일 요 ‘산해·창뢰인’과 샬롯 ‘부생망’ 스킨 복각 및 WB 우승 기념 사인 출시에 힘입어 당월 일 매출 최고치인 약 <strong>$5.21M</strong>을 기록했다.</span><span class="txt-cn">11月，王者荣耀iPhone畅销榜平均排名第1.4位，11月13日至30日保持第1。iOS流水约<strong>$70.62M</strong>（MoM <span class="mom-down">▼40.5%</span>），A.DAU为<strong>9,114,939</strong>（MoM <span class="mom-up">▲0.9%</span>）。26日曜“山海·苍雷引”、夏洛特“浮生妄”返场并上架WB冠军签名，当日流水达到本月峰值约<strong>$5.21M</strong>。</span>
+          </div>
+          <ul class="mkt-bullets">
+            <li><span class="txt-kr"><strong>인게임 동향：</strong>11월 왕자영요는 아련 ‘갓 구운 순간’과 한신 KPL 한정 스킨 ‘축소습몽’을 차례로 출시했다. 17일에는 글로벌 영웅 파티를 열고 신규 영웅 버터플라이와 조조 ‘운명의 왕’ 스킨을 무료로 획득할 수 있는 이벤트를 시작했다. 20일부터 ‘산하지·오악’ 기원을 진행했으며, 하순에는 다수의 스킨을 복각하고 베이징 WB 우승 기념 사인을 출시했다.</span><span class="txt-cn"><strong>游戏内动态：</strong>11月，王者荣耀游戏内先后上架亚连“出炉时刻”与韩信KPL限定皮肤“逐霄拾梦”。17日开启全球英雄派对，推出新英雄刀锋宝贝和曹操“命定之王”皮肤免费获取活动；20日起开启“山河志·五岳”祈愿，下旬返场多款皮肤并上架北京WB冠军签名。</span></li>
+            <li><span class="txt-kr"><strong>아웃게임 동향：</strong>11월 왕자영요는 KPL 10주년 연간 파이널을 홍보하고 시리즈 스토리 《우리의 시대》를 선보였다. 같은 기간 원몽 스킨의 음성 대사를 공모하고 겨울 테마 커뮤니티 이벤트를 진행했다. 30일 S46 시즌 프리뷰 방송에서는 신규 영웅 복학과 ‘공명의 전투’ 모드를 공개하고 12월 선전에서 열릴 왕자영요 연말 파티를 예고했다. 대회 콘텐츠와 이용자 참여형 음성 제작으로 KPL에 대한 관심과 이용자 참여를 이어가고, 시즌 프리뷰를 통해 다음 달 업데이트를 알렸다.</span><span class="txt-cn"><strong>游戏外动态：</strong>11月，王者荣耀游戏外方面围绕KPL十周年年度总决赛开展赛事传播，并推出系列故事《我们的时代》；同期征集源梦皮肤语音台词，开展冬日社群互动。30日举行S46赛季前瞻直播，公布新英雄伏鹤与共鸣之战玩法并预告了12月将在深圳举办的王者年末派对。赛事内容和语音共创旨在延续KPL话题并增加玩家参与，赛季前瞻则为下月更新预热。</span></li>
+          </ul>
+        </div>
+        <div class="mkt-summary-item g2">
+          <div class="mkt-summary-game">Delta Force</div>
+          <div class="mkt-kpi-badges">
+            <span class="mkt-kpi-badge b-rank"><span class="txt-kr">iOS 평균 순위 2.6위 (<span class="mom-up">▲0.95</span>)</span><span class="txt-cn">iOS平均排名 第2.6位（<span class="mom-up">▲0.95</span>）</span></span>
+            <span class="mkt-kpi-badge b-rev"><span class="txt-kr">매출 MoM <span class="mom-up">▲51.0%</span>　YoY <span class="mom-down">▼12.6%</span></span><span class="txt-cn">流水 MoM <span class="mom-up">▲51.0%</span>　YoY <span class="mom-down">▼12.6%</span></span></span>
+            <span class="mkt-kpi-badge b-dau"><span class="txt-kr">A.DAU MoM <span class="mom-down">▼2.7%</span>　YoY <span class="mom-up">▲12.0%</span></span><span class="txt-cn">A.DAU MoM <span class="mom-down">▼2.7%</span>　YoY <span class="mom-up">▲12.0%</span></span></span>
+          </div>
+          <div class="mkt-kpi-note">
+            <span class="txt-kr">11월 Delta Force의 매출 순위는 월평균 2.6위였으며, 신규 버전 업데이트 이후 5~10일 연속 1위를 기록했다. iOS 매출은 약 <strong>$46.74M</strong>(MoM <span class="mom-up">▲51.0%</span>), A.DAU는 <strong>2,378,198</strong>(MoM <span class="mom-down">▼2.7%</span>)였다. ‘미광’ 시즌과 《Phantom Blade Zero》 콜라보 출시 당일 매출이 당월 최고치인 약 <strong>$4.83M</strong>을 기록했다.</span><span class="txt-cn">11月，Delta Force 畅销榜平均排名第2.6位，在新版本更新后，5日至10日连续位居第1。iOS流水约<strong>$46.74M</strong>（MoM <span class="mom-up">▲51.0%</span>），A.DAU为<strong>2,378,198</strong>（MoM <span class="mom-down">▼2.7%</span>）。在“微光”赛季与《影之刃零》联动上线当日，流水达到本月峰值约<strong>$4.83M</strong>。</span>
+          </div>
+          <ul class="mkt-bullets">
+            <li><span class="txt-kr"><strong>인게임 동향：</strong>11월 5일 Delta Force는 ‘미광’ 시즌과 《Phantom Blade Zero》 콜라보를 출시하고 신규 맵, 오퍼레이터 및 콜라보 보상을 선보였다. 이어 ‘대형 붉은 벽돌’과 ‘저우저우 무기고’ 이벤트를 시작하고 13일에는 ‘백망적련’ 시리즈 외형을 출시했다. 중순에는 비컨 월드컵 대회 센터를 열고 시청 혜택과 대회 기념 외형을 선보였다. 하순에는 ‘흑조폭파’ 시즌 후반부를 시작하고 《메탈 기어 솔리드 Δ: 스네이크 이터》 콜라보 미션과 유료 뽑기 외형을 출시했다.</span><span class="txt-cn"><strong>游戏内动态：</strong>11月，Delta Force于5日上线“微光”赛季及《影之刃零》联动，新增地图、干员和联动福利；随后开启“大红砖”与“洲洲军火库”活动，13日上架“白蟒赤练”系列外观。月中开放烽火世界杯赛事中心与观赛福利并推出赛事纪念外观；下旬开启黑潮爆破下赛季，上线《潜龙谍影Δ：食蛇者》联动任务和付费抽奖外观。</span></li>
+            <li><span class="txt-kr"><strong>아웃게임 동향：</strong>11월 Delta Force는 선양, 상하이, 충칭, 항저우 등에서 100개 대학 리그를 진행하고 인플루언서와 프로 선수가 이용자와 함께하는 현장 프로그램을 마련했다. 12일에는 QQ뮤직과 ‘저우저우 싱어송라이터’ AI 음악 창작 이벤트를 시작해 이용자 작품을 공모했다. 대학 리그를 통해 캠퍼스에서 대회를 즐길 기회를 제공하고, 음악 공모를 통해 이용자의 커뮤니티 참여를 이어갔다.</span><span class="txt-cn"><strong>游戏外动态：</strong>11月，Delta Force游戏外方面在沈阳、上海、重庆和杭州等城市推进百校联赛，并安排达人与职业选手参与现场互动；12日联合QQ音乐开启“洲洲唱作人”AI音乐创作活动，面向玩家征集作品。百校联赛将竞技内容带入校园场景，AI音乐征集则通过玩家创作延长社区参与。</span></li>
+          </ul>
+        </div>
+        <div class="mkt-summary-item g3">
+          <div class="mkt-summary-game"><span class="txt-kr">Valorant M</span><span class="txt-cn">Valorant Mobile</span></div>
+          <div class="mkt-kpi-badges">
+            <span class="mkt-kpi-badge b-rank"><span class="txt-kr">iOS 평균 순위 5.23위 (<span class="mom-up">▲1.16</span>)</span><span class="txt-cn">iOS平均排名 第5.23位（<span class="mom-up">▲1.16</span>）</span></span>
+            <span class="mkt-kpi-badge b-rev"><span class="txt-kr">매출 MoM <span class="mom-up">▲2.7%</span>　YoY <span class="mom-up">▲14.1%</span></span><span class="txt-cn">流水 MoM <span class="mom-up">▲2.7%</span>　YoY <span class="mom-up">▲14.1%</span></span></span>
+            <span class="mkt-kpi-badge b-dau"><span class="txt-kr">A.DAU MoM <span class="mom-down">▼5.7%</span>　YoY <span class="mom-down">▼31.5%</span></span><span class="txt-cn">A.DAU MoM <span class="mom-down">▼5.7%</span>　YoY <span class="mom-down">▼31.5%</span></span></span>
+          </div>
+          <div class="mkt-kpi-note">
+            <span class="txt-kr">11월 Valorant Mobile의 매출 순위는 월평균 5.2위로, 3~9위 사이에서 변동했다. iOS 매출은 약 <strong>$18.15M</strong>(MoM <span class="mom-up">▲2.7%</span>), A.DAU는 <strong>260,935</strong>(MoM <span class="mom-down">▼5.7%</span>)였다. 1일 발로란트 모바일 야시장 기간 한정 할인에 힘입어 당월 일 매출 최고치인 약 <strong>$1.04M</strong>을 기록했다.<br>또한 2026년 11월 11일, PC와 모바일의 누적 가입자가 각각 1억 명을 돌파했다고 공식 발표했다.</span><span class="txt-cn">11月，Valorant Mobile 畅销榜平均排名第5.2位，在第3～9位间波动。iOS流水约<strong>$18.15M</strong>（MoM <span class="mom-up">▲2.7%</span>），A.DAU为<strong>260,935</strong>（MoM <span class="mom-down">▼5.7%</span>）。1日受到“手瓦夜市”限时折扣影响，当日流水达到本月峰值约<strong>$1.04M</strong>。<br>此外，在2026.11.11 官宣端手游注册用户双双破亿</span>
+          </div>
+          <ul class="mkt-bullets">
+            <li><span class="txt-kr"><strong>인게임 동향：</strong>11월 Valorant Mobile은 ‘치우천습’, ‘MK.VII 리버티’, ‘메이지펑크//2.0’, ‘그림자 포식자’ 등 시리즈 스킨 4종을 순차 출시했다. 발로란트 모바일 야시장 할인 카드 뒤집기 이벤트를 이어갔으며, 중순에는 ‘가을의 속삭임’ 플레이어 카드와 R포인트 등을 제공하는 이벤트를 진행했다. 26일 ‘새로운 주파수의 공명’ 버전을 출시하면서 전략가 요원 ‘믹스’, 주 무기 ‘워든’ 및 시즌 패스를 선보였다.</span><span class="txt-cn"><strong>游戏内动态：</strong>11月，Valorant Mobile游戏内先后上架【炽羽天袭】【MK.VII 自由强袭】【奇幻朋克//2.0】【噬影者】四套系列皮肤，手瓦夜市打折翻牌活动持续，月中开展“秋之语”卡面和R点等福利活动。26日上线“新频共振”版本，推出控场英雄“迷核”、主战武器“悍狼”和赛季通行证。</span></li>
+            <li><span class="txt-kr"><strong>아웃게임 동향：</strong>11월 Valorant Mobile은 쿠디커피 테마 매장 콜라보와 월말 ‘새로운 주파수의 공명’ 버전 홍보를 중심으로 아웃게임 활동을 진행했다. 테마 매장을 통해 이용자가 오프라인에서 게임을 접할 기회를 넓혔고, 사전 홍보로 26일 출시되는 신규 콘텐츠에 대한 관심을 모았다.</span><span class="txt-cn"><strong>游戏外动态：</strong>11月，Valorant Mobile的游戏外动态集中于库迪咖啡主题店联动，以及围绕月末“新频共振”新版本做官方宣传。主题店联动增加线下接触点，版本宣传则为26日的新内容上线积累关注。</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mkt-tabs" id="mktTabs">
+      <button class="mkt-tab-btn g1 active" data-tab="1"><span class="txt-kr">왕자영요</span><span class="txt-cn">王者荣耀</span></button>
+      <button class="mkt-tab-btn g2" data-tab="2"><span class="txt-kr">Delta Force</span><span class="txt-cn">三角洲行动</span></button>
+      <button class="mkt-tab-btn g3" data-tab="3"><span class="txt-kr">Valorant M</span><span class="txt-cn">无畏契约手游</span></button>
+    </div>
+    <div class="mkt-panel active" data-game="1"><div class="mkt-panel-card">
+      <div class="mkt-kpi"><div class="mkt-kpi-rank-line">
+        <span class="txt-kr">iOS 순위: 11월 월간 매출 1위. iPhone 매출 순위는 월평균 1.4위로, 1~4위 사이에서 변동했다. 13일 한신 KPL 한정 스킨 출시 당일 1위를 되찾았고, 이후 ‘오악’ 기원과 한정 스킨 복각이 이어지며 30일까지 1위를 유지했다.</span>
+        <span class="txt-cn">iOS排名：11月月流水榜第1位；iPhone畅销榜全月平均排名第1.4位，在第1～4位间波动。13日韩信KPL限定皮肤上架当日回到第1，随后“五岳”祈愿及限定返场接续，至30日持续居首。</span>
+      </div><ul class="mkt-kpi-list">
+        <li><span class="txt-kr">11월 왕자영요의 iPhone 매출 순위는 월평균 1.4위였으며, 11월 13일부터 30일까지 1위를 유지했다. iOS 매출은 약 <strong>$70.62M</strong>(MoM <span class="mom-down">▼40.5%</span>), A.DAU는 <strong>9,114,939</strong>(MoM <span class="mom-up">▲0.9%</span>)였다. 26일 요 ‘산해·창뢰인’과 샬롯 ‘부생망’ 스킨 복각 및 WB 우승 기념 사인 출시에 힘입어 당월 일 매출 최고치인 약 <strong>$5.21M</strong>을 기록했다.</span><span class="txt-cn">11月，王者荣耀iPhone畅销榜平均排名第1.4位，11月13日至30日保持第1。iOS流水约<strong>$70.62M</strong>（MoM <span class="mom-down">▼40.5%</span>），A.DAU为<strong>9,114,939</strong>（MoM <span class="mom-up">▲0.9%</span>）。26日曜“山海·苍雷引”、夏洛特“浮生妄”返场并上架WB冠军签名，当日流水达到本月峰值约<strong>$5.21M</strong>。</span></li>
+      </ul></div>
+      <div class="mkt-table-wrap"><table class="mkt-table mkt-color-scale"><thead><tr><th><span class="txt-kr">왕자영요 Revenue</span><span class="txt-cn">王者荣耀 Revenue</span></th><th><span class="txt-kr">1월</span><span class="txt-cn">1月</span></th><th><span class="txt-kr">2월</span><span class="txt-cn">2月</span></th><th><span class="txt-kr">3월</span><span class="txt-cn">3月</span></th><th><span class="txt-kr">4월</span><span class="txt-cn">4月</span></th><th><span class="txt-kr">5월</span><span class="txt-cn">5月</span></th><th><span class="txt-kr">6월</span><span class="txt-cn">6月</span></th><th><span class="txt-kr">7월</span><span class="txt-cn">7月</span></th><th><span class="txt-kr">8월</span><span class="txt-cn">8月</span></th><th><span class="txt-kr">9월</span><span class="txt-cn">9月</span></th><th><span class="txt-kr">10월</span><span class="txt-cn">10月</span></th><th class="mkt-highlight-col mkt-top-border"><span class="txt-kr">11월</span><span class="txt-cn">11月</span></th><th><span class="txt-kr">12월</span><span class="txt-cn">12月</span></th></tr></thead><tbody><tr class="row-2025"><td class="mkt-row-label">2025</td><td>$150,665,261</td><td>$137,191,803</td><td>$84,401,767</td><td>$134,889,734</td><td>$135,172,796</td><td>$104,849,995</td><td>$123,405,420</td><td>$130,968,157</td><td>$94,791,828</td><td>$126,280,884</td><td class="mkt-highlight-col">$75,047,723</td><td>$71,151,787</td></tr><tr class="row-2026"><td class="mkt-row-label">2026</td><td><strong>$148,212,582</strong></td><td><strong>$121,345,715</strong></td><td><strong>$113,676,374</strong></td><td><strong>$121,440,822</strong></td><td><strong>$132,274,288</strong></td><td><strong>$100,413,026</strong></td><td><strong>$136,438,868</strong></td><td><strong>$124,871,366</strong></td><td><strong>$120,522,745</strong></td><td><strong>$118,603,379</strong></td><td class="mkt-highlight-col"><strong>$70,624,139</strong></td><td>—</td></tr><tr class="row-mom"><td class="mkt-row-label">MoM</td><td class="mom-up">▲108.3%</td><td class="mom-down">▼18.1%</td><td class="mom-down">▼6.3%</td><td class="mom-up">▲6.8%</td><td class="mom-up">▲8.9%</td><td class="mom-down">▼24.1%</td><td class="mom-up">▲35.9%</td><td class="mom-down">▼8.5%</td><td class="mom-down">▼3.5%</td><td class="mom-down">▼1.6%</td><td class="mkt-highlight-col mom-down">▼40.5%</td><td>-</td></tr><tr class="row-yoy"><td class="mkt-row-label">YoY</td><td class="mom-down">▼1.6%</td><td class="mom-down">▼11.6%</td><td class="mom-up">▲34.7%</td><td class="mom-down">▼10.0%</td><td class="mom-down">▼2.1%</td><td class="mom-down">▼4.2%</td><td class="mom-up">▲10.6%</td><td class="mom-down">▼4.7%</td><td class="mom-up">▲27.1%</td><td class="mom-down">▼6.1%</td><td class="mkt-highlight-col mkt-bottom-border mom-down">▼5.9%</td><td>-</td></tr></tbody></table></div><div class="mkt-table-wrap"><table class="mkt-table mkt-color-scale"><thead><tr><th><span class="txt-kr">왕자영요 A.DAU</span><span class="txt-cn">王者荣耀 A.DAU</span></th><th><span class="txt-kr">1월</span><span class="txt-cn">1月</span></th><th><span class="txt-kr">2월</span><span class="txt-cn">2月</span></th><th><span class="txt-kr">3월</span><span class="txt-cn">3月</span></th><th><span class="txt-kr">4월</span><span class="txt-cn">4月</span></th><th><span class="txt-kr">5월</span><span class="txt-cn">5月</span></th><th><span class="txt-kr">6월</span><span class="txt-cn">6月</span></th><th><span class="txt-kr">7월</span><span class="txt-cn">7月</span></th><th><span class="txt-kr">8월</span><span class="txt-cn">8月</span></th><th><span class="txt-kr">9월</span><span class="txt-cn">9月</span></th><th><span class="txt-kr">10월</span><span class="txt-cn">10月</span></th><th class="mkt-highlight-col mkt-top-border"><span class="txt-kr">11월</span><span class="txt-cn">11月</span></th><th><span class="txt-kr">12월</span><span class="txt-cn">12月</span></th></tr></thead><tbody><tr class="row-2025"><td class="mkt-row-label">2025</td><td>11,091,615</td><td>9,660,963</td><td>10,600,517</td><td>9,900,279</td><td>10,106,893</td><td>10,076,221</td><td>9,895,497</td><td>9,713,288</td><td>9,547,243</td><td>9,638,666</td><td class="mkt-highlight-col">9,454,940</td><td>9,241,123</td></tr><tr class="row-2026"><td class="mkt-row-label">2026</td><td><strong>9,673,415</strong></td><td><strong>9,613,916</strong></td><td><strong>8,719,966</strong></td><td><strong>9,141,139</strong></td><td><strong>9,307,754</strong></td><td><strong>9,300,252</strong></td><td><strong>9,115,441</strong></td><td><strong>9,064,390</strong></td><td><strong>9,092,751</strong></td><td><strong>9,035,612</strong></td><td class="mkt-highlight-col"><strong>9,114,939</strong></td><td>—</td></tr><tr class="row-mom"><td class="mkt-row-label">MoM</td><td class="mom-up">▲4.7%</td><td class="mom-down">▼0.6%</td><td class="mom-down">▼9.3%</td><td class="mom-up">▲4.8%</td><td class="mom-up">▲1.8%</td><td class="mom-down">▼0.1%</td><td class="mom-down">▼2.0%</td><td class="mom-down">▼0.6%</td><td class="mom-up">▲0.3%</td><td class="mom-down">▼0.6%</td><td class="mkt-highlight-col mom-up">▲0.9%</td><td>-</td></tr><tr class="row-yoy"><td class="mkt-row-label">YoY</td><td class="mom-down">▼12.8%</td><td class="mom-down">▼0.5%</td><td class="mom-down">▼17.7%</td><td class="mom-down">▼7.7%</td><td class="mom-down">▼7.9%</td><td class="mom-down">▼7.7%</td><td class="mom-down">▼7.9%</td><td class="mom-down">▼6.7%</td><td class="mom-down">▼4.8%</td><td class="mom-down">▼6.3%</td><td class="mkt-highlight-col mkt-bottom-border mom-down">▼3.6%</td><td>-</td></tr></tbody></table></div>
+      <div class="mkt-subtitle"><span class="txt-kr">게임 내 동향</span><span class="txt-cn">游戏内动态</span></div>
+      <ul class="mkt-kpi-list"><li><span class="txt-kr">11월 왕자영요는 아련 ‘갓 구운 순간’과 한신 KPL 한정 스킨 ‘축소습몽’을 차례로 출시했다. 17일에는 글로벌 영웅 파티를 열고 신규 영웅 버터플라이와 조조 ‘운명의 왕’ 스킨을 무료로 획득할 수 있는 이벤트를 시작했다. 20일부터 ‘산하지·오악’ 기원을 진행했으며, 하순에는 다수의 스킨을 복각하고 베이징 WB 우승 기념 사인을 출시했다.</span><span class="txt-cn">11月，王者荣耀游戏内先后上架亚连“出炉时刻”与韩信KPL限定皮肤“逐霄拾梦”。17日开启全球英雄派对，推出新英雄刀锋宝贝和曹操“命定之王”皮肤免费获取活动；20日起开启“山河志·五岳”祈愿，下旬返场多款皮肤并上架北京WB冠军签名。</span></li></ul>
+      <div class="mkt-table-wrap"><table class="mkt-table"><colgroup><col style="width:17%"><col style="width:14%"><col style="width:58%"><col style="width:11%"></colgroup><thead><tr><th><span class="txt-kr">일시</span><span class="txt-cn">时间</span></th><th><span class="txt-kr">유형</span><span class="txt-cn">类型</span></th><th><span class="txt-kr">내용</span><span class="txt-cn">内容</span></th><th>Link</th></tr></thead><tbody><tr><td>2026.11.05</td><td><span class="mkt-badge b-version"><span class="txt-kr">버전 업데이트/상점 신상품</span><span class="txt-cn">版本更新/商城上新</span></span></td><td class="left"><span class="txt-kr">11월 5일 업데이트에서 영웅 밸런스를 조정하고 아련의 용자 등급 스킨 ‘갓 구운 순간’을 출시했다. 488점권 또는 스킨 조각 48개로 획득할 수 있다.</span><span class="txt-cn">11月5日更新并调整英雄平衡；亚连勇者皮肤“出炉时刻”上架，可用488点券或48皮肤碎片获取。</span></td><td><a href="https://pvp.qq.com/web201706/newsdetail.shtml?tid=812092" target="_blank">Link ↗</a><br><a href="https://www.taptap.cn/moment/867166964924026213" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.13–11.19</td><td><span class="mkt-badge b-commerce"><span class="txt-kr">KPL 한정 스킨/BM</span><span class="txt-cn">KPL限定皮肤/商业化</span></span></td><td class="left"><span class="txt-kr">KPL 연간 파이널 기념 스킨 한신 ‘축소습몽’을 60점권에 기간 한정 판매했다. 13~16일에는 일부 KPL 대회 스킨을 기간 한정으로 체험할 수 있었다.</span><span class="txt-cn">KPL年度总决赛纪念皮肤韩信“逐霄拾梦”限时上架，售价60点券；13日至16日开放精选KPL赛事皮肤限时体验。</span></td><td><a href="https://www.taptap.cn/moment/868937897376482615" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.17</td><td><span class="mkt-badge b-version"><span class="txt-kr">버전 업데이트/신규 영웅/혜택</span><span class="txt-cn">版本更新/新英雄/福利</span></span></td><td class="left"><span class="txt-kr">글로벌 영웅 파티를 시작하고 신규 영웅 버터플라이 출시와 함께 무료 획득 이벤트를 열었다. 글로벌 영웅 9종을 12월 17일까지 체험할 수 있다. 조조 용자 등급 스킨 ‘운명의 왕’ 무료 획득 이벤트와 글로벌 스킨 투표도 진행했다.</span><span class="txt-cn">全球英雄派对开启；刀锋宝贝上线并开放免费获取活动，9位全球英雄限时体验至12月17日。开启曹操勇者皮肤“命定之王”免费获取活动，并开放全球皮肤票选；</span></td><td><a href="https://pvp.qq.com/web201706/newsdetail.shtml?tid=812644" target="_blank">Link ↗</a><br><a href="https://voice.hupu.com/bbs/643973682" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.20–12.20</td><td><span class="mkt-badge b-commerce"><span class="txt-kr">기원/한정 스킨 복각</span><span class="txt-cn">祈愿/限定返场</span></span></td><td class="left"><span class="txt-kr">쥐의 해 한정 스킨을 복각하는 ‘산하지·오악’ 기원을 시작했다. 가라 ‘태화’, 한신 ‘비형’, 전위 ‘대종’, 견희 ‘유항’, 장주 ‘현숭’과 가라 성전설·한신 성원 외형을 보상 풀에 추가했다.</span><span class="txt-cn">“山河志·五岳”鼠年限定返场祈愿开启，伽罗“太华”、韩信“飞衡”、典韦“岱宗”、甄姬“幽恒”、庄周“玄嵩”，以及伽罗星传说、韩信星元外观加入奖池。</span></td><td><a href="https://pvp.qq.com/web201706/newsdetail.shtml?tid=812644" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.20–11.29</td><td><span class="mkt-badge b-esports"><span class="txt-kr">대회 혜택</span><span class="txt-cn">赛事福利</span></span></td><td class="left"><span class="txt-kr">KNC 권역 간 대회 시청 이벤트를 진행하고 KPL 파이널 우승 기념 한정 음성의 기간 한정 획득 일정을 안내했다.</span><span class="txt-cn">开展KNC跨区赛事观赛活动，并推出KPL总决赛冠军限定语音限时获取安排。</span></td><td><a href="https://pvp.qq.com/web201706/newsdetail.shtml?tid=812644" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.24–11.30</td><td><span class="mkt-badge b-commerce"><span class="txt-kr">한정 스킨/선행 복각</span><span class="txt-cn">限定皮肤/抢先返场</span></span></td><td class="left"><span class="txt-kr">12월 월간 혜택북 출시에 앞서 공식 이벤트 페이지에서 백리현책 ‘초원렵역’과 나타 ‘축몽지익’을 먼저 복각했다.</span><span class="txt-cn">百里玄策“超元猎域”、哪吒“逐梦之翼”在12月月度福利礼册上线前通过官方活动页抢先返场。</span></td><td><a href="https://pvp.qq.com/web201706/newsdetail.shtml?tid=812644" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.26–12.02</td><td><span class="mkt-badge b-commerce"><span class="txt-kr">BM/복각</span><span class="txt-cn">商业化/返场</span></span></td><td class="left"><span class="txt-kr">요 ‘산해·창뢰인’과 샬롯 ‘부생망’을 각각 1,788점권에 기간 한정 복각하고, 스킨별로 358점권 할인 쿠폰을 제공했다.</span><span class="txt-cn">曜“山海·苍雷引”和夏洛特“浮生妄”以每款1788点券限时返场，并提供各358点券优惠券。</span></td><td><a href="https://pvp.qq.com/web201706/newsdetail.shtml?tid=813031" target="_blank">Link ↗</a></td></tr>
+<tr><td><span class="txt-kr">2026.11.26부터</span><span class="txt-cn">2026.11.26起</span></td><td><span class="mkt-badge b-commerce"><span class="txt-kr">BM/대회 기념 사인</span><span class="txt-cn">商业化/赛事签名</span></span></td><td class="left"><span class="txt-kr">베이징 WB 우승 기념 사인을 출시했다. 동적 사인은 358점권, 정적 사인은 118점권이며, 첫 주에는 각각 286점권과 94점권에 판매했다.</span><span class="txt-cn">北京WB冠军动态与静态签名上架，分别为358点券、118点券，首周价格分别为286、94点券。</span></td><td><a href="https://pvp.qq.com/web201706/newsdetail.shtml?tid=813031" target="_blank">Link ↗</a></td></tr>
+<tr><td><span class="txt-kr">2026.11.25 예고 / 12.01 시작 예정</span><span class="txt-cn">2026.11.25预告/12.01计划开启</span></td><td><span class="mkt-badge b-event"><span class="txt-kr">다음 달 혜택 티징</span><span class="txt-cn">下月福利预热</span></span></td><td class="left"><span class="txt-kr">12월 1일부터 월간 혜택북에서 노부자 ‘순채악장’을 확률에 따라 무료로 획득할 수 있다고 예고했다. 2027년 1월 1일부터는 상점에서 직접 판매할 예정이다.</span><span class="txt-cn">预告老夫子“巡彩乐章”从12月1日起加入月度福利礼册免费概率获取；2027年1月1日起计划商城直售。</span></td><td><a href="https://pvp.qq.com/web201706/newsdetail.shtml?tid=813031" target="_blank">Link ↗</a><br><a href="https://weibo.com/5698023579/RsZuttXZP" target="_blank">Link ↗</a></td></tr>
+</tbody></table></div>
+      <div class="mkt-subtitle"><span class="txt-kr">게임 외 동향</span><span class="txt-cn">游戏外动态</span></div>
+      <ul class="mkt-kpi-list"><li><span class="txt-kr">11월 왕자영요는 KPL 10주년 연간 파이널을 홍보하고 시리즈 스토리 《우리의 시대》를 선보였다. 같은 기간 원몽 스킨의 음성 대사를 공모하고 겨울 테마 커뮤니티 이벤트를 진행했다. 30일 S46 시즌 프리뷰 방송에서는 신규 영웅 복학과 ‘공명의 전투’ 모드를 공개하고 12월 선전에서 열릴 왕자영요 연말 파티를 예고했다. 대회 콘텐츠와 이용자 참여형 음성 제작으로 KPL에 대한 관심과 이용자 참여를 이어가고, 시즌 프리뷰를 통해 다음 달 업데이트를 알렸다.</span><span class="txt-cn">11月，王者荣耀游戏外方面围绕KPL十周年年度总决赛开展赛事传播，并推出系列故事《我们的时代》；同期征集源梦皮肤语音台词，开展冬日社群互动。30日举行S46赛季前瞻直播，公布新英雄伏鹤与共鸣之战玩法并预告了12月将在深圳举办的王者年末派对。赛事内容和语音共创旨在延续KPL话题并增加玩家参与，赛季前瞻则为下月更新预热。</span></li></ul>
+      <div class="mkt-table-wrap"><table class="mkt-table"><colgroup><col style="width:17%"><col style="width:14%"><col style="width:58%"><col style="width:11%"></colgroup><thead><tr><th><span class="txt-kr">일시</span><span class="txt-cn">时间</span></th><th><span class="txt-kr">유형</span><span class="txt-cn">类型</span></th><th><span class="txt-kr">내용</span><span class="txt-cn">内容</span></th><th>Link</th></tr></thead><tbody><tr><td>2026.11.03–11.08</td><td><span class="mkt-badge b-ugc"><span class="txt-kr">이용자 공동 창작</span><span class="txt-cn">玩家共创</span></span></td><td class="left"><span class="txt-kr">사공진과 태을진인 원몽 스킨의 음성 대사를 공모했다.</span><span class="txt-cn">开启司空震、太乙真人源梦皮肤语音台词征集。</span></td><td><a href="https://pvp.qq.com/web201706/newsdetail.shtml?tid=812031" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.06–11.14</td><td><span class="mkt-badge b-esports"><span class="txt-kr">대회/10주년 콘텐츠</span><span class="txt-cn">赛事/十周年内容</span></span></td><td class="left"><span class="txt-kr">KPL 10주년 연간 파이널 홍보를 이어갔다.</span><span class="txt-cn">KPL十周年年度总决赛持续宣发</span></td><td><a href="https://m.weibo.cn/status/5362594282211508" target="_blank">Link ↗</a><br><a href="https://m.weibo.cn/status/5365305376245509" target="_blank">Link ↗</a></td></tr>
+<tr><td><span class="txt-kr">2026.11.13 발표 / 11.16부터</span><span class="txt-cn">2026.11.13发布/11.16起</span></td><td><span class="mkt-badge b-esports"><span class="txt-kr">대회/시리즈 콘텐츠</span><span class="txt-cn">赛事/系列内容</span></span></td><td class="left"><span class="txt-kr">KPL 10주년 시리즈 스토리 《우리의 시대》는 11월 16일~12월 10일 매주 월요일 본편을 공개하고, 화요일부터 금요일까지 비하인드 영상을 업데이트한다.</span><span class="txt-cn">KPL十周年系列故事《我们的时代》11月16日至12月10日每周一发布正片，周二至周五更新花絮。</span></td><td><a href="https://m.weibo.cn/status/5364890362710482" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.17</td><td><span class="mkt-badge b-ugc"><span class="txt-kr">시즌 테마 커뮤니티 이벤트</span><span class="txt-cn">季节互动</span></span></td><td class="left"><span class="txt-kr">‘겨울 손난로 선물’과 ‘포근한 온기 전하기’를 주제로 커뮤니티 이벤트를 진행했다.</span><span class="txt-cn">开展冬日暖手礼、毛茸茸送温暖主题社群互动。</span></td><td><a href="https://weibo.com/5698023579/RrNsJgUHx" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.30</td><td><span class="mkt-badge b-other"><span class="txt-kr">버전 프리뷰/라이브 방송</span><span class="txt-cn">版本前瞻/直播</span></span></td><td class="left"><span class="txt-kr">S46 시즌 프리뷰 방송에서 신규 영웅 ‘복학’, ‘공명의 전투’ 신규 시즌 모드 및 영웅 메커니즘 조정 내용을 공개했다.</span><span class="txt-cn">S46赛季前瞻直播举行，公布新英雄“伏鹤”及共鸣之战新赛季玩法，并介绍英雄机制调整等内容。</span></td><td><a href="https://weibo.com/5698023579/RsQ96hdnN" target="_blank">Link ↗</a><br><a href="https://www.sina.cn/news/detail/5371056697119845.html" target="_blank">Link ↗</a></td></tr>
+<tr><td><span class="txt-kr">2026.11.23 예고 / 12.05~12.06 개최 예정</span><span class="txt-cn">2026.11.23预告/12.05–12.06计划举办</span></td><td><span class="mkt-badge b-other"><span class="txt-kr">오프라인 이벤트 티징</span><span class="txt-cn">线下活动预热</span></span></td><td class="left"><span class="txt-kr">선전에서 열릴 ‘왕자영요 연말 파티’를 예고했다. 11월 말 기준으로는 다음 달 개최 예정인 행사다.</span><span class="txt-cn">预告“王者年末派对”将在深圳举办；截至11月末仍属下月活动。</span></td><td><a href="https://weibo.com/5698023579/RsKaF7T6M" target="_blank">Link ↗</a></td></tr>
+</tbody></table></div>
+    </div></div>
+    <div class="mkt-panel" data-game="2"><div class="mkt-panel-card">
+      <div class="mkt-kpi"><div class="mkt-kpi-rank-line">
+        <span class="txt-kr">iOS 순위: 11월 월간 매출 2위. iPhone 매출 순위는 월평균 2.6위로, 1~6위 사이에서 변동했다. 5일 ‘미광’ 시즌과 《Phantom Blade Zero》 콜라보 출시 당일 1위에 올라 10일까지 유지했다.</span>
+        <span class="txt-cn">iOS排名：11月月流水榜第2位；iPhone畅销榜全月平均排名第2.6位，在第1～6位间波动。5日“微光”赛季与《影之刃零》联动上线当日升至第1，并持续至10日。</span>
+      </div><ul class="mkt-kpi-list">
+        <li><span class="txt-kr">11월 Delta Force의 매출 순위는 월평균 2.6위였으며, 신규 버전 업데이트 이후 5~10일 연속 1위를 기록했다. iOS 매출은 약 <strong>$46.74M</strong>(MoM <span class="mom-up">▲51.0%</span>), A.DAU는 <strong>2,378,198</strong>(MoM <span class="mom-down">▼2.7%</span>)였다. ‘미광’ 시즌과 《Phantom Blade Zero》 콜라보 출시 당일 매출이 당월 최고치인 약 <strong>$4.83M</strong>을 기록했다.</span><span class="txt-cn">11月，Delta Force 畅销榜平均排名第2.6位，在新版本更新后，5日至10日连续位居第1。iOS流水约<strong>$46.74M</strong>（MoM <span class="mom-up">▲51.0%</span>），A.DAU为<strong>2,378,198</strong>（MoM <span class="mom-down">▼2.7%</span>）。在“微光”赛季与《影之刃零》联动上线当日，流水达到本月峰值约<strong>$4.83M</strong>。</span></li>
+      </ul></div>
+      <div class="mkt-table-wrap"><table class="mkt-table mkt-color-scale"><thead><tr><th><span class="txt-kr">Delta Force Revenue</span><span class="txt-cn">Delta Force Revenue</span></th><th><span class="txt-kr">1월</span><span class="txt-cn">1月</span></th><th><span class="txt-kr">2월</span><span class="txt-cn">2月</span></th><th><span class="txt-kr">3월</span><span class="txt-cn">3月</span></th><th><span class="txt-kr">4월</span><span class="txt-cn">4月</span></th><th><span class="txt-kr">5월</span><span class="txt-cn">5月</span></th><th><span class="txt-kr">6월</span><span class="txt-cn">6月</span></th><th><span class="txt-kr">7월</span><span class="txt-cn">7月</span></th><th><span class="txt-kr">8월</span><span class="txt-cn">8月</span></th><th><span class="txt-kr">9월</span><span class="txt-cn">9月</span></th><th><span class="txt-kr">10월</span><span class="txt-cn">10月</span></th><th class="mkt-highlight-col mkt-top-border"><span class="txt-kr">11월</span><span class="txt-cn">11月</span></th><th><span class="txt-kr">12월</span><span class="txt-cn">12月</span></th></tr></thead><tbody><tr class="row-2025"><td class="mkt-row-label">2025</td><td>$9,553,466</td><td>$6,035,206</td><td>$5,625,028</td><td>$11,781,905</td><td>$15,293,548</td><td>$12,345,097</td><td>$39,389,496</td><td>$30,505,936</td><td>$51,937,420</td><td>$49,201,000</td><td class="mkt-highlight-col">$53,472,085</td><td>$33,912,364</td></tr><tr class="row-2026"><td class="mkt-row-label">2026</td><td><strong>$43,733,017</strong></td><td><strong>$53,146,829</strong></td><td><strong>$34,210,497</strong></td><td><strong>$47,800,416</strong></td><td><strong>$53,161,308</strong></td><td><strong>$35,828,438</strong></td><td><strong>$39,597,567</strong></td><td><strong>$47,918,209</strong></td><td><strong>$44,742,014</strong></td><td><strong>$30,954,905</strong></td><td class="mkt-highlight-col"><strong>$46,740,601</strong></td><td>—</td></tr><tr class="row-mom"><td class="mkt-row-label">MoM</td><td class="mom-up">▲29.0%</td><td class="mom-up">▲21.5%</td><td class="mom-down">▼35.6%</td><td class="mom-up">▲39.7%</td><td class="mom-up">▲11.2%</td><td class="mom-down">▼32.6%</td><td class="mom-up">▲10.5%</td><td class="mom-up">▲21.0%</td><td class="mom-down">▼6.6%</td><td class="mom-down">▼30.8%</td><td class="mkt-highlight-col mom-up">▲51.0%</td><td>-</td></tr><tr class="row-yoy"><td class="mkt-row-label">YoY</td><td class="mom-up">▲357.8%</td><td class="mom-up">▲780.6%</td><td class="mom-up">▲508.2%</td><td class="mom-up">▲305.7%</td><td class="mom-up">▲247.6%</td><td class="mom-up">▲190.2%</td><td class="mom-up">▲0.5%</td><td class="mom-up">▲57.1%</td><td class="mom-down">▼13.9%</td><td class="mom-down">▼37.1%</td><td class="mkt-highlight-col mkt-bottom-border mom-down">▼12.6%</td><td>-</td></tr></tbody></table></div><div class="mkt-table-wrap"><table class="mkt-table mkt-color-scale"><thead><tr><th><span class="txt-kr">Delta Force A.DAU</span><span class="txt-cn">Delta Force A.DAU</span></th><th><span class="txt-kr">1월</span><span class="txt-cn">1月</span></th><th><span class="txt-kr">2월</span><span class="txt-cn">2月</span></th><th><span class="txt-kr">3월</span><span class="txt-cn">3月</span></th><th><span class="txt-kr">4월</span><span class="txt-cn">4月</span></th><th><span class="txt-kr">5월</span><span class="txt-cn">5月</span></th><th><span class="txt-kr">6월</span><span class="txt-cn">6月</span></th><th><span class="txt-kr">7월</span><span class="txt-cn">7月</span></th><th><span class="txt-kr">8월</span><span class="txt-cn">8月</span></th><th><span class="txt-kr">9월</span><span class="txt-cn">9月</span></th><th><span class="txt-kr">10월</span><span class="txt-cn">10月</span></th><th class="mkt-highlight-col mkt-top-border"><span class="txt-kr">11월</span><span class="txt-cn">11月</span></th><th><span class="txt-kr">12월</span><span class="txt-cn">12月</span></th></tr></thead><tbody><tr class="row-2025"><td class="mkt-row-label">2025</td><td>688,252</td><td>750,848</td><td>802,293</td><td>907,592</td><td>1,190,519</td><td>1,380,641</td><td>1,567,818</td><td>1,736,613</td><td>1,818,492</td><td>2,091,084</td><td class="mkt-highlight-col">2,123,130</td><td>2,173,554</td></tr><tr class="row-2026"><td class="mkt-row-label">2026</td><td><strong>2,272,253</strong></td><td><strong>2,503,926</strong></td><td><strong>2,440,468</strong></td><td><strong>2,418,433</strong></td><td><strong>2,488,517</strong></td><td><strong>2,419,622</strong></td><td><strong>2,476,753</strong></td><td><strong>2,493,533</strong></td><td><strong>2,421,279</strong></td><td><strong>2,444,551</strong></td><td class="mkt-highlight-col"><strong>2,378,198</strong></td><td>—</td></tr><tr class="row-mom"><td class="mkt-row-label">MoM</td><td class="mom-up">▲4.5%</td><td class="mom-up">▲10.2%</td><td class="mom-down">▼2.5%</td><td class="mom-down">▼0.9%</td><td class="mom-up">▲2.9%</td><td class="mom-down">▼2.8%</td><td class="mom-up">▲2.4%</td><td class="mom-up">▲0.7%</td><td class="mom-down">▼2.9%</td><td class="mom-up">▲1.0%</td><td class="mkt-highlight-col mom-down">▼2.7%</td><td>-</td></tr><tr class="row-yoy"><td class="mkt-row-label">YoY</td><td class="mom-up">▲230.1%</td><td class="mom-up">▲233.5%</td><td class="mom-up">▲204.2%</td><td class="mom-up">▲166.5%</td><td class="mom-up">▲109.0%</td><td class="mom-up">▲75.3%</td><td class="mom-up">▲58.0%</td><td class="mom-up">▲43.6%</td><td class="mom-up">▲33.1%</td><td class="mom-up">▲16.9%</td><td class="mkt-highlight-col mkt-bottom-border mom-up">▲12.0%</td><td>-</td></tr></tbody></table></div>
+      <div class="mkt-subtitle"><span class="txt-kr">게임 내 동향</span><span class="txt-cn">游戏内动态</span></div>
+      <ul class="mkt-kpi-list"><li><span class="txt-kr">11월 5일 Delta Force는 ‘미광’ 시즌과 《Phantom Blade Zero》 콜라보를 출시하고 신규 맵, 오퍼레이터 및 콜라보 보상을 선보였다. 이어 ‘대형 붉은 벽돌’과 ‘저우저우 무기고’ 이벤트를 시작하고 13일에는 ‘백망적련’ 시리즈 외형을 출시했다. 중순에는 비컨 월드컵 대회 센터를 열고 시청 혜택과 대회 기념 외형을 선보였다. 하순에는 ‘흑조폭파’ 시즌 후반부를 시작하고 《메탈 기어 솔리드 Δ: 스네이크 이터》 콜라보 미션과 유료 뽑기 외형을 출시했다.</span><span class="txt-cn">11月，Delta Force于5日上线“微光”赛季及《影之刃零》联动，新增地图、干员和联动福利；随后开启“大红砖”与“洲洲军火库”活动，13日上架“白蟒赤练”系列外观。月中开放烽火世界杯赛事中心与观赛福利并推出赛事纪念外观；下旬开启黑潮爆破下赛季，上线《潜龙谍影Δ：食蛇者》联动任务和付费抽奖外观。</span></li></ul>
+      <div class="mkt-table-wrap"><table class="mkt-table"><colgroup><col style="width:17%"><col style="width:14%"><col style="width:58%"><col style="width:11%"></colgroup><thead><tr><th><span class="txt-kr">일시</span><span class="txt-cn">时间</span></th><th><span class="txt-kr">유형</span><span class="txt-cn">类型</span></th><th><span class="txt-kr">내용</span><span class="txt-cn">内容</span></th><th>Link</th></tr></thead><tbody><tr><td><strong>2026.11.05</strong></td><td><span class="mkt-badge b-version"><span class="txt-kr">시즌 업데이트/IP 콜라보</span><span class="txt-cn">赛季更新/IP联动</span></span></td><td class="left"><span class="txt-kr"><strong>‘미광’ 시즌을 출시하고 바크시 진영 대항전, ‘AZ3-초임계’, ‘천제항’ 맵 및 돌격 오퍼레이터 ‘야화’를 추가했다. 《Phantom Blade Zero》 콜라보도 함께 시작했다.</strong></span><span class="txt-cn"><strong>“微光”赛季上线，新增巴克什阵营对抗、AZ3-超临界、“天际港”地图和突击型干员“野火”；《影之刃零》联动同步开启。</strong></span></td><td><a href="https://df.qq.com/cp/a20240906main/newsdetail.html?id=270362368040658313" target="_blank">Link ↗</a><br><a href="https://m.weibo.cn/status/5361862914608275" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.05–11.08</td><td><span class="mkt-badge b-commerce"><span class="txt-kr">혜택/BM</span><span class="txt-cn">福利/商业化</span></span></td><td class="left"><span class="txt-kr">‘미광의 순간’ 로그인 보상과 콜라보 미션을 통해 G3 ‘칠성’ 등을 획득할 수 있다. 실버윙 ‘뇌정지식’ 외형은 11월 7일 출시됐다.</span><span class="txt-cn">“微光时刻”登录福利和联动任务开放，可领取G3“七星”等奖励；银翼“雷霆之息”外观于11月7日登场。</span></td><td><a href="https://m.weibo.cn/status/5361862914608275" target="_blank">Link ↗</a><br><a href="https://m.weibo.cn/status/5362405343235799" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.12</td><td><span class="mkt-badge b-event"><span class="txt-kr">기간 한정 이벤트/복각</span><span class="txt-cn">限时活动/返场</span></span></td><td class="left"><span class="txt-kr">업데이트를 통해 ‘대형 붉은 벽돌’과 ‘저우저우 무기고’ 기간 한정 이벤트를 시작했다.</span><span class="txt-cn">更新开启“大红砖”和“洲洲军火库”限时活动</span></td><td><a href="https://df.qq.com/cp/a20240906main/newsdetail.html?id=4378192476826891595" target="_blank">Link ↗</a><br><a href="https://m.weibo.cn/status/5364439333208661" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.13–12.10</td><td><span class="mkt-badge b-collab"><span class="txt-kr">IP 콜라보/BM</span><span class="txt-cn">IP联动/商业化</span></span></td><td class="left"><span class="txt-kr">《Phantom Blade Zero》 콜라보 ‘백망적련’ 시리즈 외형을 기간 한정 판매했다.</span><span class="txt-cn">x《影之刃零》联动 “白蟒赤练”系列外观限时上架。</span></td><td><a href="https://m.weibo.cn/status/5364731829289052" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.19–11.20</td><td><span class="mkt-badge b-esports"><span class="txt-kr">대회 이벤트/BM</span><span class="txt-cn">赛事活动/商业化</span></span></td><td class="left"><span class="txt-kr">비컨 월드컵 대회 센터를 열고 시청자 참여 이벤트와 보상을 제공했다. 첫 대회 기념 시리즈 외형을 20일 출시했으며 12월 19일까지 한정 판매한다.</span><span class="txt-cn">烽火世界杯赛事中心、观赛互动与福利开放；首个赛事纪念系列外观于20日限时上架，售卖至12月19日。</span></td><td><a href="https://df.qq.com/cp/a20240906main/newsdetail.html?id=10000760238291496063" target="_blank">Link ↗</a><br><a href="https://df.qq.com/cp/a20240906main/newsdetail.html?id=5617013587825029314" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.26</td><td><span class="mkt-badge b-version"><span class="txt-kr">시즌 업데이트</span><span class="txt-cn">赛季更新</span></span></td><td class="left"><span class="txt-kr">‘흑조폭파’ D0 시즌 후반부 시작</span><span class="txt-cn">黑潮爆破D0下赛季开启</span></td><td><a href="https://df.qq.com/cp/a20240906main/newsdetail.html?id=2396302181574856392" target="_blank">Link ↗</a><br><a href="https://weibo.com/7852949543/RtiJOw6k2" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.27-2026.12.31</td><td><span class="mkt-badge b-collab"><span class="txt-kr">IP 콜라보/혜택</span><span class="txt-cn">IP联动/福利</span></span></td><td class="left"><span class="txt-kr">Delta Force × 《메탈 기어 솔리드 Δ: 스네이크 이터》 콜라보 이벤트에서 델타 코인 또는 델타 티켓으로 뽑기에 참여하면 ‘무명-네이키드 스네이크’ 오퍼레이터 외형과 S12K 콜라보 총기 스킨을 획득할 수 있다. SR-3M 총기 스킨은 미션 완료 시 무료로 제공한다.</span><span class="txt-cn">三角洲行动 x《潜龙谍影Δ：食蛇者》联动活动开启，开放三角币/三角券抽奖，可获得“无名-裸蛇”干员外观及S12K联动枪皮；SR-3M枪皮为任务免费奖励。</span></td><td><a href="https://weibo.com/7852949543/RtiJOw6k2" target="_blank">Link ↗</a></td></tr>
+</tbody></table></div>
+      <div class="mkt-subtitle"><span class="txt-kr">게임 외 동향</span><span class="txt-cn">游戏外动态</span></div>
+      <ul class="mkt-kpi-list"><li><span class="txt-kr">11월 Delta Force는 선양, 상하이, 충칭, 항저우 등에서 100개 대학 리그를 진행하고 인플루언서와 프로 선수가 이용자와 함께하는 현장 프로그램을 마련했다. 12일에는 QQ뮤직과 ‘저우저우 싱어송라이터’ AI 음악 창작 이벤트를 시작해 이용자 작품을 공모했다. 대학 리그를 통해 캠퍼스에서 대회를 즐길 기회를 제공하고, 음악 공모를 통해 이용자의 커뮤니티 참여를 이어갔다.</span><span class="txt-cn">11月，Delta Force游戏外方面在沈阳、上海、重庆和杭州等城市推进百校联赛，并安排达人与职业选手参与现场互动；12日联合QQ音乐开启“洲洲唱作人”AI音乐创作活动，面向玩家征集作品。百校联赛将竞技内容带入校园场景，AI音乐征集则通过玩家创作延长社区参与。</span></li></ul>
+      <div class="mkt-table-wrap"><table class="mkt-table"><colgroup><col style="width:17%"><col style="width:14%"><col style="width:58%"><col style="width:11%"></colgroup><thead><tr><th><span class="txt-kr">일시</span><span class="txt-cn">时间</span></th><th><span class="txt-kr">유형</span><span class="txt-cn">类型</span></th><th><span class="txt-kr">내용</span><span class="txt-cn">内容</span></th><th>Link</th></tr></thead><tbody><tr><td>2026.11.06–11.29</td><td><span class="mkt-badge b-esports"><span class="txt-kr">대학 대회/오프라인 이벤트</span><span class="txt-cn">高校赛事/线下</span></span></td><td class="left"><span class="txt-kr">100개 대학 리그의 지역별 행사를 선양, 상하이, 충칭, 항저우 등에서 진행했다. 인플루언서와 프로 선수가 현장에서 이용자와 교류했다.</span><span class="txt-cn">百校联赛在沈阳、上海、重庆、杭州等城市推进赛点活动，并安排达人和职业选手互动。</span></td><td><a href="https://m.weibo.cn/status/5362284009358942" target="_blank">Link ↗</a><br><a href="https://m.weibo.cn/status/5364792215997762" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.12-12.12</td><td><span class="mkt-badge b-collab"><span class="txt-kr">콜라보/창작 공모</span><span class="txt-cn">合作联动/创作征集</span></span></td><td class="left"><span class="txt-kr">× QQ뮤직 ‘저우저우 싱어송라이터’ AI 음악 창작 이벤트를 시작했다.</span><span class="txt-cn">x QQ音乐推出「洲洲唱作人」AI音乐创作活动</span></td><td><a href="https://weibo.com/7852949543/Rr2kMb5ZW" target="_blank">Link ↗</a></td></tr>
+</tbody></table></div>
+    </div></div>
+    <div class="mkt-panel" data-game="3"><div class="mkt-panel-card">
+      <div class="mkt-kpi"><div class="mkt-kpi-rank-line">
+        <span class="txt-kr">iOS 순위: 11월 월간 매출 4위. iPhone 매출 순위는 월평균 5.2위로, 3~9위 사이에서 변동했다. 월초 발로란트 모바일 야시장 할인 기간에 여러 날 3위를 기록했고, 26일 ‘새로운 주파수의 공명’ 버전 및 ‘그림자 포식자’ 시리즈 출시 후 27일 다시 3위에 올랐다.</span>
+        <span class="txt-cn">iOS排名：11月月流水榜第4位；iPhone畅销榜全月平均排名第5.2位，在第3～9位间波动。月初“手瓦夜市”折扣期间多日位居第3；26日“新频共振”版本及【噬影者】系列上架后，27日再次位居第3。</span>
+      </div><ul class="mkt-kpi-list">
+        <li><span class="txt-kr">11월 Valorant Mobile의 매출 순위는 월평균 5.2위로, 3~9위 사이에서 변동했다. iOS 매출은 약 <strong>$18.15M</strong>(MoM <span class="mom-up">▲2.7%</span>), A.DAU는 <strong>260,935</strong>(MoM <span class="mom-down">▼5.7%</span>)였다. 1일 발로란트 모바일 야시장 기간 한정 할인에 힘입어 당월 일 매출 최고치인 약 <strong>$1.04M</strong>을 기록했다.<br>또한 2026년 11월 11일, PC와 모바일의 누적 가입자가 각각 1억 명을 돌파했다고 공식 발표했다.</span><span class="txt-cn">11月，Valorant Mobile 畅销榜平均排名第5.2位，在第3～9位间波动。iOS流水约<strong>$18.15M</strong>（MoM <span class="mom-up">▲2.7%</span>），A.DAU为<strong>260,935</strong>（MoM <span class="mom-down">▼5.7%</span>）。1日受到“手瓦夜市”限时折扣影响，当日流水达到本月峰值约<strong>$1.04M</strong>。<br>此外，在2026.11.11 官宣端手游注册用户双双破亿</span></li>
+      </ul></div>
+      <div class="mkt-table-wrap"><table class="mkt-table mkt-color-scale"><thead><tr><th><span class="txt-kr">Valorant M Revenue</span><span class="txt-cn">Valorant Mobile Revenue</span></th><th><span class="txt-kr">1월</span><span class="txt-cn">1月</span></th><th><span class="txt-kr">2월</span><span class="txt-cn">2月</span></th><th><span class="txt-kr">3월</span><span class="txt-cn">3月</span></th><th><span class="txt-kr">4월</span><span class="txt-cn">4月</span></th><th><span class="txt-kr">5월</span><span class="txt-cn">5月</span></th><th><span class="txt-kr">6월</span><span class="txt-cn">6月</span></th><th><span class="txt-kr">7월</span><span class="txt-cn">7月</span></th><th><span class="txt-kr">8월</span><span class="txt-cn">8月</span></th><th><span class="txt-kr">9월</span><span class="txt-cn">9月</span></th><th><span class="txt-kr">10월</span><span class="txt-cn">10月</span></th><th class="mkt-highlight-col mkt-top-border"><span class="txt-kr">11월</span><span class="txt-cn">11月</span></th><th><span class="txt-kr">12월</span><span class="txt-cn">12月</span></th></tr></thead><tbody><tr class="row-2025"><td class="mkt-row-label">2025</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>$6,858,299</td><td>$14,988,473</td><td>$14,213,726</td><td class="mkt-highlight-col">$15,913,048</td><td>$14,974,931</td></tr><tr class="row-2026"><td class="mkt-row-label">2026</td><td><strong>$21,082,135</strong></td><td><strong>$23,915,745</strong></td><td><strong>$21,432,763</strong></td><td><strong>$20,682,406</strong></td><td><strong>$21,922,693</strong></td><td><strong>$20,291,974</strong></td><td><strong>$19,665,696</strong></td><td><strong>$31,843,736</strong></td><td><strong>$19,126,356</strong></td><td><strong>$17,674,129</strong></td><td class="mkt-highlight-col"><strong>$18,154,106</strong></td><td>—</td></tr><tr class="row-mom"><td class="mkt-row-label">MoM</td><td class="mom-up">▲40.8%</td><td class="mom-up">▲13.4%</td><td class="mom-down">▼10.4%</td><td class="mom-down">▼3.5%</td><td class="mom-up">▲6.0%</td><td class="mom-down">▼7.4%</td><td class="mom-down">▼3.1%</td><td class="mom-up">▲61.9%</td><td class="mom-down">▼39.9%</td><td class="mom-down">▼7.6%</td><td class="mkt-highlight-col mom-up">▲2.7%</td><td>-</td></tr><tr class="row-yoy"><td class="mkt-row-label">YoY</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="mom-up">▲364.3%</td><td class="mom-up">▲27.6%</td><td class="mom-up">▲24.3%</td><td class="mkt-highlight-col mkt-bottom-border mom-up">▲14.1%</td><td>-</td></tr></tbody></table></div><div class="mkt-table-wrap"><table class="mkt-table mkt-color-scale"><thead><tr><th><span class="txt-kr">Valorant M A.DAU</span><span class="txt-cn">Valorant Mobile A.DAU</span></th><th><span class="txt-kr">1월</span><span class="txt-cn">1月</span></th><th><span class="txt-kr">2월</span><span class="txt-cn">2月</span></th><th><span class="txt-kr">3월</span><span class="txt-cn">3月</span></th><th><span class="txt-kr">4월</span><span class="txt-cn">4月</span></th><th><span class="txt-kr">5월</span><span class="txt-cn">5月</span></th><th><span class="txt-kr">6월</span><span class="txt-cn">6月</span></th><th><span class="txt-kr">7월</span><span class="txt-cn">7月</span></th><th><span class="txt-kr">8월</span><span class="txt-cn">8月</span></th><th><span class="txt-kr">9월</span><span class="txt-cn">9月</span></th><th><span class="txt-kr">10월</span><span class="txt-cn">10月</span></th><th class="mkt-highlight-col mkt-top-border"><span class="txt-kr">11월</span><span class="txt-cn">11月</span></th><th><span class="txt-kr">12월</span><span class="txt-cn">12月</span></th></tr></thead><tbody><tr class="row-2025"><td class="mkt-row-label">2025</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>607,103</td><td>484,882</td><td>445,239</td><td class="mkt-highlight-col">381,176</td><td>327,414</td></tr><tr class="row-2026"><td class="mkt-row-label">2026</td><td><strong>333,186</strong></td><td><strong>352,945</strong></td><td><strong>277,198</strong></td><td><strong>261,952</strong></td><td><strong>258,377</strong></td><td><strong>266,397</strong></td><td><strong>292,219</strong></td><td><strong>313,760</strong></td><td><strong>262,165</strong></td><td><strong>276,601</strong></td><td class="mkt-highlight-col"><strong>260,935</strong></td><td>—</td></tr><tr class="row-mom"><td class="mkt-row-label">MoM</td><td class="mom-up">▲1.8%</td><td class="mom-up">▲5.9%</td><td class="mom-down">▼21.5%</td><td class="mom-down">▼5.5%</td><td class="mom-down">▼1.4%</td><td class="mom-up">▲3.1%</td><td class="mom-up">▲9.7%</td><td class="mom-up">▲7.4%</td><td class="mom-down">▼16.4%</td><td class="mom-up">▲5.5%</td><td class="mkt-highlight-col mom-down">▼5.7%</td><td>-</td></tr><tr class="row-yoy"><td class="mkt-row-label">YoY</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="mom-down">▼48.3%</td><td class="mom-down">▼45.9%</td><td class="mom-down">▼37.9%</td><td class="mkt-highlight-col mkt-bottom-border mom-down">▼31.5%</td><td>-</td></tr></tbody></table></div>
+      <div class="mkt-subtitle"><span class="txt-kr">게임 내 동향</span><span class="txt-cn">游戏内动态</span></div>
+      <ul class="mkt-kpi-list"><li><span class="txt-kr">11월 Valorant Mobile은 ‘치우천습’, ‘MK.VII 리버티’, ‘메이지펑크//2.0’, ‘그림자 포식자’ 등 시리즈 스킨 4종을 순차 출시했다. 발로란트 모바일 야시장 할인 카드 뒤집기 이벤트를 이어갔으며, 중순에는 ‘가을의 속삭임’ 플레이어 카드와 R포인트 등을 제공하는 이벤트를 진행했다. 26일 ‘새로운 주파수의 공명’ 버전을 출시하면서 전략가 요원 ‘믹스’, 주 무기 ‘워든’ 및 시즌 패스를 선보였다.</span><span class="txt-cn">11月，Valorant Mobile游戏内先后上架【炽羽天袭】【MK.VII 自由强袭】【奇幻朋克//2.0】【噬影者】四套系列皮肤，手瓦夜市打折翻牌活动持续，月中开展“秋之语”卡面和R点等福利活动。26日上线“新频共振”版本，推出控场英雄“迷核”、主战武器“悍狼”和赛季通行证。</span></li></ul>
+      <div class="mkt-table-wrap"><table class="mkt-table"><colgroup><col style="width:17%"><col style="width:14%"><col style="width:58%"><col style="width:11%"></colgroup><thead><tr><th><span class="txt-kr">일시</span><span class="txt-cn">时间</span></th><th><span class="txt-kr">유형</span><span class="txt-cn">类型</span></th><th><span class="txt-kr">내용</span><span class="txt-cn">内容</span></th><th>Link</th></tr></thead><tbody><tr><td>2026.10.31–11.13</td><td><span class="mkt-badge b-commerce"><span class="txt-kr">야시장/기간 한정 할인</span><span class="txt-cn">夜市/限时折扣</span></span></td><td class="left"><span class="txt-kr">발로란트 모바일 야시장에서 세트별 무작위 할인을 제공했다. 11월 2~13일에는 공식 채널에서 야시장 카드 뒤집기 결과를 공유하는 이벤트를 진행했다.</span><span class="txt-cn">手瓦夜市提供套装随机折扣，官方于11月2日至13日开展晒夜市翻牌结果互动。</span></td><td><a href="https://news.17173.com/content/10282026/140347105.shtml" target="_blank">Link ↗</a><br><a href="https://www.taptap.cn/moment/866325502946707682" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.05</td><td><span class="mkt-badge b-commerce"><span class="txt-kr">BM/시리즈 스킨</span><span class="txt-cn">商业化/系列皮肤</span></span></td><td class="left"><span class="txt-kr">기계 불사조를 테마로 한 ‘치우천습’ 시리즈를 추천 상점에 출시했다.</span><span class="txt-cn">【炽羽天袭】系列上架主打商店，以机械凤凰为主题。</span></td><td><a href="https://www.taptap.cn/moment/866298821708089299" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.11</td><td><span class="mkt-badge b-other"><span class="txt-kr">기타</span><span class="txt-cn">其他</span></span></td><td class="left"><span class="txt-kr">PC와 모바일의 누적 가입자가 각각 1억 명을 돌파했다고 공식 발표했다.</span><span class="txt-cn">官宣 端手游注册用户双双破亿</span></td><td><a href="https://weibo.com/7982741612/RqV2IAMCA" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.12</td><td><span class="mkt-badge b-commerce"><span class="txt-kr">BM/시리즈 스킨</span><span class="txt-cn">商业化/系列皮肤</span></span></td><td class="left"><span class="txt-kr">전장 제식 장비와 군수 산업 디자인을 적용한 ‘MK.VII 리버티’ 시리즈를 출시했다.</span><span class="txt-cn">【MK.VII 自由强袭】系列上架，采用战地制式与军工风格。</span></td><td><a href="https://www.taptap.cn/moment/868859493939679113" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.13–12.22</td><td><span class="mkt-badge b-event"><span class="txt-kr">이벤트 혜택</span><span class="txt-cn">活动福利</span></span></td><td class="left"><span class="txt-kr">‘가을의 속삭임’ 시리즈 플레이어 카드 이벤트를 시작했다. 출석과 미션을 완료하면 20 R포인트, 요원 선택 패키지, 플레이어 카드, 패스 경험치 등을 획득할 수 있으며, 보상별 수령 기간은 다르다.</span><span class="txt-cn">“秋之语”系列卡面活动开启；完成签到和任务可领取20R点、英雄自选礼包、卡面、通行证经验等，具体奖励各有不同领取时段。</span></td><td><a href="https://news.17173.com/content/11162026/002840304.shtml" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.19</td><td><span class="mkt-badge b-commerce"><span class="txt-kr">BM/시리즈 스킨</span><span class="txt-cn">商业化/系列皮肤</span></span></td><td class="left"><span class="txt-kr">스팀펑크 스타일의 ‘메이지펑크//2.0’ 시리즈를 출시했다.</span><span class="txt-cn">【奇幻朋克//2.0】系列上架，采用蒸汽朋克风格。</span></td><td><a href="https://www.taptap.cn/moment/871736907061528536" target="_blank">Link ↗</a></td></tr>
+<tr><td><strong>2026.11.26</strong></td><td><span class="mkt-badge b-version"><span class="txt-kr">버전 업데이트/신규 요원</span><span class="txt-cn">版本更新/新英雄</span></span></td><td class="left"><span class="txt-kr"><strong>‘새로운 주파수의 공명’ 버전을 출시하고 전략가 요원 ‘믹스’와 주 무기 ‘워든’을 추가했다.</strong></span><span class="txt-cn"><strong>“新频共振”版本上线，新增控场英雄“迷核”与主战武器“悍狼”。</strong></span></td><td><a href="https://www.taptap.cn/game-event/13790" target="_blank">Link ↗</a><br><a href="https://weibo.com/7982741612/RrNsZbQhc" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.26</td><td><span class="mkt-badge b-commerce"><span class="txt-kr">시즌 패스/BM</span><span class="txt-cn">通行证/商业化</span></span></td><td class="left"><span class="txt-kr">시즌 패스를 출시하고 원능 상점에 ‘필계공방’ 세트를 추가했다. ‘그림자 포식자’ 시리즈는 추천 상점에 출시했다.</span><span class="txt-cn">赛季通行证上线，源能商店上新“笔械工坊”套装，“噬影者”系列上架主打商店。</span></td><td><a href="https://www.taptap.cn/game-event/13790" target="_blank">Link ↗</a><br><a href="https://weibo.com/7982741612/RsH1R5PUe" target="_blank">Link ↗</a></td></tr>
+<tr><td><span class="txt-kr">2026.11.30 예고 / 12.03 출시 예정</span><span class="txt-cn">2026.11.30预告/12.03计划上架</span></td><td><span class="mkt-badge b-commerce"><span class="txt-kr">BM 티징/시리즈 스킨</span><span class="txt-cn">商业化预热/系列皮肤</span></span></td><td class="left"><span class="txt-kr">12월 3일 ‘심해의 환영’ 시리즈 출시를 예고했다. 푸른 물결 전투도끼, 팬텀, 가디언, 스펙터, 셰리프가 포함되며 세트 가격은 3,560 VP다.</span><span class="txt-cn">预告【幽海幻潮】系列皮肤于12月3日上架，包含蓝粼战斧、幻影、戍卫、骇灵、正义；套装标价3560无畏点券。</span></td><td><a href="https://news.17173.com/content/11302026/172242745.shtml" target="_blank">Link ↗</a></td></tr>
+</tbody></table></div>
+      <div class="mkt-subtitle"><span class="txt-kr">게임 외 동향</span><span class="txt-cn">游戏外动态</span></div>
+      <ul class="mkt-kpi-list"><li><span class="txt-kr">11월 Valorant Mobile은 쿠디커피 테마 매장 콜라보와 월말 ‘새로운 주파수의 공명’ 버전 홍보를 중심으로 아웃게임 활동을 진행했다. 테마 매장을 통해 이용자가 오프라인에서 게임을 접할 기회를 넓혔고, 사전 홍보로 26일 출시되는 신규 콘텐츠에 대한 관심을 모았다.</span><span class="txt-cn">11月，Valorant Mobile的游戏外动态集中于库迪咖啡主题店联动，以及围绕月末“新频共振”新版本做官方宣传。主题店联动增加线下接触点，版本宣传则为26日的新内容上线积累关注。</span></li></ul>
+      <div class="mkt-table-wrap"><table class="mkt-table"><colgroup><col style="width:17%"><col style="width:14%"><col style="width:58%"><col style="width:11%"></colgroup><thead><tr><th><span class="txt-kr">일시</span><span class="txt-cn">时间</span></th><th><span class="txt-kr">유형</span><span class="txt-cn">类型</span></th><th><span class="txt-kr">내용</span><span class="txt-cn">内容</span></th><th>Link</th></tr></thead><tbody><tr><td>2026.11.04</td><td><span class="mkt-badge b-collab"><span class="txt-kr">브랜드 콜라보/오프라인 이벤트</span><span class="txt-cn">品牌联动/线下</span></span></td><td class="left"><span class="txt-kr">쿠디커피 테마 매장의 주말 콜라보 이벤트를 마무리했다. 코스어 매장 방문, 맞춤형 스티커 카드 및 이용자 참여 프로그램을 진행했다.</span><span class="txt-cn">库迪咖啡联动主题店周末活动收官，包含Coser到店、定制贴贴卡与玩家互动。</span></td><td><a href="https://m.weibo.cn/status/5361485437993757" target="_blank">Link ↗</a></td></tr>
+<tr><td>2026.11.23</td><td><span class="mkt-badge b-other"><span class="txt-kr">버전 홍보/외형 티징</span><span class="txt-cn">版本宣推/外观预热</span></span></td><td class="left"><span class="txt-kr">공식 웨이보에 ‘그림자 포식자’ 시리즈 총기 스킨 영상을 공개하고 11월 26일 추천 상점 출시를 예고했다.</span><span class="txt-cn">官微发布“噬影者”系列枪皮视频，预告11月26日上架主打商店。</span></td><td><a href="https://weibo.com/7982741612/RsH2f1Y6y" target="_blank">Link ↗</a><br><a href="https://weibo.com/7982741612/RsH1R5PUe" target="_blank">Link ↗</a></td></tr>
+</tbody></table></div>
+    </div></div>
+
+  
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+const GAMES = [
+  { key: '和平精英',           label: '화평정영',   color: '#c97a00', width: 3.5, bold: true,
+    peakLabels: {
+      rank:    { kr: 'SS42 시즌 수첩·스파이더맨 2차 콜라보', cn: 'SS42赛季手册+蜘蛛侠二期联动' },
+      revenue: { kr: 'SS42 시즌 수첩·스파이더맨 2차 콜라보', cn: 'SS42赛季手册+蜘蛛侠二期联动' },
+      dau:     { kr: 'PEL 결승+주말',                cn: 'PEL总决赛+周末' }
+    },
+    peakOverride: { rank: 13, revenue: 13, dau: 21 }  // 11.14 SS42 + Spider-Man phase 2 (CP Out-Game Review / CP monthly); dau 11.22 Sun PEL final
+  },
+  { key: '王者荣耀',           label: '왕자영요',   color: '#1d5fa8', width: 1.8, bold: false,
+    peakLabels: {
+      rank:    { kr: '한신 KPL 한정 스킨 출시·1위 복귀', cn: '韩信KPL限定皮肤上架·回到第1' },
+      revenue: { kr: '요·샬롯 복각·WB 우승 사인 출시', cn: '曜、夏洛特返场+WB冠军签名' },
+      dau:     { kr: '주말 고점',                    cn: '周末高峰' }
+    },
+    peakOverride: { rank: 12, revenue: 25, dau: 0 }  // rev 11.26 ($5.21M); rank 11.13 back to #1; dau 11.1 Sun
+  },
+  { key: '三角洲行动',         label: 'Delta Force', color: '#007a47', width: 1.8, bold: false,
+    peakLabels: {
+      rank:    { kr: '‘미광’ 시즌·Phantom Blade Zero 콜라보', cn: '「微光」赛季+《影之刃零》联动' },
+      revenue: { kr: '‘미광’ 시즌·Phantom Blade Zero 콜라보', cn: '「微光」赛季+《影之刃零》联动' },
+      dau:     { kr: '‘미광’ 시즌 출시 후 주말',      cn: '「微光」赛季上线后周末' }
+    },
+    peakOverride: { rank: 4, revenue: 4, dau: 7 }  // 11.5 season + collab ($4.83M); dau 11.8 Sun
+  },
+  { key: '无畏契约：源能行动', label: 'Valorant M', color: '#a0201b', width: 1.8, bold: false,
+    peakLabels: {
+      rank:    { kr: '발로란트 모바일 야시장 할인', cn: '“手瓦夜市”折扣期' },
+      revenue: { kr: '발로란트 모바일 야시장 오픈', cn: '“手瓦夜市”开启' },
+      dau:     { kr: '‘새로운 주파수의 공명’ 출시 후 주말', cn: '「新频共振」版本更新后周末' }
+    },
+    peakOverride: { rank: 0, revenue: 0, dau: 27 }  // 11.1 night market ($1.04M); dau 11.28 Sat
+  },
+];
+
+const I18N = {
+  kr: {
+    reportTitle: '경쟁사 월간 리포트',
+    reportMeta: '기간：2026.11.01 — 2026.11.30　|　출처：Sensor Tower　|　iOS',
+    reportBadge: '2026년 11월',
+    sectionSummary: '📊 월간 핵심 지표 요약',
+    sectionChart: '📈 월별 추이',
+    topTitle: '⭐ 11월 iOS 매출 랭킹 Top 10',
+    topBody: `<ul>
+        <li>상위 3개 게임의 순위는 전월과 같았다. 이들 게임이 11월 iOS 매출 Top 10 합산 매출의 61.2%를 차지하며 상위권 구도가 유지됐다.</li>
+        <li><span class="g-tag">Delta Force</span>는 신규 시즌과 &lt;Phantom Blade Zero&gt; 콜라보에 힘입어 매출이 전월 대비 51% 증가하며 2위를 유지했다. <span class="g-tag">Valorant Mobile</span>은 5위에서 4위로 올라 두 슈팅 경쟁작 모두 상위 4위권에 진입했다.</li>
+        <li>Top 10 중 슈팅 게임은 3개다.</li>
+        <li>11월 감사 축제와 한정 헤드헌팅을 진행한 <span class="g-tag">명일방주</span>는 매출이 전월 대비 249.1% 증가했다. <span class="g-tag">LOL M</span>은 월초 K/DA 시리즈 스킨, 월말 JackeyLove 콜라보 스킨을 출시해 매출이 전월 대비 59.0% 증가했다. 두 게임 모두 매출 Top 10에 재진입했으며, <span class="g-tag">Eggy Party</span>는 이번 달 Top 10에서 이탈했다.</li>
+        <li>기타 주요 게임: <span class="g-tag">CF M</span> 14위</li>
+      </ul>`,
+    sectionAnalysis: '📝 월간 분석 요약',
+    analysisRankTitle: '📱 iOS 순위',
+    analysisRevenueTitle: '💰 iOS 수익',
+    analysisDauTitle: '👥 DAU',
+    analysisRankText: `• <span class="game-tag wangzhe">왕자영요</span>: 11월 월간 매출 1위. iPhone 매출 순위는 월평균 1.4위로, 1~4위 사이에서 변동했다. <span class="event-tag">13일 한신 KPL 한정 스킨 출시 당일</span> 1위를 되찾았고, 이후 ‘오악’ 기원과 한정 스킨 복각이 이어지며 30일까지 1위를 유지했다.<br>• <span class="game-tag delta">Delta Force</span>: 11월 월간 매출 2위. iPhone 매출 순위는 월평균 2.6위로, 1~6위 사이에서 변동했다. <span class="event-tag">5일 ‘미광’ 시즌과 《Phantom Blade Zero》 콜라보 출시 당일</span> 1위에 올라 10일까지 유지했다.<br>• <span class="game-tag wuwei">Valorant Mobile</span>: 11월 월간 매출 4위. iPhone 매출 순위는 월평균 5.2위로, 3~9위 사이에서 변동했다. 월초 <span class="event-tag">발로란트 모바일 야시장 할인 기간</span>에 여러 날 3위를 기록했고, <span class="event-tag">26일 ‘새로운 주파수의 공명’ 버전 및 ‘그림자 포식자’ 시리즈 출시 후</span> 27일 다시 3위에 올랐다.`,
+    analysisRevenueText: `• <span class="game-tag wangzhe">왕자영요</span>: 11월 매출은 약 $70.62M(MoM <span class="mom-down">▼40.5%</span>)이었다. <span class="event-tag">11월 26일 요와 샬롯의 한정 스킨이 복각되고 WB 우승 기념 사인이 출시되면서</span> 당월 일 매출 최고치인 약 $5.21M을 기록했다.<br>• <span class="game-tag delta">Delta Force</span>: 11월 매출은 약 $46.74M(MoM <span class="mom-up">▲51.0%</span>)이었다. <span class="event-tag">11월 5일 ‘미광’ 시즌 및 《Phantom Blade Zero》 콜라보 출시 당일</span> 매출이 당월 최고치인 약 $4.83M을 기록했다.<br>• <span class="game-tag wuwei">Valorant Mobile</span>: 11월 매출은 약 $18.15M(MoM <span class="mom-up">▲2.7%</span>)이었다. <span class="event-tag">발로란트 모바일 야시장 오픈 시점</span>에 당월 일 매출 최고치인 약 $1.04M을 기록했다.`,
+    analysisDauText: `• <span class="game-tag wangzhe">왕자영요</span>: A.DAU는 9,114,939(MoM <span class="mom-up">▲0.9%</span>)로 전월과 비슷한 수준이었다.<br>• <span class="game-tag delta">Delta Force</span>: A.DAU는 2,378,198(MoM <span class="mom-down">▼2.7%</span>)로 전월 대비 소폭 감소했다.<br>• <span class="game-tag wuwei">Valorant Mobile</span>: A.DAU는 260,935(MoM <span class="mom-down">▼5.7%</span>)로 전월 대비 감소했다.`,
+    chartTitles: { rank: 'iOS 최고 매출 순위', revenue: 'iOS 매출', dau: 'iOS DAU' },
+    pbDay: '일', pbWeek: '주', pbMonth: '월',
+    mRankLabel: 'iOS 순위', mRevenueLabel: '매출', mDauLabel: 'DAU',
+    rankLabel: 'iOS 평균 순위', revenueLabel: '수익', dauLabel: 'A.DAU',
+    momLabel: '전월 대비',
+    dayMomLabel: '일환비',
+    rankUnit: '위',
+    noChange: '변화없음',
+    gameLabels: { '和平精英':'화평정영','王者荣耀':'왕자영요','三角洲行动':'Delta Force','无畏契约：源能行动':'Valorant M' },
+  },
+  cn: {
+    reportTitle: '竞品月度报告',
+    reportMeta: '时间：2026.11.01 — 2026.11.30　|　数据来源：Sensor Tower　|　iOS',
+    reportBadge: '2026年11月',
+    sectionSummary: '📊 月度核心指标汇总',
+    sectionChart: '📈 月度趋势',
+    topTitle: '⭐ 11月 iOS畅销榜Top10',
+    topBody: `<ul>
+        <li>Top3与上月一致，合计占11月Top10游戏iOS流水的61.2%，头部格局保持稳定。</li>
+        <li><span class="g-tag">Delta Force</span>本月受新赛季以及与《影之刃零》联动影响，流水环比上涨51%，保持榜单第2位；<span class="g-tag">Valorant Mobile</span>由第5位升至第4位，两款射击竞品进入前四。</li>
+        <li>Top10中有3款射击游戏</li>
+        <li>本月<span class="g-tag">Arknights</span><span class="note">（*11月开启感谢庆典及限定寻访）</span>流水环比上涨249.1%，<span class="g-tag">LOL M</span><span class="note">（*月初上线K/DA系列皮肤，月底上线JackeyLove联动皮肤）</span>流水环比上涨59.0%，重新回到畅销榜Top10，《蛋仔派对》本月退出榜单Top10。</li>
+        <li>其他重点游戏：<span class="g-tag">CF M</span>-14位</li>
+      </ul>`,
+    sectionAnalysis: '📝 月度分析摘要',
+    analysisRankTitle: '📱 iOS 排名',
+    analysisRevenueTitle: '💰 iOS 收入',
+    analysisDauTitle: '👥 DAU',
+    analysisRankText: `• <span class="game-tag wangzhe">王者荣耀</span>：11月月流水榜第1位；iPhone畅销榜全月平均排名第1.4位，在第1～4位间波动。<span class="event-tag">13日韩信KPL限定皮肤上架当日</span>回到第1，随后“五岳”祈愿及限定返场接续，至30日持续居首。<br>• <span class="game-tag delta">Delta Force</span>：11月月流水榜第2位；iPhone畅销榜全月平均排名第2.6位，在第1～6位间波动。<span class="event-tag">5日“微光”赛季与《影之刃零》联动上线当日</span>升至第1，并持续至10日。<br>• <span class="game-tag wuwei">Valorant Mobile</span>：11月月流水榜第4位；iPhone畅销榜全月平均排名第5.2位，在第3～9位间波动。月初<span class="event-tag">“手瓦夜市”折扣期间</span>多日位居第3；<span class="event-tag">26日“新频共振”版本及【噬影者】系列上架后</span>，27日再次位居第3。`,
+    analysisRevenueText: `• <span class="game-tag wangzhe">王者荣耀</span>：11月流水约$70.62M（MoM <span class="mom-down">▼40.5%</span>）；<span class="event-tag">11月26日曜、夏洛特限定皮肤返场，WB冠军签名上线当日</span>流水达到本月峰值约$5.21M。<br>• <span class="game-tag delta">Delta Force</span>：11月流水约$46.74M（MoM <span class="mom-up">▲51.0%</span>）；<span class="event-tag">11月5日“微光”赛季与《影之刃零》联动上线当日</span>流水达到本月峰值约$4.83M。<br>• <span class="game-tag wuwei">Valorant Mobile</span>：11月流水约$18.15M（MoM <span class="mom-up">▲2.7%</span>）；<span class="event-tag">“手瓦夜市”开启时</span>流水达到本月峰值约$1.04M。`,
+    analysisDauText: `• <span class="game-tag wangzhe">王者荣耀</span>：A.DAU为9,114,939（MoM <span class="mom-up">▲0.9%</span>），较上月基本稳定。<br>• <span class="game-tag delta">Delta Force</span>：A.DAU为2,378,198（MoM <span class="mom-down">▼2.7%</span>），较上月小幅下降。<br>• <span class="game-tag wuwei">Valorant Mobile</span>：A.DAU为260,935（MoM <span class="mom-down">▼5.7%</span>），较上月下降。`,
+    chartTitles: { rank: 'iOS 畅销榜排名', revenue: 'iOS 收入', dau: 'iOS DAU' },
+    pbDay: '日', pbWeek: '周', pbMonth: '月',
+    mRankLabel: 'iOS 排名', mRevenueLabel: '收入', mDauLabel: 'DAU',
+    rankLabel: 'iOS平均排名', revenueLabel: '收入', dauLabel: 'A.DAU',
+    momLabel: '与上月比',
+    dayMomLabel: '日环比',
+    rankUnit: '位',
+    noChange: '无变化',
+    gameLabels: { '和平精英':'和平精英','王者荣耀':'王者荣耀','三角洲行动':'三角洲行动','无畏契约：源能行动':'无畏契约手游' },
+  }
+};
+
+const RAW = {"rank": {"和平精英": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [6, 5, 6, 9, 9, 8, 5, 5, 4, 4, 6, 6, 4, 2, 2, 3, 3, 3, 3, 4, 4, 3, 3, 4, 5, 6, 7, 5, 5, 4]}, "王者荣耀": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [2, 1, 1, 3, 2, 2, 2, 2, 2, 2, 4, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, "三角洲行动": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [5, 6, 5, 5, 1, 1, 1, 1, 1, 1, 3, 4, 2, 3, 3, 2, 2, 2, 2, 3, 2, 2, 2, 2, 3, 3, 2, 3, 3, 3]}, "无畏契约：源能行动": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [3, 3, 3, 7, 7, 6, 3, 3, 3, 5, 8, 8, 6, 4, 4, 4, 4, 6, 8, 8, 6, 5, 6, 7, 9, 4, 3, 4, 4, 6]}}, "revenue": {"和平精英": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [678416.3, 639931.55, 619943.98, 536006.36, 387552.15, 433092.17, 589986.23, 669825.69, 588145.53, 713982.59, 612695.98, 545751.03, 961978.78, 2200813.71, 1556986.26, 1082295.22, 1131270.52, 1179693.84, 903348.82, 998099.8, 1012351.5, 942140.17, 928593.88, 939932.77, 925561.58, 697630.89, 628235.63, 797215.86, 867977.09, 683060.43]}, "王者荣耀": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [2089775.37, 2096520.0, 1917918.71, 1899181.52, 1153878.55, 1292286.65, 1339016.34, 1255682.29, 1100078.59, 1355648.35, 1048194.1, 1501350.37, 3212531.54, 3202608.05, 2931299.86, 2718251.49, 2526568.65, 2442804.83, 2052366.67, 3219257.34, 3186310.29, 2120234.57, 1721202.96, 1832955.13, 2226322.05, 5209788.58, 3842856.38, 3559951.13, 3592183.41, 2977115.21]}, "三角洲行动": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [671176.53, 524691.32, 596015.48, 2143840.15, 4834139.22, 3609153.86, 3692110.76, 3254762.4, 2154782.0, 1878209.16, 1266967.89, 944307.13, 1393820.79, 1309126.5, 1120421.4, 1127623.56, 1281829.58, 1308847.8, 1082528.97, 1249433.24, 1400704.52, 1215187.53, 1043664.46, 1145194.35, 1104070.06, 924205.39, 1222984.38, 1166782.12, 1155577.79, 918442.77]}, "无畏契约：源能行动": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [1035119.44, 885130.23, 687336.23, 570488.5, 466809.21, 650025.8, 889976.78, 807635.61, 538802.62, 546588.47, 438591.61, 369536.03, 514337.73, 626095.09, 561018.06, 410298.34, 463675.81, 466587.23, 347388.78, 421475.35, 511524.73, 504075.68, 415545.88, 435112.8, 474519.17, 853649.21, 949177.83, 985826.55, 862288.28, 465469.1]}}, "dau": {"和平精英": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [5746801, 5648492, 5641757, 5638519, 5635688, 5712983, 5740853, 5749889, 5651642, 5645655, 5753293, 5762435, 5773814, 5799237, 5807327, 5705557, 5695804, 5782541, 5689749, 5781498, 5803605, 5821328, 5719347, 5706831, 5697342, 5688793, 5690859, 5790631, 5796495, 5693321]}, "王者荣耀": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [11891325, 8352026, 7604349, 7711986, 7664546, 8554345, 11801410, 11728619, 8207241, 7534800, 7782420, 7751424, 8649585, 11578648, 11512891, 8201489, 7670358, 7837624, 7944871, 8747493, 11417987, 11188295, 8379482, 7723421, 7926094, 8063693, 9062590, 11582175, 11049390, 8327579]}, "三角洲行动": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [2427553, 2375890, 2363377, 2358777, 2364124, 2410423, 2433563, 2444578, 2388447, 2373098, 2364233, 2357715, 2397646, 2416769, 2423332, 2372643, 2363773, 2358018, 2352192, 2381955, 2401086, 2405694, 2354369, 2342940, 2335686, 2329990, 2332631, 2384022, 2390937, 2340485]}, "无畏契约：源能行动": {"dates": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"], "values": [348264, 237449, 208684, 205954, 202860, 245373, 340762, 343265, 230183, 203423, 206412, 204420, 252039, 338841, 340062, 229842, 205294, 207770, 205274, 251165, 336972, 339713, 231012, 204945, 216505, 246534, 296958, 360760, 357903, 229416]}}};
+const FEB = {"rank": {"和平精英": {"dates": ["2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-10", "2026-10-11", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-17", "2026-10-18", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31"], "values": [3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 3, 3, 3, 2, 4, 3, 3, 2, 3, 3, 4, 4, 7, 6]}, "王者荣耀": {"dates": ["2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-10", "2026-10-11", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-17", "2026-10-18", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31"], "values": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, "三角洲行动": {"dates": ["2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-10", "2026-10-11", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-17", "2026-10-18", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31"], "values": [4, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4, 4, 5, 5, 5, 7, 5, 5, 4, 4, 5, 6, 5, 5]}, "无畏契约：源能行动": {"dates": ["2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-10", "2026-10-11", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-17", "2026-10-18", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31"], "values": [5, 5, 5, 6, 6, 6, 5, 5, 7, 5, 5, 5, 6, 7, 7, 6, 5, 5, 6, 6, 8, 11, 10, 9, 6, 10, 9, 9, 5, 6, 2]}}, "revenue": {"和平精英": {"dates": ["2026-10-01"], "values": [28247000]}, "王者荣耀": {"dates": ["2026-10-01"], "values": [118603379]}, "三角洲行动": {"dates": ["2026-10-01"], "values": [30954905]}, "无畏契约：源能行动": {"dates": ["2026-10-01"], "values": [17674129]}}, "dau": {"和平精英": {"dates": ["2026-10-01"], "values": [5736093]}, "王者荣耀": {"dates": ["2026-10-01"], "values": [9035612]}, "三角洲行动": {"dates": ["2026-10-01"], "values": [2444551]}, "无畏契约：源能行动": {"dates": ["2026-10-01"], "values": [276601]}}};
+
+const YOY = {"rank": {"和平精英": {"dates": [], "values": []}, "王者荣耀": {"dates": [], "values": []}, "三角洲行动": {"dates": [], "values": []}, "无畏契约：源能行动": {"dates": [], "values": []}}, "revenue": {"和平精英": {"dates": ["2025-11-01"], "values": [26766276]}, "王者荣耀": {"dates": ["2025-11-01"], "values": [75047723]}, "三角洲行动": {"dates": ["2025-11-01"], "values": [53472085]}, "无畏契约：源能行动": {"dates": ["2025-11-01"], "values": [15913048]}}, "dau": {"和平精英": {"dates": ["2025-11-01"], "values": [6062507]}, "王者荣耀": {"dates": ["2025-11-01"], "values": [9454940]}, "三角洲行动": {"dates": ["2025-11-01"], "values": [2123130]}, "无畏契约：源能行动": {"dates": ["2025-11-01"], "values": [381176]}}};
+
+let currentMetric = 'rank';
+let currentPeriod = 'day';
+let currentLang = 'kr';
+let chart = null;
+let hiddenGames = new Set();
+let lastAgg = {};
+let lastLabels = [];
+
+// ── AGGREGATION ──────────────────────────────────────────────────────
+function aggregateData(metric, period) {
+  const result = {};
+  for (const g of GAMES) {
+    const src = RAW[metric][g.key];
+    if (!src) { result[g.key] = { dates: [], values: [] }; continue; }
+    const fdates = [...src.dates], fvals = [...src.values];
+    // filter rank zeros
+    const pairs = fdates.map((d,i)=>({d,v:fvals[i]}))
+      .filter(x => !(metric==='rank' && x.v===0));
+
+    if (period === 'day') {
+      result[g.key] = { dates: pairs.map(x=>x.d), values: pairs.map(x=>x.v) };
+      continue;
+    }
+    const groups = {};
+    pairs.forEach(({d,v}) => {
+      const key = getPeriodKey(d, period);
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(v);
+    });
+    const dates = Object.keys(groups).sort();
+    const values = dates.map(k => {
+      const arr = groups[k];
+      const sum = arr.reduce((a,b)=>a+b,0);
+      if (metric==='rank' || metric==='dau') return Math.round(sum/arr.length);
+      return sum;
+    });
+    result[g.key] = { dates, values };
+  }
+  return result;
+}
+
+function getPeriodKey(dateStr, period) {
+  const d = new Date(dateStr + 'T00:00:00');
+  if (period === 'week') {
+    const day = d.getDay() || 7;
+    const mon = new Date(d); mon.setDate(d.getDate() - day + 1);
+    return `${mon.getFullYear()}-W${String(getISOWeek(mon)).padStart(2,'0')}`;
+  }
+  if (period === 'month') return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+  return dateStr;
+}
+function getISOWeek(d) {
+  const jan4 = new Date(d.getFullYear(), 0, 4);
+  const dow = jan4.getDay() || 7;
+  const ws = new Date(jan4); ws.setDate(jan4.getDate() - dow + 1);
+  return Math.round((d - ws) / 604800000) + 1;
+}
+
+// ── FORMAT ──────────────────────────────────────────────────────────
+function formatVal(val, metric) {
+  if (val === null || val === undefined) return '—';
+  const t = I18N[currentLang];
+  if (metric === 'rank') return `${Math.round(val)}${t.rankUnit}`;
+  const pfx = metric === 'revenue' ? '$' : '';
+  if (val >= 1e6) return `${pfx}${(val/1e6).toFixed(2)}M`;
+  if (val >= 1e3) return `${pfx}${(val/1e3).toFixed(1)}K`;
+  return metric === 'revenue' ? `$${val.toFixed(0)}` : val.toLocaleString();
+}
+function formatDauVal(val) {
+  if (!val) return '—';
+  if (val >= 1e6) return `${(val/1e6).toFixed(2)}M`;
+  if (val >= 1e3) return `${(val/1e3).toFixed(1)}K`;
+  return val.toLocaleString();
+}
+function formatAxisVal(val, metric) {
+  if (metric === 'rank') return `${Math.round(val)}`;
+  const pfx = metric === 'revenue' ? '$' : '';
+  if (val >= 1e6) return `${pfx}${(val/1e6).toFixed(1)}M`;
+  if (val >= 1e3) return `${pfx}${(val/1e3).toFixed(0)}K`;
+  return `${val}`;
+}
+function formatMoM(curr, prev, metric) {
+  if (!prev) return null;
+  const diff = curr - prev;
+  if (diff === 0) return { text: '0.0%', cls: 'flat' };
+  const pct = Math.abs(diff/prev*100).toFixed(1);
+  const improved = metric === 'rank' ? diff < 0 : diff > 0;
+  const sign = diff > 0 ? '▲' : '▼';
+  return { text: `${sign}${pct}%`, cls: improved ? 'up' : 'down' };
+}
+function formatYoY(curr, prev, metric) {
+  if (!prev || prev === 0) return null;
+  const diff = curr - prev;
+  if (diff === 0) return { text: '0.0%', cls: 'flat' };
+  const pct = Math.abs(diff/prev*100).toFixed(1);
+  const improved = metric === 'rank' ? diff < 0 : diff > 0;
+  const sign = diff > 0 ? '▲' : '▼';
+  return { text: `${sign}${pct}%`, cls: improved ? 'up' : 'down' };
+}
+
+function formatRankDiff(curr, prev, unit) {
+  // Returns rank change as position diff e.g. "▲1위"
+  if (prev === null || prev === undefined) return null;
+  const diff = curr - prev; // positive = dropped in rank (worse), negative = improved
+  if (diff === 0) return { text: '−', cls: 'flat' };
+  const absDiff = Math.round(Math.abs(diff)*100)/100;
+  const improved = diff < 0; // rank number decreased = better
+  const arrow = diff < 0 ? '▲' : '▼';
+  return { text: `${arrow}${absDiff}${unit}`, cls: improved ? 'up' : 'down' };
+}
+function formatTickDate(label, period) {
+  if (period === 'day') {
+    const p = label.split('-'); return `${parseInt(p[1])}.${parseInt(p[2])}`;
+  }
+  if (period === 'week') {
+    const [y,w] = label.split('-W'); const week = parseInt(w), year = parseInt(y);
+    const jan4 = new Date(year,0,4); const dow = jan4.getDay()||7;
+    const sun = new Date(jan4); sun.setDate(jan4.getDate()-dow+1+(week-1)*7+6);
+    return `${sun.getMonth()+1}.${sun.getDate()}`;
+  }
+  if (period === 'month') { const [y,m]=label.split('-'); return `${y}.${parseInt(m)}`; }
+  return label;
+}
+
+// ── SUMMARY CARDS ────────────────────────────────────────────────────
+function buildSummary() {
+  const t = I18N[currentLang];
+  const clsMap = { '和平精英':'heping','王者荣耀':'wangzhe','三角洲行动':'delta','无畏契约：源能行动':'wuwei' };
+
+  function getMonthVal(metric, gkey) {
+    const mv = RAW[metric][gkey]?.values || [];
+    const fv = FEB[metric][gkey]?.values || [];
+    if (!mv.length) return { val: null, mom: null };
+    const avg = a => a.reduce((s,v)=>s+v,0)/a.length;
+    const cur = metric==='revenue' ? mv.reduce((s,v)=>s+v,0) : (metric==='rank' ? Math.round(avg(mv)*100)/100 : Math.round(avg(mv)));
+    const prv = metric==='revenue' ? fv.reduce((s,v)=>s+v,0) : Math.round(avg(fv));
+    return { val: cur, mom: formatMoM(cur, prv, metric) };
+  }
+
+  function momBadge(mom, label) {
+    if (!mom) return `<span class="metric-mom flat">—</span>`;
+    return `<span class="metric-mom ${mom.cls}">${label}${mom.text}</span>`;
+  }
+
+  function bigNum(val, metric) {
+    if (val === null) return '—';
+    if (metric === 'rank') return `${val}${t.rankUnit}`;
+    if (metric === 'revenue') {
+      if (val >= 1e6) return `$${(val/1e6).toFixed(2)}M`;
+      if (val >= 1e3) return `$${(val/1e3).toFixed(1)}K`;
+      return `$${val.toLocaleString()}`;
+    }
+    // dau
+    if (val >= 1e6) return `${(val/1e6).toFixed(2)}M`;
+    if (val >= 1e3) return `${(val/1e3).toFixed(1)}K`;
+    return val.toLocaleString();
+  }
+
+  document.getElementById('summaryGrid').innerHTML = GAMES.map(g => {
+    const cls = clsMap[g.key];
+    const rank = getMonthVal('rank', g.key);
+    const rev  = getMonthVal('revenue', g.key);
+    const dau  = getMonthVal('dau', g.key);
+    const gameName = t.gameLabels[g.key];
+
+    // Rank diff: show position change not percentage
+    const febRankVal = (() => {
+      const fv = FEB['rank'][g.key]?.values || [];
+      if (!fv.length) return null;
+      return Math.round(fv.reduce((s,v)=>s+v,0)/fv.length*100)/100;
+    })();
+    const rankDiff = rank.val !== null && febRankVal !== null
+      ? formatRankDiff(rank.val, febRankVal, t.rankUnit)
+      : null;
+    const rankChange = rankDiff
+      ? `<span class="metric-mom ${rankDiff.cls}" style="font-size:11px;">${t.momLabel}${rankDiff.text}</span>`
+      : `<span class="metric-mom flat" style="font-size:11px;">—</span>`;
+    // YoY rank diff
+    const yoyRankVals = YOY['rank'][g.key]?.values || [];
+    const yoyRankAvg = yoyRankVals.length ? Math.round(yoyRankVals.reduce((s,v)=>s+v,0)/yoyRankVals.length) : null;
+    const rankYoYDiff = (rank.val !== null && yoyRankAvg)
+      ? formatRankDiff(rank.val, yoyRankAvg, t.rankUnit) : null;
+    const rankYoYHtml = rankYoYDiff
+      ? `<span class="metric-mom ${rankYoYDiff.cls}" style="font-size:11px;">YoY${rankYoYDiff.text}</span>`
+      : '';
+
+    return `<div class="summary-card ${cls}">
+      <div class="card-game">${cls === "heping" ? '<span class="card-star">⭐</span>' : '<div class="card-dot"></div>'} ${gameName}</div>
+      <div class="card-rank-row">
+        ${t.rankLabel}　<span class="card-rank-val">${rank.val !== null ? rank.val + t.rankUnit : '—'}</span>
+        ${rankChange}
+      </div>
+
+      <div class="card-metric-block">
+        <div class="card-metric-label">${t.revenueLabel}</div>
+        <div class="card-big-val">${bigNum(rev.val, 'revenue')}</div>
+        <div class="card-mom-badges">
+          ${momBadge(rev.mom, t.momLabel)}
+          ${(() => {
+            const yv = YOY['revenue'][g.key]?.values || [];
+            const yTotal = yv.length ? yv.reduce((s,v)=>s+v,0) : null;
+            const yoy = yTotal ? formatYoY(rev.val, yTotal, 'revenue') : null;
+            return yoy ? `<span class="metric-mom ${yoy.cls}">YoY${yoy.text}</span>` : '<span class="metric-mom flat">— YoY</span>';
+          })()}
+        </div>
+      </div>
+
+      <div class="card-metric-block">
+        <div class="card-metric-label">${t.dauLabel}</div>
+        <div class="card-big-val">${bigNum(dau.val, 'dau')}</div>
+        <div class="card-mom-badges">
+          ${momBadge(dau.mom, t.momLabel)}
+          ${(() => {
+            const yv = YOY['dau'][g.key]?.values || [];
+            const yAvg = yv.length ? Math.round(yv.reduce((s,v)=>s+v,0)/yv.length) : null;
+            const yoy = yAvg ? formatYoY(dau.val, yAvg, 'dau') : null;
+            return yoy ? `<span class="metric-mom ${yoy.cls}">YoY${yoy.text}</span>` : '<span class="metric-mom flat">— YoY</span>';
+          })()}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── PEAK PLUGIN ──────────────────────────────────────────────────────
+const peakPlugin = {
+  id: 'peakPlugin',
+  afterDraw(chart) {
+    const { ctx, scales: { x, y }, data } = chart;
+    const chartW = chart.width, chartH = chart.height;
+
+    // ── Pass 1: collect star positions and initial label rects ──────
+    const items = [];
+    data.datasets.forEach(ds => {
+      if (ds.hidden) return;
+      const pi = ds._peakIdx;
+      if (pi < 0 || pi === undefined) return;
+      const val = ds.data[pi];
+      if (val === null || val === undefined) return;
+      const xPos = x.getPixelForValue(pi);
+      const yPos = y.getPixelForValue(val);
+      const OR = 10, innerR = 4, spikes = 5;
+
+      if (!ds._peakLabel) {
+        items.push({ xPos, yPos, ds, label: null, OR });
+        return;
+      }
+      const label = ds._peakLabel;
+      ctx.font = 'bold 10.5px "Noto Sans KR", sans-serif';
+      const tw = ctx.measureText(label).width;
+      const bw = tw + 16, bh = 20, r = 5;
+
+      // Initial position
+      let lx = xPos - bw / 2;
+      let ly = (currentMetric === 'rank')
+        ? yPos + OR + 6
+        : yPos - OR - bh - 6;
+      if (ly < y.top + 4)        ly = yPos + OR + 6;
+      if (ly + bh > chartH - 4)  ly = yPos - OR - bh - 6;
+      // Clamp x
+      if (lx < x.left + 2)       lx = x.left + 2;
+      if (lx + bw > chartW - 4)  lx = chartW - bw - 4;
+
+      items.push({ xPos, yPos, ds, label, bw, bh, r, lx, ly, OR });
+    });
+
+    // ── Pass 2: resolve overlaps (greedy, sort by xPos) ─────────────
+    const labeled = items.filter(it => it.label);
+    labeled.sort((a, b) => a.xPos - b.xPos);
+    const GAP = 5;
+    for (let i = 0; i < labeled.length; i++) {
+      for (let j = i + 1; j < labeled.length; j++) {
+        const a = labeled[i], b = labeled[j];
+        const oxl = a.lx < b.lx + b.bw + GAP && b.lx < a.lx + a.bw + GAP;
+        const oyl = a.ly < b.ly + b.bh + GAP && b.ly < a.ly + a.bh + GAP;
+        if (oxl && oyl) {
+          // Push b below a
+          const newLy = a.ly + a.bh + GAP;
+          if (newLy + b.bh < chartH - 4) {
+            b.ly = newLy;
+          } else {
+            // Not enough room below — push a up instead
+            a.ly = b.ly - a.bh - GAP;
+            if (a.ly < y.top + 4) a.ly = y.top + 4;
+          }
+        }
+      }
+    }
+
+    // ── Pass 3: draw everything ──────────────────────────────────────
+    items.forEach(({ xPos, yPos, ds, label, bw, bh, r, lx, ly, OR }) => {
+      ctx.save();
+
+      // Dashed vertical guide line
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = ds.borderColor + '99';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(xPos, y.top);
+      ctx.lineTo(xPos, yPos);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Star marker
+      const cx2 = xPos, cy2 = yPos;
+      ctx.beginPath();
+      for (let s = 0; s < 10; s++) {
+        const angle = (s * Math.PI / 5) - Math.PI / 2;
+        const rv = s % 2 === 0 ? OR : 4;
+        ctx.lineTo(cx2 + Math.cos(angle) * rv, cy2 + Math.sin(angle) * rv);
+      }
+      ctx.closePath();
+      ctx.shadowColor = 'rgba(0,0,0,0.2)';
+      ctx.shadowBlur = 8; ctx.shadowOffsetX = 1; ctx.shadowOffsetY = 2;
+      ctx.fillStyle = ds.borderColor;
+      ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0;
+      ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      if (!label) { ctx.restore(); return; }
+
+      // Draw dashed-border label bubble
+      function rRect(rx, ry, rw, rh, cr) {
+        ctx.beginPath();
+        ctx.moveTo(rx + cr, ry);
+        ctx.lineTo(rx + rw - cr, ry);
+        ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + cr);
+        ctx.lineTo(rx + rw, ry + rh - cr);
+        ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - cr, ry + rh);
+        ctx.lineTo(rx + cr, ry + rh);
+        ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - cr);
+        ctx.lineTo(rx, ry + cr);
+        ctx.quadraticCurveTo(rx, ry, rx + cr, ry);
+        ctx.closePath();
+      }
+      rRect(lx, ly, bw, bh, r);
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.fill();
+      ctx.setLineDash([3, 2]);
+      ctx.strokeStyle = ds.borderColor;
+      ctx.lineWidth = 1.5;
+      rRect(lx, ly, bw, bh, r);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = ds.borderColor;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 10.5px "Noto Sans KR", sans-serif';
+      ctx.fillText(label, lx + bw / 2, ly + bh / 2);
+
+      ctx.restore();
+    });
+  }
+};
+Chart.register(peakPlugin);
+
+function findPeak(values, metric) {
+  const nonnull = values.map((v,i)=>({v,i})).filter(x=>x.v!==null&&x.v!==undefined);
+  if (!nonnull.length) return -1;
+  return metric==='rank'
+    ? nonnull.reduce((b,c)=>c.v<b.v?c:b).i
+    : nonnull.reduce((b,c)=>c.v>b.v?c:b).i;
+}
+
+// ── CHART ────────────────────────────────────────────────────────────
+function buildChart() {
+  const agg = aggregateData(currentMetric, currentPeriod);
+  lastAgg = agg;
+  const allDates = [...new Set(GAMES.flatMap(g=>agg[g.key]?.dates||[]))].sort();
+  lastLabels = allDates;
+
+  const datasets = GAMES.map(g => {
+    const gdata = agg[g.key] || { dates:[], values:[] };
+    const dateMap = {}; gdata.dates.forEach((d,i)=>dateMap[d]=gdata.values[i]);
+    const vals = allDates.map(d=>dateMap[d]!==undefined?dateMap[d]:null);
+    return {
+      label: g.label, data: vals,
+      borderColor: g.color,
+      backgroundColor: g.bold ? `${g.color}12` : 'transparent',
+      borderWidth: g.bold ? 3.5 : 1.8,
+      pointRadius: 0, pointHoverRadius: g.bold ? 7 : 5,
+      pointHoverBackgroundColor: g.color, pointHoverBorderColor: '#ffffff', pointHoverBorderWidth: 2,
+      tension: 0.35, fill: false, spanGaps: true,
+      hidden: hiddenGames.has(g.key), order: g.bold ? 0 : 1,
+      _peakIdx: (g.peakOverride && g.peakOverride[currentMetric] !== undefined) ? g.peakOverride[currentMetric] : findPeak(vals, currentMetric),
+      _peakLabel: (g.peakLabels && g.peakLabels[currentMetric]) ? g.peakLabels[currentMetric][currentLang] : null,
+      _color: g.color,
+    };
+  });
+
+  const canvas = document.getElementById('mainChart');
+  if (chart) chart.destroy();
+  chart = new Chart(canvas.getContext('2d'), {
+    type: 'line',
+    data: { labels: allDates, datasets },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      onHover: (evt, elements) => {
+        if (!elements.length) { hideHoverPanel(); return; }
+        showHoverPanel(elements[0].index);
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(0,0,0,0.06)', drawTicks: false },
+          border: { display: false },
+          ticks: {
+            color: '#6b7280', font: { family: 'Noto Sans KR', size: 10 },
+            maxTicksLimit: 16, maxRotation: 0, autoSkip: true,
+            callback(val) {
+              const label = this.getLabelForValue(val);
+              return label ? formatTickDate(label, currentPeriod) : '';
+            }
+          }
+        },
+        y: {
+          reverse: currentMetric === 'rank',
+          grid: { color: 'rgba(0,0,0,0.06)', drawTicks: false },
+          border: { display: false },
+          ticks: {
+            color: '#6b7280', font: { family: 'Noto Sans KR', size: 10 }, maxTicksLimit: 8,
+            callback(v) { return formatAxisVal(v, currentMetric); }
+          }
+        }
+      }
+    }
+  });
+}
+
+// ── HOVER PANEL ──────────────────────────────────────────────────────
+function showHoverPanel(idx) {
+  const label = lastLabels[idx]; if (!label) return;
+  const d = new Date(label.includes('-W') ? label : label + 'T00:00:00');
+  let dateStr = label;
+  if (currentPeriod === 'day') dateStr = `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+  else if (currentPeriod === 'week') dateStr = `주: ${label}`;
+  else if (currentPeriod === 'month') dateStr = `${label.split('-')[0]}년 ${parseInt(label.split('-')[1])}월`;
+  document.getElementById('hoverDate').textContent = dateStr;
+
+  const t = I18N[currentLang];
+  const rows = GAMES.map(g => {
+    if (hiddenGames.has(g.key)) return '';
+    const agg = lastAgg[g.key];
+    const dateMap = {}; agg.dates.forEach((d,i)=>dateMap[d]=agg.values[i]);
+    const curr = dateMap[label];
+    const prev = lastLabels[idx-1] ? dateMap[lastLabels[idx-1]] : undefined;
+    if (curr===undefined||curr===null) return '';
+    let momHtml = '';
+    if (prev !== undefined && prev !== null) {
+      if (currentMetric === 'rank') {
+        // Rank: smaller = better. diff<0 means improved (上升)
+        const diff = Math.round(curr) - Math.round(prev);
+        if (diff === 0) {
+          momHtml = `<span class="hover-mom" style="color:#9ca3af">${t.noChange}</span>`;
+        } else {
+          const improved = diff < 0;  // rank number decreased = better
+          const absDiff = Math.abs(diff);
+          const arrow = improved ? '↑' : '↓';
+          const cls = improved ? 'up' : 'down';
+          const label_txt = improved
+            ? (currentLang==='cn' ? `${arrow}${absDiff}位` : `${arrow}${absDiff}${t.rankUnit}`)
+            : (currentLang==='cn' ? `${arrow}${absDiff}位` : `${arrow}${absDiff}${t.rankUnit}`);
+          momHtml = `<span class="hover-mom ${cls}">${label_txt}</span>`;
+        }
+      } else {
+        const mom = formatMoM(curr, prev, currentMetric);
+        if (mom) momHtml = `<span class="hover-mom ${mom.cls}">${t.dayMomLabel}${mom.text}</span>`;
+      }
+    }
+    return `<div class="hover-row">
+      <div class="hover-game"><div class="hover-dot" style="background:${g.color}"></div><span>${g.label}</span></div>
+      <div style="display:flex;align-items:center;gap:5px">
+        <span class="hover-val">${formatVal(curr, currentMetric)}</span>${momHtml}
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('hoverRows').innerHTML = rows;
+  document.getElementById('hoverPanel').classList.add('visible');
+}
+function hideHoverPanel() { document.getElementById('hoverPanel').classList.remove('visible'); }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const card = document.querySelector('.chart-card');
+  if (card) card.addEventListener('mouseleave', hideHoverPanel);
+});
+
+// ── LEGEND ───────────────────────────────────────────────────────────
+function buildLegend() {
+  document.getElementById('legend').innerHTML = GAMES.map(g => {
+    const isH = g.key === '和平精英';
+    const dim = hiddenGames.has(g.key) ? ' dimmed' : '';
+    return `<div class="legend-item${isH?' heping':''}${dim}" onclick="toggleGame('${g.key}')">
+      <div class="legend-line${isH?' bold':''}" style="background:${g.color}"></div>
+      <span class="legend-label">${g.label}</span>
+    </div>`;
+  }).join('');
+}
+
+// ── CONTROLS ─────────────────────────────────────────────────────────
+function setPeriod(p) {
+  currentPeriod = p;
+  ['day','week','month'].forEach((v,i) => {
+    document.getElementById(['pbDay','pbWeek','pbMonth'][i]).classList.toggle('active', v===p);
+  });
+  buildChart(); buildLegend();
+}
+
+function setMetric(m) {
+  currentMetric = m;
+  const t = I18N[currentLang];
+  ['rank','revenue','dau'].forEach(v => {
+    document.getElementById({rank:'mRank',revenue:'mRevenue',dau:'mDau'}[v]).classList.toggle('active', v===m);
+  });
+  safe('chartTitle', el => { el.textContent = t.chartTitles[m]; });
+  buildChart(); buildLegend();
+}
+
+function toggleGame(key) {
+  const allKeys = GAMES.map(g => g.key);
+  const visibleKeys = allKeys.filter(k => !hiddenGames.has(k));
+  // Solo mode: click once → show only this game; click again → restore all
+  if (visibleKeys.length === 1 && visibleKeys[0] === key) {
+    hiddenGames.clear();
+  } else {
+    hiddenGames.clear();
+    allKeys.forEach(k => { if (k !== key) hiddenGames.add(k); });
+  }
+  buildLegend(); buildChart();
+}
+
+function safe(id, fn) {
+  const el = document.getElementById(id);
+  if (el) fn(el);
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  const t = I18N[lang];
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent===lang.toUpperCase()));
+  safe('sectionSummary', el => el.innerHTML = `${t.sectionSummary}`);
+  safe('topTitle', el => el.textContent = t.topTitle);
+  safe('topBody',  el => el.innerHTML  = t.topBody);
+  safe('sectionAnalysis',      el => el.innerHTML = `${t.sectionAnalysis}`);
+  safe('analysisRankTitle',    el => el.textContent = t.analysisRankTitle);
+  safe('analysisRevenueTitle', el => el.textContent = t.analysisRevenueTitle);
+  safe('analysisDauTitle',     el => el.textContent = t.analysisDauTitle);
+  safe('analysisRank',         el => el.innerHTML   = t.analysisRankText);
+  safe('analysisRevenue',      el => el.innerHTML   = t.analysisRevenueText);
+  safe('analysisDau',          el => el.innerHTML   = t.analysisDauText);
+  safe('sectionChart',   el => el.innerHTML = `${t.sectionChart}`);
+  safe('sectionMkt', el => el.innerHTML = `🧭 <span class="txt-kr">시장 동향 및 마케팅</span><span class="txt-cn">市场动向及营销</span>`);
+
+  safe('mRankLabel', el => { el.textContent = t.mRankLabel; });
+  safe('mRevenueLabel', el => { el.textContent = t.mRevenueLabel; });
+  safe('mDauLabel', el => { el.textContent = t.mDauLabel; });
+  safe('chartTitle', el => { el.textContent = t.chartTitles[currentMetric]; });
+  GAMES.forEach(g => { g.label = t.gameLabels[g.key]; });
+  document.body.classList.toggle('lang-cn', lang === 'cn');
+  buildSummary(); buildChart(); buildLegend();
+}
+
+
+
+
+function lerpColorMkt(ratio) {
+  var r, g, b;
+  if (ratio >= 0.5) {
+    var t = (ratio - 0.5) * 2;
+    r = 255; g = Math.round(255 - t * 80); b = Math.round(255 - t * 100);
+  } else {
+    var t = ratio * 2;
+    r = Math.round(155 + t * 100); g = Math.round(185 + t * 70); b = 255;
+  }
+  return 'rgb(' + r + ',' + g + ',' + b + ')';
+}
+
+function applyMktColorScale() {
+  document.querySelectorAll('table.mkt-color-scale').forEach(function(table) {
+    var dataRows = table.querySelectorAll('tr.row-2025, tr.row-2026');
+    if (!dataRows.length) return;
+    var cells = [], values = [];
+    dataRows.forEach(function(row) {
+      row.querySelectorAll('td').forEach(function(td, i) {
+        if (i === 0) return;
+        var cleaned = td.textContent.replace(/[$,\s▲▼—\-]/g, '').trim();
+        var v = parseFloat(cleaned);
+        if (!isNaN(v) && v > 0) { cells.push(td); values.push(v); }
+      });
+    });
+    if (!values.length) return;
+    var min = Math.min.apply(null, values);
+    var max = Math.max.apply(null, values);
+    cells.forEach(function(td, i) {
+      var ratio = max === min ? 0.5 : (values[i] - min) / (max - min);
+      td.style.backgroundColor = lerpColorMkt(ratio);
+    });
+  });
+}
+
+function initMarketTabs() {
+  const tabsWrap = document.getElementById('mktTabs');
+  if (!tabsWrap) return;
+  const setTab = (n) => {
+    tabsWrap.style.borderBottomColor = {1:'#1d5fa8',2:'#007a47',3:'#a0201b'}[n];
+    document.querySelectorAll('.mkt-tab-btn').forEach(btn => btn.classList.toggle('active', Number(btn.dataset.tab) === n));
+    document.querySelectorAll('.mkt-panel').forEach(panel => panel.classList.toggle('active', Number(panel.dataset.game) === n));
+    setTimeout(applyMktColorScale, 30);
+  };
+  document.querySelectorAll('.mkt-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => setTab(Number(btn.dataset.tab)));
+  });
+  setTab(1);
+}
+
+
+// ── MKT TABLE COLOR SCALE ────────────────────────────────────────────
+function mktColorScale() {
+  document.querySelectorAll('.mkt-table').forEach(function(table) {
+    var dataRows = table.querySelectorAll('tr.row-2025, tr.row-2026');
+    if (!dataRows.length) return;
+    var cells = [], values = [];
+    dataRows.forEach(function(row) {
+      row.querySelectorAll('td').forEach(function(td, i) {
+        if (i === 0) return;
+        var text = td.textContent.replace(/[$,\s—\-]/g, '');
+        var v = parseFloat(text);
+        if (!isNaN(v) && v > 0) { cells.push(td); values.push(v); }
+      });
+    });
+    if (!values.length) return;
+    var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+    cells.forEach(function(td, i) {
+      var ratio = max === min ? 0.5 : (values[i] - min) / (max - min);
+      var r, g, b;
+      if (ratio >= 0.5) {
+        var t = (ratio - 0.5) * 2;
+        r = 255; g = Math.round(255 - t * 80); b = Math.round(255 - t * 100);
+      } else {
+        var t = ratio * 2;
+        r = Math.round(155 + t * 100); g = Math.round(185 + t * 70); b = 255;
+      }
+      td.style.backgroundColor = 'rgb(' + r + ',' + g + ',' + b + ')';
+    });
+  });
+}
+document.addEventListener('DOMContentLoaded', mktColorScale);
+
+// ── INIT ─────────────────────────────────────────────────────────────
+buildSummary();
+buildChart();
+buildLegend();
+initMarketTabs();
+applyMktColorScale();
+setLang('kr');
+</script>
+</body>
+</html>
