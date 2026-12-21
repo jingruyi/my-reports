@@ -35,3 +35,4 @@
 | 202611W4_weekly_report.html | 2026年第11周竞品周报 | [打开](https://jingruyi.github.io/my-reports/weekly-reports/202611W4_weekly_report.html) |
 | 202612W1_weekly_report.html | 2026年第12周竞品周报 | [打开](https://jingruyi.github.io/my-reports/weekly-reports/202612W1_weekly_report.html) |
 | 202612W2_weekly_report.html | 2026年第12周竞品周报 | [打开](https://jingruyi.github.io/my-reports/weekly-reports/202612W2_weekly_report.html) |
+| 202612W3_weekly_report.html | 2026年第12周竞品周报 | [打开](https://jingruyi.github.io/my-reports/weekly-reports/202612W3_weekly_report.html) |
