@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중국 동향 월보 · 2026년 11월 / 中国市场动向月报 · 2026年11月</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#ffffff;--surface:#ffffff;--surface2:#f5f7fa;--border:#dde2ea;--border2:#c5ccd8;--text:#000000;--text-dim:#111111;--text-muted:#444444;--tencent:#1d5fa8;--netease:#c0392b;--others:#16a34a;--accent:#c97a00;--up:#d32f2f;--down:#1565c0;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;min-height:100vh;font-size:15px;}
+  body.lang-kr{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif!important;}
+  .container{max-width:100%;width:100%;margin:0;padding:16px 20px;}
+  .lang-toggle{position:fixed;top:14px;right:20px;z-index:999;display:flex;gap:2px;background:rgba(255,255,255,0.95);border:1px solid var(--border);border-radius:6px;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+  .lang-btn{padding:4px 12px;border:none;background:transparent;color:var(--text-muted);cursor:pointer;border-radius:4px;font-size:12px;font-weight:700;transition:all 0.15s;letter-spacing:.05em;font-family:inherit;}
+  .lang-btn.active{background:var(--accent);color:#fff;}
+  .lang-btn:hover:not(.active){color:var(--text);background:var(--border);}
+  .txt-cn{display:inline;}.txt-kr{display:none;}
+  .txt-cn-block{display:block;}.txt-kr-block{display:none;}
+  body.lang-kr .txt-cn{display:none!important;}body.lang-kr .txt-kr{display:inline!important;}
+  body.lang-kr .txt-cn-block{display:none!important;}body.lang-kr .txt-kr-block{display:block!important;}
+  .report-header{background:var(--surface);border:1px solid var(--border);border-radius:0;padding:24px 28px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;}
+  .report-title{font-size:22px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .report-title::before{content:'';display:inline-block;width:4px;height:22px;background:var(--accent);border-radius:2px;}
+  .report-meta{font-size:12px;color:var(--text-muted);line-height:1.8;}
+  .report-badge{background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px;white-space:nowrap;}
+  .section-title{font-size:17px;font-weight:700;color:var(--text-dim);margin:24px 0 12px;display:flex;align-items:center;gap:8px;}
+  .top-text-section{background:#fffbeb;border:1px solid #f5d98a;border-left:4px solid #f0b429;border-radius:0;padding:16px 20px;margin-bottom:20px;}
+  .top-text-title{font-size:16px;font-weight:700;color:#92580a;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+  .top-text-body{font-size:14px;color:#3a2a00;line-height:1.9;}
+  .top-text-body ul{list-style:none;padding:0;margin:0;}
+  .top-text-body li{padding-left:1.2em;text-indent:-1.2em;margin-bottom:6px;}
+  .top-text-body li::before{content:"• ";color:#f0b429;font-weight:700;}
+  .g-tag{font-weight:700;padding:1px 6px;border-radius:4px;font-size:12px;color:#6b7280;background:rgba(107,114,128,0.1);}
+  .g-tag.tc{color:#1d5fa8!important;background:rgba(29,95,168,.1)!important;}
+  .g-tag.ne{color:#c0392b!important;background:rgba(192,57,43,.1)!important;}
+  .g-tag.ot{color:#16a34a!important;background:rgba(22,163,74,.1)!important;}
+  .summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:8px;}
+  .summary-card{background:var(--surface);border:1px solid var(--border);border-radius:0;padding:20px 20px 16px;box-shadow:0 1px 6px rgba(0,0,0,.06);border-top:4px solid transparent;display:flex;flex-direction:column;gap:0;}
+  .summary-card.c-market{border-top-color:var(--accent);background:linear-gradient(160deg,#fffbf2 0%,#fff 60%);box-shadow:0 2px 12px rgba(201,122,0,.12);}
+  .summary-card.c-pc{border-top-color:var(--tencent);background:linear-gradient(160deg,#f0f5ff 0%,#fff 60%);box-shadow:0 2px 12px rgba(29,95,168,.10);}
+  .summary-card.c-mobile{border-top-color:var(--netease);background:linear-gradient(160deg,#fff5f5 0%,#fff 60%);box-shadow:0 2px 12px rgba(192,57,43,.10);}
+  .summary-card.c-license{border-top-color:#7c3aed;background:linear-gradient(160deg,#f5f3ff 0%,#fff 60%);box-shadow:0 2px 12px rgba(124,58,237,.10);}
+  .card-game{font-size:13px;font-weight:700;margin-bottom:3px;}
+  .c-market .card-game{color:var(--accent);}.c-pc .card-game{color:var(--tencent);}
+  .c-mobile .card-game{color:var(--netease);}.c-license .card-game{color:#7c3aed;}
+  .card-big-val{font-size:26px;font-weight:700;line-height:1.1;margin-bottom:10px;padding-top:4px;}
+  .c-market .card-big-val{color:var(--accent);}.c-pc .card-big-val{color:var(--tencent);}
+  .c-mobile .card-big-val{color:var(--netease);}.c-license .card-big-val{color:#7c3aed;}
+  .card-metric-block{padding:8px 0;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted);line-height:1.7;}
+  .metric-mom{font-size:11px;font-weight:600;padding:2px 5px;border-radius:4px;display:inline-flex;align-items:center;gap:2px;white-space:nowrap;}
+  .metric-mom.up{color:var(--up);background:rgba(211,47,47,.09);}
+  .metric-mom.down{color:var(--down);background:rgba(21,101,192,.09);}
+  .content-card{background:var(--surface);border:1px solid var(--border);border-radius:0;padding:20px 24px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:16px;position:relative;overflow:hidden;}
+  .content-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.5;}
+  .sub-title{font-size:14px;font-weight:700;color:var(--text-muted);letter-spacing:.04em;text-transform:uppercase;margin:18px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+  .sub-title:first-child{margin-top:0;}
+  .bullet-list{list-style:none;padding:0;margin:0;}
+  .bullet-list li{font-size:14px;color:var(--text-dim);padding-left:1.2em;text-indent:-1.2em;margin-bottom:5px;line-height:1.85;}
+  .bullet-list li::before{content:"• ";color:var(--text-muted);font-weight:700;}
+  .sub-bullet{list-style:none;padding:0;margin:4px 0 0 1.2em;}
+  .sub-bullet li{font-size:13px;color:var(--text-dim);padding-left:1.2em;text-indent:-1.2em;margin-bottom:3px;line-height:1.8;}
+  .sub-bullet li::before{content:"– ";color:var(--text-muted);}
+  .table-wrap{overflow-x:auto;margin:10px 0 4px;}
+  .stats-table{width:100%;min-width:600px;border-collapse:collapse;font-size:13px;}
+  .stats-table th{background:var(--surface2);color:#6b7280;font-weight:600;padding:8px 12px;border:1px solid var(--border);border-bottom:2px solid var(--border2);text-align:left;white-space:nowrap;}
+  .stats-table td{padding:8px 12px;border:1px solid #e5e7eb;font-size:13px;vertical-align:middle;line-height:1.6;}
+  .stats-table tr:hover td{background:#fafafa;}
+  .stats-table tr.hl td{background:#fffbeb;}
+  .mom-up{color:#c0392b!important;font-weight:600;}.mom-down{color:#1a56db!important;font-weight:600;}
+  .mkt-tabs{display:flex;gap:10px;margin-bottom:0;align-items:flex-end;}
+  .mkt-tab-btn{flex:1;border:1px solid var(--border);border-top:4px solid transparent;border-radius:0;padding:14px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;background:var(--surface2);color:var(--text-dim);transition:all .15s;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+  .mkt-tab-btn.active.g1{background:rgba(29,95,168,.08);border-top-color:#1d5fa8;color:#1d5fa8;box-shadow:0 2px 8px rgba(29,95,168,.12);}
+  .mkt-tab-btn.active.g2{background:rgba(192,57,43,.08);border-top-color:#c0392b;color:#c0392b;box-shadow:0 2px 8px rgba(192,57,43,.12);}
+  .mkt-tab-btn.active.g3{background:rgba(22,163,74,.08);border-top-color:#16a34a;color:#16a34a;box-shadow:0 2px 8px rgba(22,163,74,.12);}
+  .mkt-tab-btn:hover:not(.active){background:var(--border);color:var(--text);}
+  .mkt-panel{display:none;}.mkt-panel.active{display:block;}
+  .mkt-panel-card{background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0;padding:20px 24px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+  .product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:10px 0 4px;}
+  .product-item{background:var(--surface2);border:1px solid var(--border);border-radius:0;padding:14px 16px;}
+  .product-name{font-size:14px;font-weight:700;color:var(--text-dim);margin-bottom:6px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;}
+  .product-desc{font-size:13px;color:var(--text-dim);line-height:1.8;}
+  .ext-link{font-size:11px;color:#1d5fa8;text-decoration:none;}
+  .ext-link:hover{text-decoration:underline;}
+  .ptag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;font-weight:700;flex-shrink:0;line-height:normal;}
+  .b-new{background:#dbeafe;color:#1d4ed8;}.b-event{background:#dcfce7;color:#166534;}
+  .b-collab{background:#f3e8ff;color:#7e22ce;}.b-esports{background:#ffedd5;color:#9a3412;}
+  .b-milestone{background:#fce7f3;color:#9d174d;}.b-ai{background:#ede9fe;color:#5b21b6;}
+  .b-finance{background:#f0fdf4;color:#166534;}.b-policy{background:#fef9c3;color:#854d0e;}
+  .b-other{background:#f3f4f6;color:#374151;}.b-global{background:#cffafe;color:#0e7490;}
+  .b-invest{background:#fef3c7;color:#92400e;}.b-report{background:#e0f2fe;color:#0369a1;}
+  .trend-item{padding:16px 0;border-bottom:1px solid var(--border);}
+  .trend-item:last-child{border-bottom:none;padding-bottom:0;}
+  .trend-title{font-size:14px;font-weight:700;color:var(--text-dim);margin-bottom:8px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+  .top-divider{height:1px;background:var(--border);margin:20px 0;}
+  @media(max-width:900px){.summary-grid{grid-template-columns:repeat(2,1fr);}.product-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="lang-kr">
+
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('kr')">KR</button>
+  <button class="lang-btn" onclick="setLang('cn')">CN</button>
+</div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="report-header">
+    <div>
+      <div class="report-title">
+        <span class="txt-cn">中国市场动向月报 · 2026年11月</span>
+        <span class="txt-kr">중국 동향 월보 · 2026년 11월</span>
+      </div>
+      <div class="report-meta">
+        담당팀：PUBGM Operation &amp; Coordination Team　|　담당자：Ru Yi Jing（经如一）<br>
+        동향 기간：2026-11-01 ～ 2026-11-30　|　출처：GAMMA 월보 / GameLook / 游信 / 공개 시장 데이터
+      </div>
+    </div>
+    <span class="report-badge">
+      <span class="txt-cn">2026年11月</span><span class="txt-kr">2026년 11월</span>
+    </span>
+  </div>
+
+  <!-- SUMMARY BOX -->
+  <div class="top-text-section">
+    <div class="top-text-title">⭐
+      <span class="txt-cn">11月市场动向摘要 Summary</span>
+      <span class="txt-kr">11월 시장 동향 요약 Summary</span>
+    </div>
+    <div class="top-text-body txt-cn-block">
+      <ul>
+        <li><strong>市场数据：</strong>2026年国内游戏市场收入3,714.19亿元（同比+5.88%），移动游戏收入2,684.17亿元（+4.41%）；全年收入增长主要由移动游戏长线运营和新品供给支撑；客户端收入增长受头部长线运营和手游推出PC版本带动，小程序游戏继续扩大市场规模；自研游戏出海收入增长则有多款长线产品支撑。</li>
+        <li><strong>版号与监管：</strong>11月共212款游戏获批（国产205款、进口7款），较10月增加8.7%，另有14项审批信息变更；韩国游戏获批2款。中韩自贸协定服贸投资第二阶段谈判实质性完成，涉及韩国游戏在华待遇不低于其他国家、网络游戏内容审查一视同仁，具体安排仍待正式文本和生效。</li>
+        <li><strong>Tencent：</strong>Q3本土游戏收入476亿元，同比增长11%；《三角洲行动》季度DAU同比增长超50%，《无畏契约：源能行动》DAU及流水创新高。11月腾讯推进《异人之下》《狩》等产品，《鹅次元》AI游戏陪伴产品开启内测，并发布AI方向表述、投资出海休闲游戏团队及与Nexon合作推进《Project OVERKILL》中国发行和PC本地化。</li>
+        <li><strong>NetEase：</strong>Q3游戏及相关增值服务收入229.37亿元，同比下降1.7%；11月《地下城与勇士：起源》更新85级版本，《破碎之地》调整研发方向，《哈利波特：魔法觉醒》公布停运安排，《雾海之下》获移动端与客户端版号；《燕云十六声》全球版本接入DLSS 5。</li>
+        <li><strong>米哈游：</strong>《崩坏：星穹铁道》4.7版本上线后多个地区iOS榜单上升；《崩坏：因缘精灵》开启跨端计费测试，《星布谷地》定于12月4日全球公测，米哈游公布打击盗版周边专项行动阶段成果。</li>
+        <li><strong>其他上市公司：</strong>Bilibili Q3移动游戏收入同比下降7%、环比增长1%；搜狐Q3在线游戏收入同比下降30%。世纪华通、巨人网络、恺英网络和完美世界Q3单季营收及归母净利润同比增长，吉比特收入与归母净利润同比下降；另有媒体报道游族推出AI项目快速评审和项目利润激励机制。</li>
+        <li><strong>射击竞品：</strong>《三角洲行动》国服整体DAU突破5,800万，口径为手游与PC合计；腾讯Q3材料称其季度DAU同比增长超过50%，《无畏契约：源能行动》DAU及流水创新高。网易《破碎之地》调整研发方向并开放历史测试充值退款。</li>
+        <li><strong>重点新游：</strong>《蓝色星原：旅谣》多端公测后披露首发流水超过1亿元、首日PC收入占比超过65%；腾讯《异人之下》已于12月17日上线，米哈游《崩坏：因缘精灵》开启跨端测试。</li>
+        <li><strong>行业热点/趋势：</strong>中国游戏IP市场预计达2,992.3亿元，1—9月IP产品流水占比升至81.4%；IP经营进一步延伸至跨媒介、线下体验和衍生品授权，AIGC进入创作与运营环节。TGA最佳移动游戏提名中有4款由中国团队开发，国产手游国际曝光增加。</li>
+        <li>微信小游戏10月畅销榜Top 100换榜率升至28%，策略和塔防产品增加；《GTA6》登陆新一代主机并获高分，反映大型IP新品仍受全球玩家关注。</li>
+      </ul>
+    </div>
+    <div class="top-text-body txt-kr-block">
+      <ul>
+        <li><strong>시장 데이터: </strong>2026년 중국 게임 시장 매출은 3,714.19억 위안(전년 대비 +5.88%), 모바일 게임 매출은 2,684.17억 위안(+4.41%)을 기록했다. 모바일 게임의 장기 서비스와 신작 출시가 연간 매출 성장을 이끌었다. PC 게임은 주요 장수 게임과 모바일 게임의 PC 버전 출시에 힘입어 매출이 증가했으며, 미니게임 시장도 계속 확대됐다. 자체 개발 게임의 해외 매출 성장에는 여러 장수 게임이 기여했다.</li>
+        <li><strong>판호 및 규제: </strong>11월에는 10월보다 8.7% 늘어난 총 212개 게임(내자 205개, 외자 7개)이 판호를 획득했다. 별도로 승인 정보 변경이 14건 있었으며, 승인작 중 한국 게임은 2개였다. 한중 FTA 서비스·투자 2단계 협상이 실질적으로 타결됐다. 중국 내 한국 게임에 대한 최혜국 대우와 온라인 게임 콘텐츠의 비차별적 심사에 관한 세부 사항은 최종 협정문과 발효 일정을 확인해야 한다.</li>
+        <li><strong>Tencent: </strong>Q3 중국 게임 매출은 476억 위안으로 전년 동기 대비 11% 증가했다. 〈Delta Force〉의 분기 DAU는 전년 동기 대비 50% 이상 증가했으며 〈발로란트 모바일〉은 DAU와 결제액 모두 역대 최고치를 기록했다. 11월에는 〈이인지하〉, 〈수(狩)〉 등의 출시와 테스트를 준비하고 AI 게임 동반자 서비스 〈어츠위안(鹅次元)〉의 비공개 테스트를 시작했다. AI 사업 방향을 공개하고 해외 시장을 공략하는 캐주얼 게임 개발팀에도 투자했다. Nexon과는 〈Project OVERKILL〉의 중국 퍼블리싱 및 PC 버전 현지화를 추진했다.</li>
+        <li><strong>NetEase: </strong>Q3 게임 및 관련 부가가치 서비스 매출은 229.37억 위안으로 전년 동기 대비 1.7% 감소했다. 11월에는 〈던전앤파이터 모바일〉의 85레벨 업데이트가 진행됐다. 〈파쇄지지(破碎之地)〉는 개발 방향을 조정했고 〈해리 포터: 깨어난 마법〉은 서비스 종료 일정을 공개했다. 〈무해지하(雾海之下)〉는 모바일과 PC 판호를 획득했으며 〈연운십육성〉 글로벌 버전에는 DLSS 5가 적용됐다.</li>
+        <li><strong>miHoYo: </strong>〈붕괴: 스타레일〉은 4.7 버전 업데이트 후 여러 지역에서 iOS 순위가 상승했다. 〈붕괴: 넥서스 아니마〉는 멀티플랫폼 유료 테스트를 시작했으며 〈쁘띠플래닛〉은 12월 4일 글로벌 공개 테스트 일정을 확정했다. miHoYo는 불법 복제 굿즈 특별 단속의 중간 성과도 공개했다.</li>
+        <li><strong>기타 상장사: </strong>Bilibili의 Q3 모바일 게임 매출은 전년 동기 대비 7% 감소하고 전분기 대비 1% 증가했다. Sohu의 Q3 온라인 게임 매출은 전년 동기 대비 30% 감소했다. Century Huatong, Giant Network, Kingnet Network, Perfect World의 Q3 매출과 지배주주 귀속 순이익은 전년 동기 대비 증가했고 G-Bits는 두 지표 모두 감소했다. Yoozoo가 AI 프로젝트 신속 심사제와 프로젝트 이익 연동 인센티브 제도를 도입했다는 보도도 나왔다.</li>
+        <li><strong>슈팅 경쟁작: </strong>〈Delta Force〉 중국 서버의 모바일·PC 합산 DAU가 5,800만 명을 돌파했다. Tencent의 Q3 실적 자료에 따르면 〈Delta Force〉의 분기 DAU는 전년 동기 대비 50% 이상 증가했으며 〈발로란트 모바일〉의 DAU와 결제액은 역대 최고치를 기록했다. NetEase의 〈파쇄지지〉는 개발 방향을 조정하고 이전 테스트 결제액에 대한 환불 신청을 받기 시작했다.</li>
+        <li><strong>주요 신작: </strong>〈아주르 프로밀리아〉는 멀티플랫폼 공개 테스트 이후 출시 초기 결제액이 1억 위안을 넘었으며 첫날 PC 매출 비중이 65%를 돌파했다고 밝혔다. Tencent의 〈이인지하〉는 12월 17일 출시됐고 miHoYo의 〈붕괴: 넥서스 아니마〉는 멀티플랫폼 테스트를 시작했다.</li>
+        <li><strong>업계 이슈/트렌드: </strong>중국 게임 IP 시장 규모는 2,992.3억 위안에 이를 전망이다. 1~9월 전체 게임 결제액 중 IP 기반 게임의 비중은 81.4%로 상승했다. 게임 IP 사업은 다양한 매체와 오프라인 체험, 파생상품 라이선싱으로 확대됐으며 콘텐츠 제작과 운영에 AIGC가 도입됐다. TGA 최고의 모바일 게임 후보 중 4개가 중국 개발사의 작품으로 중국 모바일 게임의 해외 노출이 늘었다.</li>
+        <li>10월 WeChat 미니게임 매출 Top 100의 순위권 교체율은 28%로 상승했으며 전략 및 타워 디펜스 게임이 늘었다. 차세대 콘솔로 출시된 〈GTA6〉가 높은 평점을 받아 대형 IP 신작에 대한 글로벌 유저들의 관심을 보여줬다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="section-title">📊
+    <span class="txt-cn">宏观市场核心数据</span>
+    <span class="txt-kr">거시적 시장 핵심 데이터</span>
+  </div>
+  <div style="font-size:12px;font-weight:700;color:#888;letter-spacing:.08em;margin:0 0 8px;display:flex;align-items:center;gap:8px;">
+    <span style="display:inline-block;width:3px;height:14px;background:#c97a00;border-radius:1px;"></span>
+    <span class="txt-cn">2026年度（全年）</span><span class="txt-kr">2026년 연간</span>
+  </div>
+  <div class="summary-grid" style="margin-bottom:6px;">
+    <div class="summary-card c-market">
+      <div class="card-game">⭐ <span class="txt-cn">国内游戏市场</span><span class="txt-kr">중국 게임 시장</span></div>
+      <div class="card-big-val"><span class="txt-cn">3,714.19亿</span><span class="txt-kr">3,714.19억</span></div>
+      <div class="card-metric-block">YoY <span class="metric-mom up">▲5.88%</span></div>
+      <div class="card-metric-block"><span class="txt-cn">用户规模6.87亿，同比增长0.55%</span><span class="txt-kr">이용자 6.87억 명, 0.55% 증가</span></div>
+    </div>
+    <div class="summary-card c-mobile">
+      <div class="card-game">📱 <span class="txt-cn">移动游戏</span><span class="txt-kr">모바일 게임</span></div>
+      <div class="card-big-val"><span class="txt-cn">2,684.17亿</span><span class="txt-kr">2,684.17억</span></div>
+      <div class="card-metric-block">YoY <span class="metric-mom up">▲4.41%</span></div>
+      <div class="card-metric-block"><span class="txt-cn">占国内市场收入72.27%</span><span class="txt-kr">중국 게임 시장 매출의 72.27% 차지</span></div>
+    </div>
+    <div class="summary-card c-pc">
+      <div class="card-game">🖥️ <span class="txt-cn">客户端游戏</span><span class="txt-kr">PC 게임</span></div>
+      <div class="card-big-val"><span class="txt-cn">856.92亿</span><span class="txt-kr">856.92억</span></div>
+      <div class="card-metric-block">YoY <span class="metric-mom up">▲9.64%</span></div>
+      <div class="card-metric-block"><span class="txt-cn">头部端游长线运营平稳，多款重点手游同步推出PC版本带来双端收入增量</span><span class="txt-kr">주요 PC 게임의 장기 서비스가 안정적으로 이어졌으며 다수의 주요 모바일 게임이 PC 버전을 동시 출시</span></div>
+    </div>
+    <div class="summary-card c-license">
+      <div class="card-game">🌏 <span class="txt-cn">中国自研游戏出海</span><span class="txt-kr">중국 자체 개발 게임 해외 매출</span></div>
+      <div class="card-big-val"><span class="txt-cn">237.20亿美元</span><span class="txt-kr">237.20억 달러</span></div>
+      <div class="card-metric-block">YoY <span class="metric-mom up">▲15.96%</span></div>
+      <div class="card-metric-block"><span class="txt-cn">其中移动游戏海外收入220.10亿美元，同比增长19.12%</span><span class="txt-kr">이 중 모바일 게임 해외 매출은 220.10억 달러, 19.12% 증가</span></div>
+    </div>
+  </div>
+
+  <div class="top-divider"></div>
+
+  <!-- MARKET &amp; POLICY -->
+  <div class="section-title">🏛️ <span class="txt-cn">宏观市场与政策风向</span><span class="txt-kr">거시적 시장과 정책 방향</span></div>
+  <div class="content-card">
+    <div class="sub-title">■ <span class="txt-cn">核心数据速览</span><span class="txt-kr">핵심 지표 요약</span></div>
+    <div class="table-wrap">
+      <table class="stats-table">
+        <thead><tr><th><span class="txt-cn">指标</span><span class="txt-kr">지표</span></th><th><span class="txt-cn">期间</span><span class="txt-kr">기간</span></th><th><span class="txt-cn">收入</span><span class="txt-kr">매출</span></th><th><span class="txt-cn">同比</span><span class="txt-kr">전년 동기 대비</span></th></tr></thead>
+        <tbody>
+          <tr class=hl><td><strong><span class="txt-cn">国内游戏市场</span><span class="txt-kr">중국 게임 시장</span></strong></td><td><span class="txt-cn">2026全年</span><span class="txt-kr">2026년 연간</span></td><td><strong><span class="txt-cn">3,714.19亿元</span><span class="txt-kr">3,714.19억 위안</span></strong></td><td class="mom-up">▲5.88%</td></tr>
+          <tr><td><strong><span class="txt-cn">移动游戏</span><span class="txt-kr">모바일 게임</span></strong></td><td><span class="txt-cn">2026全年</span><span class="txt-kr">2026년 연간</span></td><td><strong><span class="txt-cn">2,684.17亿元</span><span class="txt-kr">2,684.17억 위안</span></strong></td><td class="mom-up">▲4.41%</td></tr>
+          <tr><td><strong><span class="txt-cn">客户端游戏</span><span class="txt-kr">PC 게임</span></strong></td><td><span class="txt-cn">2026全年</span><span class="txt-kr">2026년 연간</span></td><td><strong><span class="txt-cn">856.92亿元</span><span class="txt-kr">856.92억 위안</span></strong></td><td class="mom-up">▲9.64%</td></tr>
+          <tr><td><strong><span class="txt-cn">中国自研游戏出海</span><span class="txt-kr">중국 자체 개발 게임 해외 매출</span></strong></td><td><span class="txt-cn">2026全年</span><span class="txt-kr">2026년 연간</span></td><td><strong><span class="txt-cn">237.20亿美元</span><span class="txt-kr">237.20억 달러</span></strong></td><td class="mom-up">▲15.96%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sub-title" style="margin-top:22px;">■ <span class="txt-cn">市场数据</span><span class="txt-kr">시장 데이터</span></div>
+    <div class="trend-item">
+      <div class="trend-title"><span class="txt-cn">2026年度数据：移动游戏保持主导，客户端和小游戏增长较快</span><span class="txt-kr">2026년 연간 실적은 모바일 게임이 주도하고 PC 게임과 미니게임이 빠르게 성장</span></div>
+      <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">《2026年中国游戏产业报告》显示，国内游戏市场实际销售收入3,714.19亿元，同比增长5.88%；用户规模6.87亿，同比增长0.55%。全年收入增长主要由移动游戏长线运营和新品供给支撑；客户端收入增长受头部长线运营和手游推出PC版本带动，小程序游戏继续扩大市场规模；自研游戏出海收入增长则有多款长线产品支撑。</span><span class="txt-kr">〈2026년 중국 게임 산업 보고서〉에 따르면 중국 게임 시장의 실제 매출은 3,714.19억 위안으로 전년 대비 5.88% 증가했으며 유저 수는 6.87억 명으로 0.55% 증가했다. 모바일 게임의 장기 서비스와 신작 출시가 연간 매출 성장을 이끌었다. 주요 PC 게임의 안정적인 장기 서비스와 모바일 게임의 PC 버전 출시로 PC 게임 매출이 늘었으며 미니게임 시장도 계속 확대됐다. 자체 개발 게임의 해외 매출 성장에는 여러 장수 게임이 기여했다.</span></div>
+      <ul class="bullet-list"><li><span class="txt-cn"><strong>移动游戏：</strong>实际销售收入2,684.17亿元，同比增长4.41%，占国内市场收入72.27%。增长主要是由于移动游戏品质稳定、头部长线产品运营持续优化，以及新品供给丰富。</span><span class="txt-kr"><strong>모바일 게임</strong> 실제 매출은 2,684.17억 위안으로 전년 대비 4.41% 증가해 중국 게임 시장 매출의 72.27%를 차지했다. 안정적인 게임 품질, 주요 장수 게임의 지속적인 운영 개선, 다양한 신작 출시가 성장을 이끌었다.</span></li><li><span class="txt-cn"><strong>客户端游戏：</strong>实际销售收入856.92亿元，同比增长9.64%。头部端游长线运营平稳，多款重点手游同步推出PC版本带来双端收入增量。</span><span class="txt-kr"><strong>PC 게임</strong> 실제 매출은 856.92억 위안으로 전년 대비 9.64% 증가했다. 주요 PC 게임의 장기 서비스가 안정적으로 이어졌으며 다수의 주요 모바일 게임이 PC 버전을 동시 출시하면서 양 플랫폼에서 추가 매출이 발생했다.</span></li><li><span class="txt-cn"><strong>小程序游戏：</strong>实际销售收入720.12亿元，同比增长34.51%。小程序游戏增长较快，进一步丰富市场收入构成。</span><span class="txt-kr"><strong>미니게임</strong> 실제 매출은 720.12억 위안으로 전년 대비 34.51% 증가했다. 미니게임이 빠르게 성장하면서 게임 시장의 매출원이 더욱 다양해졌다.</span></li><li><span class="txt-cn"><strong>自研游戏出海：</strong>海外实际销售收入237.20亿美元，同比增长15.96%；其中移动游戏海外收入220.10亿美元，同比增长19.12%。报告发布方指出，多款长线产品表现突出，为移动出海收入增长提供支撑。美国、日本、韩国仍是主要市场，欧洲等成熟市场份额提升。</span><span class="txt-kr"><strong>자체 개발 게임 해외 매출</strong> 해외 실제 매출은 237.20억 달러로 전년 대비 15.96% 증가했다. 이 중 모바일 게임 해외 매출은 220.10억 달러로 전년 대비 19.12% 증가했다. 보고서 발간 기관은 여러 장수 게임의 선전이 모바일 게임 해외 매출 성장에 기여했다고 분석했다. 미국, 일본, 한국이 주요 시장을 유지한 가운데 유럽 등 성숙 시장의 비중도 상승했다.</span></li><li><span class="txt-cn"><strong>手游品类：</strong>国内收入Top 100手游中，射击类收入占比24.23%，较2025年提高5.94%。</span><span class="txt-kr"><strong>모바일 게임 장르</strong> 중국 매출 Top 100 모바일 게임 중 슈팅 장르의 매출 비중은 24.23%로 2025년 대비 5.94% 상승했다.</span></li></ul>
+    </div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://www.shanghai.gov.cn/nw4411/20261219/4fbb67bded0e482bbe29095030a2e855.html" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《2026年中国游戏产业报告》发布信息</span><span class="txt-kr">〈2026년 중국 게임 산업 보고서〉 발간 소식</span></a>　｜　<a href="https://m.21jingji.com/article/20261218/herald/dbccd2babd877aebc9cb6d5a2fdfb3fb.html" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">游戏工委发布会：市场增长原因</span><span class="txt-kr">게임공작위원회 발표회 | 시장 성장 요인</span></a>
+    </div>
+    <div class="sub-title" style="margin-top:22px;">■ <span class="txt-cn">监管政策</span><span class="txt-kr">관리 정책</span></div>
+    <div class="trend-item">
+      <div class="trend-title"><span class="txt-cn">中韩自贸协定服务与投资第二阶段谈判实质性完成，双方提到，韩国游戏在中国市场的待遇不低于其他国家，网络游戏内容审查也应一视同仁</span><span class="txt-kr">한중 FTA 서비스·투자 2단계 협상 실질 타결, 중국 내 한국 게임에 대한 최혜국 대우 및 온라인 게임 콘텐츠 비차별 심사 원칙 언급</span></div>
+      <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">11月18日，双方宣布中韩自贸协定服务与投资第二阶段谈判实质性完成。韩国政府说明，中方承诺在游戏、电影等领域给予韩国不低于其他第三国的待遇，并在网络游戏、电影等内容的事前审查中适用非歧视原则。相关约定有望提高韩国内容企业在华经营的制度可预期性。<br><br>双方已实质性完成谈判，下一步将确认最终文本技术细节、完成翻译和法律审核并准备正式签署。相关待遇及审查原则的具体适用范围，将以正式文本和生效安排为准。</span><span class="txt-kr">11월 18일 양국은 한중 FTA 서비스·투자 2단계 협상이 실질적으로 타결됐다고 발표했다. 한국 정부에 따르면 중국은 게임과 영화 등에서 한국에 제3국과 동등하거나 그 이상의 대우를 보장하고 온라인 게임과 영화 등 콘텐츠의 사전 심사에 비차별 원칙을 적용하기로 했다. 이에 따라 중국에서 사업을 운영하는 한국 콘텐츠 기업이 제도 적용 방식을 보다 명확하게 예측할 수 있을 것으로 기대된다.<br><br>양국은 협상 타결에 이어 최종 협정문의 기술적 세부 사항을 확정하고 번역과 법률 검토를 마친 뒤 정식 서명을 준비할 예정이다. 최혜국 대우와 심사 원칙의 구체적인 적용 범위는 최종 협정문과 발효 일정에 따라 결정된다.</span></div>
+    </div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://www.mofcom.gov.cn/xwfb/sjfzrfb/art/2026/art_3ff6671ca1814144ba9daa22e344fcc9.html" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">中国商务部说明</span><span class="txt-kr">중국 상무부 설명 자료</span></a>　｜　<a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172421/view" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">韩国产业通商资源部说明</span><span class="txt-kr">한국 산업통상자원부 설명 자료</span></a>
+    </div>
+    <div class="trend-item">
+      <div class="trend-title"><span class="txt-cn">北京石景山区调整电竞俱乐部扶持条款</span><span class="txt-kr">베이징시 스징산구, 이스포츠 구단 지원 조항 조정</span></div>
+      <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">北京石景山区11月27日宣布停止执行区级措施中扶持电竞俱乐部的相关条款。当地赛事和俱乐部合作后续应以现行政策及项目具体安排为准。</span><span class="txt-kr">베이징시 스징산구는 11월 27일 구 차원의 지원책 중 이스포츠 구단 지원 관련 조항의 시행을 중단한다고 발표했다. 향후 현지 대회 및 구단과의 협업은 현행 정책과 개별 사업의 세부 계획을 기준으로 추진해야 한다.</span></div>
+    </div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://www.bjsjs.gov.cn/gongkai/zcwj/202611/t20261127_766044.shtml" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">石景山区政府通知</span><span class="txt-kr">스징산구 정부 공지</span></a>
+    </div>
+    <div class="sub-title" style="margin-top:22px;">■ <span class="txt-cn">版号与监管</span><span class="txt-kr">판호 및 규제</span></div>
+    <div class="cd" style="margin-bottom:8px;"><span class="txt-cn"><strong>数据口径：</strong>按国家新闻出版署11月审批名单及《2026年中国游戏审批信息（CN）》版号报告统计</span><span class="txt-kr"><strong>집계 기준</strong> 국가신문출판서의 11월 승인 목록과 〈2026년 중국 게임 승인 정보(CN)〉 판호 보고서를 기준으로 집계했다.</span></div>
+    <div class="trend-item">
+      <div class="trend-title"><span class="txt-cn">11月游戏版号：212款获批，较10月增加8.7%</span><span class="txt-kr">11월 게임 판호 212개 승인, 10월 대비 8.7% 증가</span></div>
+      <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">国家新闻出版署11月公布本月审批信息：国产网络游戏205款、进口网络游戏7款，合计212款，较10月195款增加17款，环比增长8.7%。国产名单涉及移动端203款、客户端20款、网页游戏1款和主机游戏1款，含多端产品；进口名单涉及移动端7款、客户端5款，含移动端与客户端双端产品。另有14款游戏审批信息变更，单独统计。</span><span class="txt-kr">국가신문출판서가 발표한 11월 판호 승인 건수는 내자 온라인 게임 205개, 외자 온라인 게임 7개로 총 212개다. 10월 195개보다 17개 늘어 전월 대비 8.7% 증가했다. 내자 판호는 모바일 203개, PC 20개, 웹게임 1개, 콘솔 1개로 멀티플랫폼 게임을 포함한다. 외자 판호는 모바일 7개, PC 5개로 모바일과 PC 동시 승인 게임을 포함한다. 승인 정보가 변경된 게임 14개는 별도로 집계했다.</span></div>
+      <ul class="bullet-list"><li><span class="txt-cn"><strong>重点获批产品：</strong>网易《雾海之下》获得移动端+客户端版号，计划于2027年1月25日开启测试；腾讯本月未获得版号。</span><span class="txt-kr"><strong>주요 판호 획득 타이틀</strong> NetEase의 〈무해지하(雾海之下)〉가 모바일과 PC 판호를 획득했으며 2027년 1월 25일 테스트를 시작할 예정이다. Tencent는 이달 판호를 획득하지 못했다.</span></li><li><span class="txt-cn"><strong>韩国游戏：</strong>进口游戏中有2款韩国游戏获批：《彩虹岛：经典》为Actoz Soft《彩虹岛》IP的移动端+客户端MMORPG；《灵游记》为Mgame《귀혼》IP的移动端武侠RPG。</span><span class="txt-kr"><strong>한국 게임</strong> 외자 판호를 획득한 한국 게임은 2개다. 〈라테일 클래식〉은 액토즈소프트의 〈라테일〉 IP를 활용한 모바일·PC MMORPG이며 〈귀혼〉은 엠게임의 〈귀혼〉 IP를 활용한 모바일 무협 RPG다.</span></li><li><span class="txt-cn"><strong>审批变更：</strong>共有14款游戏变更审批信息，其中《潮汐守望者》变更运营单位，《希望：缘起》和《侠客行侠录》增加移动端版本。</span><span class="txt-kr"><strong>승인 정보 변경</strong> 총 14개 게임의 승인 정보가 변경됐다. 〈워처 오브 렐름〉은 운영사가 변경됐고 〈희망: 연기(希望：缘起)〉와 〈협객행협록(侠客行侠录)〉은 모바일 버전이 추가됐다.</span></li><li><span class="txt-cn"><strong>战略解读：</strong>11月版号总量较10月回升，国产产品仍占绝大多数；腾讯未获批、网易有一款多端产品入围。韩国游戏本月有两款获批，移动端和多端产品仍是主要供给方向。</span><span class="txt-kr"><strong>전략적 해석</strong> 11월 판호 승인 건수는 10월 대비 반등했으며 내자 판호가 여전히 대다수를 차지했다. Tencent는 승인작이 없었고 NetEase는 멀티플랫폼 게임 1개가 승인됐다. 한국 게임은 이달 2개가 승인됐으며 모바일과 멀티플랫폼 게임이 여전히 주를 이뤘다.</span></li></ul>
+    </div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://krafton.atlassian.net/wiki/spaces/PUBGIPPUB/pages/876639220/2026+KR+2026+KR" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《2026年中国游戏审批信息（CN）》11月版号报告</span><span class="txt-kr">〈2026년 중국 게임 승인 정보(CN)〉 11월 판호 보고서</span></a>　｜　<a href="https://www.nppa.gov.cn/bsfw/jggs/yxspjg/gcwlyxspxx/202611/t20261130_1018154.html" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">国家新闻出版署：11月国产审批名单</span><span class="txt-kr">국가신문출판서 | 11월 내자 판호 승인 목록</span></a>　｜　<a href="https://krafton.atlassian.net/wiki/spaces/PUBGIPPUB/pages/1468914272/2026+11+30-2026" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">11月审批变更专题</span><span class="txt-kr">11월 승인 정보 변경 특집</span></a>
+    </div>
+  </div>
+
+  <!-- COMPANY SECTIONS -->
+  <div class="section-title">🏢 <span class="txt-cn">中国Top游戏企业动向</span><span class="txt-kr">중국 상위권 게임사 동향</span></div>
+
+  <div class="mkt-tabs">
+    <button class="mkt-tab-btn active g1" onclick="showTab('tc')">Tencent</button>
+    <button class="mkt-tab-btn g2" onclick="showTab('ne')">NetEase</button>
+    <button class="mkt-tab-btn g3" onclick="showTab('ot')">Others</button>
+  </div>
+
+  <!-- TENCENT -->
+  <div id="tab-tc" class="mkt-panel active">
+    <div class="mkt-panel-card">
+    <div class="sub-title">■ <span class="txt-cn">Tencent：本土游戏收入增长，多款手游推进内容与发行</span><span class="txt-kr">Tencent의 중국 게임 매출 증가 및 주요 모바일 게임 콘텐츠·퍼블리싱 동향</span></div>
+    <div class="trend-item">
+      <div class="trend-title"><span class="txt-cn">Q3游戏业务</span><span class="txt-kr">Q3 게임 사업</span></div>
+      <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">腾讯Q3游戏收入约665亿元，其中本土游戏收入476亿元，同比增长11%、环比增长0.6%；本土<strong>游戏增长由《三角洲行动》《无畏契约：源能行动》和《王者荣耀》等产品共同带动，《三角洲行动》季度平均DAU同比增长超过50%，创历史新高，《无畏契约：源能行动》平均DAU与流水均创历史新高。</strong>国际游戏收入189亿元，按报告汇率同比下降9%、按固定汇率同比下降4%。同比下降主要受<strong>去年同期比较基数较高以及汇率差异</strong>影响。</span><span class="txt-kr">Tencent의 Q3 게임 매출은 약 665억 위안이다. 이 중 중국 게임 매출은 476억 위안으로 전년 동기 대비 11%, 전분기 대비 0.6% 증가했다. <strong>〈Delta Force〉, 〈발로란트 모바일〉, 〈왕자영요〉 등이 중국 게임 매출 성장을 이끌었다. 〈Delta Force〉의 분기 평균 DAU는 전년 동기 대비 50% 이상 증가해 역대 최고치를 기록했으며 〈발로란트 모바일〉의 평균 DAU와 결제액도 모두 역대 최고치를 경신했다.</strong> 해외 게임 매출은 189억 위안으로 전년 동기 대비 공시 환율 기준 9%, 고정 환율 기준 4% 감소했다. 매출 감소는 주로 <strong>전년 동기의 높은 매출에 따른 기저효과와 환율 차이</strong>에 기인했다.</span></div>
+    </div>
+    <div class="sub-title" style="margin-top:22px;">■ <span class="txt-cn">11月产品与业务动态</span><span class="txt-kr">11월 타이틀 및 사업 동향</span></div>
+    <div class="product-grid">
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-new"><span class="txt-cn">12.17上线</span><span class="txt-kr">12.17 출시</span></span><span class="txt-cn">《异人之下》</span><span class="txt-kr">〈이인지하〉</span>
+          <a href="https://www.taptap.cn/moment/873911443525730556?group_id=860863" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">腾讯魔方研发的3D格斗竞技动作游戏，改编自漫画《一人之下》；12月17日上线，覆盖PC、iOS、安卓和鸿蒙，11月27日官方称全网预约突破5,000万。</span><span class="txt-kr">Tencent MoreFun Studios가 만화 〈일인지하〉를 원작으로 개발한 3D 대전 격투 액션 게임이다. 12월 17일 PC, iOS, Android, HarmonyOS로 출시됐다. 개발팀은 11월 27일 전체 채널 사전 예약이 5,000만 건을 돌파했다고 밝혔다.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-new"><span class="txt-cn">测试招募</span><span class="txt-kr">테스트 모집</span></span><span class="txt-cn">《狩》</span><span class="txt-kr">〈수(狩)〉</span>
+          <a href="https://www.taptap.cn/app/1055200" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">腾讯魔方自研的多人动作竞技游戏；11月25日公布PV和实机演示并开启限量删档测试招募，计划支持安卓、iOS与PC互通，测试日期未公布。</span><span class="txt-kr">Tencent MoreFun Studios가 자체 개발한 멀티플레이 대전 액션 게임이다. 11월 25일 PV와 실제 플레이 영상을 공개하고 인원 제한 및 데이터 초기화 방식의 테스트 참가자 모집을 시작했다. Android, iOS, PC 간 크로스 플레이를 지원할 예정이며 테스트 일정은 미정이다.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-new"><span class="txt-cn">11.24上线</span><span class="txt-kr">11.24 출시</span></span><span class="txt-cn">《饥困荒野》</span><span class="txt-kr">〈기곤황야(饥困荒野)〉</span>
+          <a href="https://www.taptap.cn/moment/874232348827191368?group_id=268439" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">Klei授权的多人沙盒生存冒险手游；11月24日在安卓、iOS和鸿蒙开启计费不删档上线。</span><span class="txt-kr">Klei의 라이선스를 받은 멀티플레이 샌드박스 생존 어드벤처 모바일 게임이다. 11월 24일 Android, iOS, HarmonyOS에서 결제 기능을 지원하고 플레이 데이터를 유지하는 방식으로 서비스를 시작했다.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-esports"><span class="txt-cn">日本iOS榜首</span><span class="txt-kr">일본 iOS 1위</span></span><span class="txt-cn">《怪物猎人：旅人》</span><span class="txt-kr">〈몬스터헌터 아웃랜더즈〉</span>
+          <a href="https://www.taptap.cn/moment/876007293374695302?group_id=162660" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">腾讯天美研发的动作狩猎手游；11月27日再登日本iOS畅销榜首，该名次为日本iOS榜单表现。</span><span class="txt-kr">Tencent TiMi가 개발한 모바일 헌팅 액션 게임이다. 11월 27일 일본 iOS 매출 순위에서 다시 1위를 기록했다.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-collab"><span class="txt-cn">中国发行合作</span><span class="txt-kr">중국 퍼블리싱 협력</span></span><span class="txt-cn">《Project OVERKILL》</span><span class="txt-kr">〈Project OVERKILL〉</span>
+          <a href="https://prtimes.jp/main/html/rd/p/000000556.000014847.html" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">Neople开发的在线动作RPG，腾讯与Nexon已公布中国合作及PC本地化安排，腾讯负责中国发行和PC本地化，目前未公布上线档期。</span><span class="txt-kr">네오플이 개발한 온라인 액션 RPG다. Tencent와 Nexon은 중국 서비스 협력 및 PC 버전 현지화 계획을 발표했다. Tencent가 중국 퍼블리싱과 PC 버전 현지화를 담당하며 출시 일정은 미정이다.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-ai"><span class="txt-cn">AI</span><span class="txt-kr">AI</span></span><span class="txt-cn">AI游戏产品</span><span class="txt-kr">AI 게임 서비스</span>
+          <a href="https://www.ithome.com/1/024/620.htm" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">腾讯面向PC玩家的AI游戏陪伴产品《鹅次元》11月10日开启内测，支持游戏画面识别和实时语音互动，并可通过手机QQ继续陪伴聊天，体现AI能力向游戏场景产品延伸。</span><span class="txt-kr">Tencent는 11월 10일 PC 유저 대상 AI 게임 동반자 서비스 〈어츠위안(鹅次元)〉의 비공개 테스트를 시작했다. 게임 화면 인식과 실시간 음성 대화를 지원하며 모바일 QQ에서도 대화를 이어갈 수 있다. 게임 플레이에 AI 기술을 활용한 서비스가 확대되고 있다.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-ai"><span class="txt-cn">AI</span><span class="txt-kr">AI</span></span><span class="txt-cn">AI战略</span><span class="txt-kr">AI 전략</span>
+          <a href="https://finance.sina.com.cn/roll/2026-11-16/doc-iniywwzf1275608.shtml" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">腾讯文化11月16日发布总办LinkTime内容，提出业务面向AI时代变革、组织加快适应。</span><span class="txt-kr">Tencent는 11월 16일 기업문화 채널을 통해 경영진의 LinkTime 발언을 공개했다. AI 시대에 맞춰 사업을 전환하고 조직의 적응 속도를 높이겠다는 방향을 제시했다.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-invest"><span class="txt-cn">出海投资</span><span class="txt-kr">해외 투자</span></span><span class="txt-cn">出海投资</span><span class="txt-kr">해외 진출 관련 투자</span>
+          <a href="https://www.36kr.com/p/4063779981382537?f=rss" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">腾讯投资北京休闲游戏团队匠心互娱，这是腾讯当年公开披露的第三家北京出海休闲游戏团队投资。</span><span class="txt-kr">Tencent는 베이징의 캐주얼 게임 개발팀 장신후위(匠心互娱)에 투자했다. 올해 Tencent가 공개한 베이징 소재 해외 진출 캐주얼 게임 개발팀 투자 사례로는 세 번째다.</span></div>
+      </div>
+    </div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://www.tencent.net.cn/wp-content/uploads/2026/11/Tencent-Announces-2026-Third-Quarter-Results.pdf" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">腾讯Q3财报</span><span class="txt-kr">Tencent Q3 재무보고서</span></a>　｜　<a href="https://krafton.atlassian.net/wiki/spaces/PUBGIPPUB/pages/1488958350/2026.Q3+CN" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">腾讯Q3财报整理</span><span class="txt-kr">Tencent Q3 재무보고서 정리</span></a>　｜　<a href="https://www.taptap.cn/moment/873911443525730556?group_id=860863" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《异人之下》定档公告</span><span class="txt-kr">〈이인지하〉 출시일 확정 공지</span></a>　｜　<a href="https://www.taptap.cn/app/1055200" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《狩》官方页面</span><span class="txt-kr">〈수(狩)〉 공식 페이지</span></a>　｜　<a href="https://prtimes.jp/main/html/rd/p/000000556.000014847.html" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《Project OVERKILL》合作公告</span><span class="txt-kr">〈Project OVERKILL〉 협력 발표</span></a>　｜　<a href="https://www.taptap.cn/moment/874232348827191368?group_id=268439" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《饥困荒野》上线公告</span><span class="txt-kr">〈기곤황야(饥困荒野)〉 출시 공지</span></a>　｜　<a href="https://www.taptap.cn/moment/876007293374695302?group_id=162660" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《怪物猎人：旅人》日本榜单报道</span><span class="txt-kr">〈몬스터헌터 아웃랜더즈〉 일본 매출 순위 보도</span></a>　｜　<a href="https://eciyuan.qq.com/" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《鹅次元》官网</span><span class="txt-kr">〈어츠위안(鹅次元)〉 공식 홈페이지</span></a>　｜　<a href="https://www.ithome.com/1/024/620.htm" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《鹅次元》内测报道</span><span class="txt-kr">〈어츠위안(鹅次元)〉 비공개 테스트 보도</span></a>　｜　<a href="https://finance.sina.com.cn/roll/2026-11-16/doc-iniywwzf1275608.shtml" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">腾讯28周年AI方向讲话</span><span class="txt-kr">Tencent 28주년 AI 사업 방향 발표</span></a>　｜　<a href="https://www.36kr.com/p/4063779981382537?f=rss" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">腾讯休闲游戏出海投资报道</span><span class="txt-kr">Tencent의 해외 진출 캐주얼 게임 개발사 투자 보도</span></a>
+    </div>
+    </div>
+  </div>
+
+  <!-- NETEASE -->
+  <div id="tab-ne" class="mkt-panel">
+    <div class="mkt-panel-card">
+    <div class="sub-title">■ <span class="txt-cn">NetEase：游戏收入小幅下降，产品调整与新游供给并行</span><span class="txt-kr">NetEase 게임 매출 소폭 감소, 기존 프로젝트 조정 및 신작 준비 병행</span></div>
+    <div class="trend-item">
+      <div class="trend-title"><span class="txt-cn">Q3游戏业务</span><span class="txt-kr">Q3 게임 사업</span></div>
+      <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">网易Q3游戏及相关增值服务净收入229.37亿元，同比下降1.7%、环比下降8.3%。公司称环比下降主要来自部分自研游戏净收入减少；Nexon在Q3业绩说明中称，中国《地下城与勇士：起源》收入和国庆版本表现低于预期，DNF系列整体收入同比下降33%。</span><span class="txt-kr">NetEase의 Q3 게임 및 관련 부가가치 서비스 순매출은 229.37억 위안으로 전년 동기 대비 1.7%, 전분기 대비 8.3% 감소했다. NetEase는 일부 자체 개발 게임의 순매출 감소를 전분기 대비 하락의 주요 원인으로 꼽았다. Nexon은 Q3 실적 발표에서 중국 〈던전앤파이터 모바일〉 매출과 국경절 업데이트 성과가 기대치를 밑돌았으며 DNF 시리즈 전체 매출은 전년 동기 대비 33% 감소했다고 밝혔다.</span></div>
+    </div>
+    <div class="sub-title" style="margin-top:22px;">■ <span class="txt-cn">11月产品与业务动态</span><span class="txt-kr">11월 타이틀 및 사업 동향</span></div>
+    <div class="product-grid">
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-other"><span class="txt-cn">研发调整</span><span class="txt-kr">개발 방향 조정</span></span><span class="txt-cn">《破碎之地》</span><span class="txt-kr">〈파쇄지지(破碎之地)〉</span>
+          <a href="https://www.taptap.cn/moment/872435411413109661" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">中式废土题材多人PVE射击冒险手游；项目组11月19日宣布调整研发方向，并开放历史测试充值全额退款申请。</span><span class="txt-kr">중국풍 포스트 아포칼립스 세계관의 멀티플레이 PvE 슈팅 어드벤처 모바일 게임이다. 개발팀은 11월 19일 개발 방향 조정을 발표하고 이전 테스트 결제액 전액에 대한 환불 신청을 받기 시작했다.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-other"><span class="txt-cn">停运安排</span><span class="txt-kr">서비스 종료</span></span><span class="txt-cn">《哈利波特：魔法觉醒》</span><span class="txt-kr">〈해리 포터: 깨어난 마법〉</span>
+          <a href="https://m.sfccn.com/2026/11-16/xMMDE0MDdfMjMwNzIxMg.html" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">授权世界观下的收集式卡牌角色扮演手游；网易因授权协议到期宣布12月21日停止充值、新用户注册并全平台下架，2027年3月3日停服。</span><span class="txt-kr">원작 세계관의 라이선스를 받은 수집형 카드 RPG 모바일 게임이다. NetEase는 라이선스 계약 만료에 따라 12월 21일 결제와 신규 유저 등록을 중단하고 모든 플랫폼에서 게임을 내린 뒤 2027년 3월 3일 서비스를 종료한다고 발표했다.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-new"><span class="txt-cn">85级版本</span><span class="txt-kr">85레벨 업데이트</span></span><span class="txt-cn">《地下城与勇士：起源》</span><span class="txt-kr">〈던전앤파이터 모바일〉</span>
+          <a href="https://news.17173.com/content/11152026/144041857.shtml" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">横版动作角色扮演手游；11月25日更新85级版本，加入新城镇、深渊、潜能和装备内容，并提供回归追赶玩法。</span><span class="txt-kr">횡스크롤 액션 RPG 모바일 게임이다. 11월 25일 85레벨 업데이트를 통해 신규 마을, 심연, 잠재력, 장비 콘텐츠를 추가하고 복귀 유저의 빠른 성장을 지원하는 콘텐츠를 제공했다.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-new"><span class="txt-cn">DLSS 5</span><span class="txt-kr">DLSS 5</span></span><span class="txt-cn">《燕云十六声》</span><span class="txt-kr">〈연운십육성〉</span>
+          <a href="https://www.taptap.cn/app/239372?os=pc" target="_blank" class="ext-link">↗</a>
+        </div>
+        <div class="product-desc"><span class="txt-cn">开放世界武侠动作角色扮演游戏，支持移动端与PC；全球版本于11月24日接入DLSS 5，属于图形技术更新。</span><span class="txt-kr">모바일과 PC를 지원하는 오픈월드 무협 액션 RPG다. 11월 24일 글로벌 버전의 그래픽 기술 업데이트를 통해 DLSS 5를 적용했다.</span></div>
+      </div>
+      <div class="product-item">
+        <div class="product-name"><span class="ptag b-new"><span class="txt-cn">获版号</span><span class="txt-kr">판호 획득</span></span><span class="txt-cn">《雾海之下》</span><span class="txt-kr">〈무해지하〉</span>
+        </div>
+        <div class="product-desc"><span class="txt-cn">网易的俯视角小队搜打撤手游，融合狩猎魔物、收集食材和料理养成；获11月移动端+客户端版号，计划2027年1月25日开启测试。</span><span class="txt-kr">NetEase가 개발한 탑다운 시점의 스쿼드 기반 모바일 익스트랙션 게임으로, 몬스터 사냥과 식재료 수집, 요리를 통한 성장 요소를 결합했다. 11월 모바일과 PC 판호를 획득했으며 2027년 1월 25일 테스트를 시작할 예정이다.</span></div>
+      </div>
+    </div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://ir.netease.com/news-releases/news-release-details/netease-announces-third-quarter-2026-unaudited-financial-results" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">网易Q3财报</span><span class="txt-kr">NetEase Q3 재무보고서</span></a>　｜　<a href="https://krafton.atlassian.net/wiki/spaces/PUBGIPPUB/pages/1488958350/2026.Q3+CN" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">网易Q3财报整理</span><span class="txt-kr">NetEase Q3 재무보고서 정리</span></a>　｜　<a href="https://pdf.irpocket.com/C3659/xoA3/DnNg/FEEm/XfmV.pdf" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">Nexon Q3业绩公告</span><span class="txt-kr">Nexon Q3 실적 발표</span></a>　｜　<a href="https://news.17173.com/content/11152026/144041857.shtml" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">DNF手游85级版本信息</span><span class="txt-kr">DNF 모바일 85레벨 업데이트 정보</span></a>　｜　<a href="https://www.taptap.cn/app/239372?os=pc" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《燕云十六声》官方页面</span><span class="txt-kr">〈연운십육성〉 공식 페이지</span></a>　｜　<a href="https://www.taptap.cn/moment/872435411413109661" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《破碎之地》项目公告</span><span class="txt-kr">〈파쇄지지〉 개발팀 공지</span></a>　｜　<a href="https://m.sfccn.com/2026/11-16/xMMDE0MDdfMjMwNzIxMg.html" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《哈利波特：魔法觉醒》停运报道</span><span class="txt-kr">〈해리 포터: 깨어난 마법〉 서비스 종료 보도</span></a>
+    </div>
+    </div>
+  </div>
+
+  <!-- OTHERS -->
+  <div id="tab-ot" class="mkt-panel">
+    <div class="mkt-panel-card">
+    <div class="sub-title">■ <span class="txt-cn">米哈游：版本运营、跨端测试与IP保护同步推进</span><span class="txt-kr">miHoYo의 버전 업데이트, 멀티플랫폼 테스트 및 IP 보호 활동</span></div>
+<ul class="bullet-list"><li><span class="txt-cn"><strong>《崩坏：星穹铁道》：</strong>太空幻想题材回合制角色扮演游戏；4.7版本于11月11日上线，加入首位可玩星神“阿哈”，版本更新后国内及多个海外地区iOS榜单排名上升。</span><span class="txt-kr"><strong>〈붕괴: 스타레일〉</strong> 우주 판타지 턴제 RPG다. 11월 11일 4.7 버전 업데이트를 통해 처음으로 플레이 가능한 에이언즈 ‘아하’를 추가했다. 업데이트 이후 중국과 여러 해외 지역에서 iOS 순위가 상승했다.</span></li><li><span class="txt-cn"><strong>《崩坏：因缘精灵》：</strong>「崩坏」IP下的精灵养成冒险策略游戏；11月25日开启限量、删档、计费测试，覆盖PC、安卓、iOS和云游戏。</span><span class="txt-kr"><strong>〈붕괴: 넥서스 아니마〉</strong> 〈붕괴〉 IP 기반의 정령 육성 어드벤처 전략 게임이다. 11월 25일 PC, Android, iOS, 클라우드 게임에서 참가 인원을 제한한 유료 테스트를 시작했다. 테스트 종료 후 데이터는 초기화된다.</span></li><li><span class="txt-cn"><strong>《星布谷地》：</strong>类“动物森友会”小星球生活模拟游戏；12月4日全球公测。</span><span class="txt-kr"><strong>〈쁘띠플래닛〉</strong> 작은 행성을 배경으로 한 〈동물의 숲〉 유형의 생활 시뮬레이션 게임이다. 12월 4일 글로벌 공개 테스트를 시작했다.</span></li><li><span class="txt-cn"><strong>IP保护：</strong>米哈游法务部公布打击盗版游戏周边专项行动阶段性成果，称相关案件累计涉案金额超过4,000万元。</span><span class="txt-kr"><strong>IP 보호</strong> miHoYo 법무팀은 게임 굿즈 불법 복제 특별 단속의 중간 성과를 발표했다. 관련 사건의 누적 규모는 4,000만 위안을 넘어섰다.</span></li></ul>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://news.17173.com/content/11112026/100350009.shtml" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《崩坏：星穹铁道》版本动态</span><span class="txt-kr">〈붕괴: 스타레일〉 업데이트 동향</span></a>　｜　<a href="https://www.taptap.cn/moment/874335102098736640?group_id=952406" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《崩坏：因缘精灵》测试公告</span><span class="txt-kr">〈붕괴: 넥서스 아니마〉 테스트 공지</span></a>　｜　<a href="https://www.taptap.cn/app/776320/topic?type=official" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《星布谷地》官方公告</span><span class="txt-kr">〈쁘띠플래닛〉 공식 공지</span></a>　｜　<a href="https://news.17173.com/content/11172026/115614544.shtml" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">米哈游打击盗版周边动态</span><span class="txt-kr">miHoYo 불법 복제 굿즈 단속 동향</span></a>
+    </div>
+    <div class="sub-title" style="margin-top:22px;">■ <span class="txt-cn">其他上市游戏公司：Q3收入与利润表现分化</span><span class="txt-kr">기타 상장 게임사의 Q3 매출 및 이익 증감 추이</span></div>
+    <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">按第三季度单季财报，世纪华通、巨人网络、恺英网络和完美世界营业收入及归母净利润同比增长；吉比特营业收入与归母净利润分别同比下降10.07%和13.34%。完美世界单季利润受《异环》公测收入释放带动，但其前三季度归母净利润仍同比下降。搜狐Q3在线游戏收入1.14亿美元，同比下降30%；公司将回落主要归因于老游戏自然下滑，以及上年同期《天龙八部》端游更新和《天龙八部·归来》上线形成较高基数。游族网络推出AI项目快速评审及项目利润激励机制。</span><span class="txt-kr">Q3 단일 분기 기준 Century Huatong, Giant Network, Kingnet Network, Perfect World는 매출과 지배주주 귀속 순이익이 모두 전년 동기 대비 증가했다. G-Bits는 매출과 지배주주 귀속 순이익이 각각 10.07%, 13.34% 감소했다. Perfect World는 〈Neverness to Everness〉 공개 테스트 매출이 반영되면서 분기 이익이 증가했으나 1~3분기 누적 지배주주 귀속 순이익은 전년 동기 대비 감소했다. Sohu의 Q3 온라인 게임 매출은 1.14억 달러로 전년 동기 대비 30% 감소했다. Sohu는 기존 게임의 자연스러운 매출 감소와 전년 동기 〈천룡팔부〉 PC 버전 업데이트 및 〈천룡팔부: 귀래〉 출시에 따른 기저효과를 주요 원인으로 꼽았다. Yoozoo는 AI 프로젝트 신속 심사제와 프로젝트 이익 연동 인센티브 제도를 도입했다.</span></div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://static.cninfo.com.cn/finalpage/2026-10-29/1225637104.PDF" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">世纪华通三季报</span><span class="txt-kr">Century Huatong Q3 보고서</span></a>　｜　<a href="https://static.cninfo.com.cn/finalpage/2026-10-30/1225645387.PDF" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">巨人网络三季报</span><span class="txt-kr">Giant Network Q3 보고서</span></a>　｜　<a href="https://static.cninfo.com.cn/finalpage/2026-10-29/1225634330.PDF" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">恺英网络三季报</span><span class="txt-kr">Kingnet Network Q3 보고서</span></a>　｜　<a href="https://static.cninfo.com.cn/finalpage/2026-10-30/1225639052.PDF" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">完美世界三季报</span><span class="txt-kr">Perfect World Q3 보고서</span></a>　｜　<a href="https://static.cninfo.com.cn/finalpage/2026-10-23/1225616527.PDF" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">吉比特三季报</span><span class="txt-kr">G-Bits Q3 보고서</span></a>　｜　<a href="https://www.sec.gov/Archives/edgar/data/1734107/000119312526452512/d157642dex991.htm" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">搜狐Q3在线游戏财报</span><span class="txt-kr">Sohu Q3 온라인 게임 재무보고서</span></a>　｜　<a href="https://news.17173.com/content/11042026/103556554.shtml" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">游族AI项目报道</span><span class="txt-kr">Yoozoo AI 프로젝트 보도</span></a>
+    </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT WATCH -->
+  <div class="section-title">🎮 <span class="txt-cn">产品观察</span><span class="txt-kr">타이틀 리서치</span></div>
+  <div class="content-card">
+    <div class="sub-title">■ <span class="txt-cn">射击竞品重大事件</span><span class="txt-kr">슈팅 경쟁작 주요 동향</span></div>
+    <div class="trend-item">
+      <div class="trend-title"><span class="txt-cn">《三角洲行动》整体DAU继续增长，公开口径为手游与PC合计</span><span class="txt-kr">〈Delta Force〉 모바일·PC 합산 DAU 성장세 지속</span></div>
+      <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">腾讯财报将《三角洲行动》和手游《无畏契约：源能行动》列为国内游戏增长产品；《三角洲行动》项目组10月8日公布国服整体DAU突破5,800万。该值包含手游和PC，官方没有拆分两端数据。</span><span class="txt-kr">Tencent는 재무보고서에서 〈Delta Force〉와 〈발로란트 모바일〉을 중국 게임 매출 성장을 이끈 타이틀로 꼽았다. 〈Delta Force〉 개발팀은 10월 8일 중국 서버 전체 DAU가 5,800만 명을 돌파했다고 발표했다. 모바일과 PC를 합산한 수치로 플랫폼별 수치는 공개하지 않았다.</span></div>
+    </div>
+    <div class="table-wrap">
+      <table class="stats-table">
+        <thead><tr><th><span class="txt-cn">时间</span><span class="txt-kr">시점</span></th><th><span class="txt-cn">官方披露</span><span class="txt-kr">공식 발표 내용</span></th><th><span class="txt-cn">平台与统计口径</span><span class="txt-kr">플랫폼 및 집계 기준</span></th></tr></thead>
+        <tbody>
+          <tr><td><strong><span class="txt-cn">2025年4月</span><span class="txt-kr">2025년 4월</span></strong></td><td><span class="txt-cn">双端DAU峰值突破1,200万</span><span class="txt-kr">양 플랫폼 합산 최고 DAU 1,200만 명 돌파</span></td><td><span class="txt-cn">全球PC＋手游合计，峰值</span><span class="txt-kr">글로벌 PC·모바일 합산 최고치</span></td></tr>
+          <tr><td><strong><span class="txt-cn">2025年7月</span><span class="txt-kr">2025년 7월</span></strong></td><td><span class="txt-cn">平均DAU突破2,000万</span><span class="txt-kr">평균 DAU 2,000만 명 돌파</span></td><td><span class="txt-cn">PC＋手游整体，月平均</span><span class="txt-kr">PC·모바일 합산 월평균</span></td></tr>
+          <tr><td><strong><span class="txt-cn">2025年9月21日</span><span class="txt-kr">2025년 9월 21일</span></strong></td><td><span class="txt-cn">DAU突破3,000万</span><span class="txt-kr">DAU 3,000만 명 돌파</span></td><td><span class="txt-cn">PC＋手游整体；同期PC端超过1,000万</span><span class="txt-kr">PC·모바일 합산, 같은 기간 PC 1,000만 명 돌파</span></td></tr>
+          <tr><td><strong><span class="txt-cn">2026年1月24日</span><span class="txt-kr">2026년 1월 24일</span></strong></td><td><span class="txt-cn">国服DAU突破4,100万</span><span class="txt-kr">중국 서버 DAU 4,100만 명 돌파</span></td><td><span class="txt-cn">手游与PC合计</span><span class="txt-kr">모바일·PC 합산</span></td></tr>
+          <tr><td><strong><span class="txt-cn">2026年3月18日</span><span class="txt-kr">2026년 3월 18일</span></strong></td><td><span class="txt-cn">国服DAU突破5,000万</span><span class="txt-kr">중국 서버 DAU 5,000만 명 돌파</span></td><td><span class="txt-cn">手游与PC合计</span><span class="txt-kr">모바일·PC 합산</span></td></tr>
+          <tr><td><strong><span class="txt-cn">2026年10月8日</span><span class="txt-kr">2026년 10월 8일</span></strong></td><td><span class="txt-cn">国服DAU突破5,800万</span><span class="txt-kr">중국 서버 DAU 5,800만 명 돌파</span></td><td><span class="txt-cn">手游与PC合计</span><span class="txt-kr">모바일·PC 합산</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://static.www.tencent.com/uploads/2025/05/16/2af4e73edd208df236dadd8b9df89fc4.pdf" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">腾讯2025年Q1业绩材料</span><span class="txt-kr">Tencent 2025년 Q1 실적 자료</span></a>　｜　<a href="https://www.taptap.cn/moment/718848903478250627" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">2025年9月项目组公告</span><span class="txt-kr">2025년 9월 개발팀 공지</span></a>　｜　<a href="https://www.taptap.cn/moment/764204757416936027" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">2026年1月项目组公告</span><span class="txt-kr">2026년 1월 개발팀 공지</span></a>　｜　<a href="https://www.taptap.cn/moment/783426894941915302" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">2026年3月项目组公告</span><span class="txt-kr">2026년 3월 개발팀 공지</span></a>　｜　<a href="https://www.taptap.cn/moment/857276261045634893?group_id=531928" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">2026年10月项目组公告</span><span class="txt-kr">2026년 10월 개발팀 공지</span></a>
+    </div>
+    <div class="trend-item">
+      <div class="trend-title"><span class="txt-cn">网易《破碎之地》调整研发方向</span><span class="txt-kr">NetEase 〈파쇄지지〉 개발 방향 조정</span></div>
+      <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">网易《破碎之地》11月19日宣布调整研发方向，并开放历史测试充值全额退款申请。</span><span class="txt-kr">NetEase의 〈파쇄지지〉 개발팀은 11월 19일 개발 방향 조정을 발표하고 이전 테스트 결제액 전액에 대한 환불 신청을 받기 시작했다.</span></div>
+    </div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://www.taptap.cn/moment/872435411413109661" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《破碎之地》项目公告</span><span class="txt-kr">〈파쇄지지〉 개발팀 공지</span></a>　｜　<a href="https://krafton.atlassian.net/wiki/spaces/PUBGIPPUB/pages/1460216465/2026.11.27+weekly+news+report" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">Ying Ying Yu 11月27日周报</span><span class="txt-kr">Ying Ying Yu 11월 27일 주간 보고서</span></a>
+    </div>
+    <div class="trend-item">
+      <div class="trend-title"><span class="txt-cn">搜打撤游戏尝试PvE玩法与长期角色成长</span><span class="txt-kr">익스트랙션 게임의 PvE 및 장기 캐릭터 성장 요소 도입</span></div>
+      <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">《HUNGER》11月公布公开测试和抢先体验档期，将撤离玩法与持续RPG成长结合。<br><br>《逃离塔科夫》负责人称约六成玩家选择PvE。相关信息反映厂商正在探索低对抗和角色成长需求。</span><span class="txt-kr">〈HUNGER〉는 11월 공개 테스트와 얼리 액세스 일정을 발표했다. 탈출 플레이에 캐릭터를 지속적으로 성장시키는 RPG 요소를 결합했다.<br><br>〈이스케이프 프롬 타르코프〉 책임자는 유저의 약 60%가 PvE를 선택한다고 밝혔다. 이 같은 사례는 개발사들이 유저 간 경쟁 부담이 낮은 플레이와 캐릭터 성장에 대한 수요를 살피고 있음을 보여준다.</span></div>
+    </div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://steamcommunity.com/app/1752080" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《HUNGER》开发商Steam公告</span><span class="txt-kr">〈HUNGER〉 개발사 Steam 공지</span></a>　｜　<a href="https://www.3dmgame.com/news/202611/3960409.html" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《逃离塔科夫》开发者数据报道</span><span class="txt-kr">〈이스케이프 프롬 타르코프〉 개발진 공개 데이터 관련 보도</span></a>
+    </div>
+    <div class="sub-title" style="margin-top:22px;">■ <span class="txt-cn">重点新游与跨端产品</span><span class="txt-kr">주요 신작 및 멀티플랫폼 타이틀</span></div>
+    <div class="trend-item">
+      <div class="trend-title"><span class="txt-cn">《蓝色星原：旅谣》多端公测，早期收入披露显示PC贡献较高</span><span class="txt-kr">〈아주르 프로밀리아〉 멀티플랫폼 공개 테스트 초기 PC 매출 비중 두드러져</span></div>
+      <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">蛮啾网络《蓝色星原：旅谣》11月26日在PC、安卓、iOS和鸿蒙同步开启公测。竞核11月27日转引项目内部信称，公测后流水超过1亿元，首日PC收入占比超过65%。该数据为项目方面的早期披露，显示PC在多端首发收入中占比较高。</span><span class="txt-kr">Manjuu의 〈아주르 프로밀리아〉는 11월 26일 PC, Android, iOS, HarmonyOS에서 동시에 공개 테스트를 시작했다. 11월 27일 징허가 인용한 개발팀 내부 서한에 따르면 공개 테스트 이후 결제액이 1억 위안을 돌파했고 첫날 PC 매출 비중은 65%를 넘어섰다. 개발팀이 공개한 초기 실적으로, 멀티플랫폼 동시 출시 초반에 PC가 높은 매출 비중을 차지했다.</span></div>
+    </div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://www.taptap.cn/moment/874014969908169043?group_id=742423" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">公测官方FAQ</span><span class="txt-kr">공개 테스트 공식 FAQ</span></a>　｜　<a href="https://cgames.com/contents/2/13530.html" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">竞核：项目内部信</span><span class="txt-kr">징허 | 개발팀 내부 서한</span></a>
+    </div>
+    <div class="trend-item">
+      <div class="trend-title"><span class="txt-cn">《异人之下》和《崩坏：因缘精灵》进入上线及测试阶段</span><span class="txt-kr">〈이인지하〉 출시 및 〈붕괴: 넥서스 아니마〉 테스트 진행</span></div>
+      <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">腾讯《异人之下》公布12月17日上线安排，覆盖PC与移动端，官方称预约超过5,000万；米哈游《崩坏：因缘精灵》11月25日开启跨端限量计费删档测试。两款产品均覆盖PC和移动端，反映跨端发行仍是新游布局的重要方向。</span><span class="txt-kr">Tencent는 〈이인지하〉의 PC·모바일 출시일을 12월 17일로 발표했으며 사전 예약이 5,000만 건을 돌파했다고 밝혔다. miHoYo의 〈붕괴: 넥서스 아니마〉는 11월 25일 참가 인원을 제한하고 종료 후 데이터를 초기화하는 멀티플랫폼 유료 테스트를 시작했다. 두 게임 모두 PC와 모바일을 지원해 멀티플랫폼 출시가 여전히 주요 신작 전략임을 보여준다.</span></div>
+    </div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://www.taptap.cn/moment/873911443525730556?group_id=860863" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《异人之下》官方定档</span><span class="txt-kr">〈이인지하〉 공식 출시일 발표</span></a>　｜　<a href="https://game.xiaomi.com/viewpoint/1644858607_1795752000513_16" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">预约数据</span><span class="txt-kr">사전 예약 데이터</span></a>　｜　<a href="https://www.taptap.cn/moment/874335102098736640?group_id=952406" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《崩坏：因缘精灵》开测公告</span><span class="txt-kr">〈붕괴: 넥서스 아니마〉 테스트 시작 공지</span></a>
+    </div>
+  </div>
+
+  <!-- TRENDS -->
+  <div class="section-title">📈 <span class="txt-cn">行业热点/趋势</span><span class="txt-kr">업계 이슈/트렌드</span></div>
+  <div class="content-card">
+    <div class="sub-title">■ <span class="txt-cn">游戏IP仍是重要的获客与运营资产</span><span class="txt-kr">신규 유저 확보와 게임 운영에서 여전히 중요한 게임 IP</span></div>
+    <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">11月发布的《2026年中国游戏产业IP发展报告》预计，2026年中国游戏IP市场实际销售收入为2,992.3亿元；1—9月IP产品流水占游戏市场流水的81.4%，高于2025年同期的80.2%。其中，原创IP游戏市场预计同比增长8.4%，引进授权IP游戏市场预计增长11.2%，说明原创培育和外部IP合作都在扩大；报告调查中，89.2%的受访者表示曾因喜欢的游戏联动而对合作IP产生兴趣。游戏IP经营正从单款产品向跨媒介开发、线下文旅体验和衍生品授权延展，AIGC也逐步用于IP创作与运营，以提升内容生产和运营效率。</span><span class="txt-kr">11월 발간된 〈2026년 중국 게임 산업 IP 발전 보고서〉는 2026년 중국 게임 IP 시장의 실제 매출을 2,992.3억 위안으로 전망했다. 1~9월 전체 게임 결제액 중 IP 기반 게임의 비중은 81.4%로 2025년 동기 80.2%보다 높았다. 자체 IP 게임 시장은 전년 대비 8.4%, 외부 라이선스 IP 게임 시장은 11.2% 성장할 전망으로 자체 IP 육성과 외부 IP 협업이 모두 확대되고 있다. 설문 응답자의 89.2%는 좋아하는 게임의 콜라보를 계기로 협업 대상 IP에 관심을 가진 적이 있다고 답했다. 게임 IP 사업은 개별 타이틀에서 다양한 매체를 활용한 콘텐츠 개발, 오프라인 문화·관광 체험, 파생상품 라이선싱으로 확대되고 있다. 콘텐츠 제작과 운영의 효율을 높이기 위해 IP 창작과 운영에도 AIGC가 점차 도입되고 있다.</span></div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://www.sipac.gov.cn/szgyyq/jsdt/202611/b111e37142f84d5194a14ee5d6055f68.shtml" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">苏州工业园区管委会：报告发布</span><span class="txt-kr">쑤저우 산업단지 관리위원회 | 보고서 발간</span></a>　｜　<a href="https://finance.eastmoney.com/a/202611033920591654.html" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">新华财经：报告数据</span><span class="txt-kr">신화파이낸스 | 보고서 데이터</span></a>　｜　<a href="https://www.sohu.com/a/1097319525_120840" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《2026年中国游戏产业IP发展报告》研究数据</span><span class="txt-kr">〈2026년 중국 게임 산업 IP 발전 보고서〉 조사 데이터</span></a>
+    </div>
+    <div class="sub-title" style="margin-top:22px;">■ <span class="txt-cn">国产手游进入更多全球奖项候选</span><span class="txt-kr">글로벌 시상식 후보에 오른 중국 모바일 게임 증가</span></div>
+    <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">《影之刃零》获得TGA五项提名，包括年度游戏；最佳移动游戏5个候选中有4款由中国团队开发。国产团队在全球游戏和手游内容中的曝光增加，也为国产手游拓展海外传播提供了新的展示机会。</span><span class="txt-kr">〈Phantom Blade Zero〉가 올해의 게임을 포함해 TGA 5개 부문 후보에 올랐다. 최고의 모바일 게임 부문 후보 5개 중 4개는 중국 개발팀의 작품이다. 글로벌 게임 및 모바일 게임 시장에서 중국 개발사의 노출이 증가하면서 중국 모바일 게임을 해외에 알릴 기회도 늘었다.</span></div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://www.gamersky.com/news/202611/2248292.shtml" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">《影之刃零》提名报道</span><span class="txt-kr">〈Phantom Blade Zero〉 후보 선정 보도</span></a>　｜　<a href="https://thegameawards.com/categories/best-mobile-game" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">TGA官方移动游戏提名</span><span class="txt-kr">TGA 공식 최고의 모바일 게임 후보 목록</span></a>
+    </div>
+    <div class="sub-title" style="margin-top:22px;">■ <span class="txt-cn">微信小游戏榜单换榜加快，策略与塔防产品增加</span><span class="txt-kr">WeChat 미니게임 순위권 교체 가속화 및 전략·타워 디펜스 게임 증가</span></div>
+    <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">10月榜单回顾显示，微信小游戏畅销榜Top 100换榜率从9月的23%升至10月的28%，策略和塔防产品增加。榜单换榜加快意味着产品竞争和用户注意力变化更快；发行方需要持续测试题材、投放和轻量化运营，不能只依赖一次性上线热度。</span><span class="txt-kr">10월 순위 분석에 따르면 WeChat 미니게임 매출 Top 100의 순위권 교체율은 9월 23%에서 10월 28%로 상승했으며 전략 및 타워 디펜스 게임이 늘었다. 순위권 교체가 빨라지면서 타이틀 간 경쟁 구도와 유저의 관심도 빠르게 바뀌고 있다. 퍼블리셔는 출시 초기의 화제성에만 의존하기 어려워 소재와 광고 집행 방식, 운영 부담을 줄인 서비스 방식을 꾸준히 테스트할 필요가 있다.</span></div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="http://www.gamelook.com.cn/2026/11/605538/" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">GameLook原文</span><span class="txt-kr">GameLook 원문</span></a>
+    </div>
+    <div class="sub-title" style="margin-top:22px;">■ <span class="txt-cn">全球主机市场关注大型IP新品表现</span><span class="txt-kr">글로벌 콘솔 시장의 관심이 집중된 대형 IP 신작</span></div>
+    <div class="product-desc" style="margin-bottom:6px;"><span class="txt-cn">《GTA6》11月登陆PS5和Xbox Series X|S，媒体汇总的Metacritic均分为99分。其首发与评价体现全球主机市场对大型IP新品的关注。</span><span class="txt-kr">〈GTA6〉는 11월 PS5와 Xbox Series X|S로 출시됐으며 언론이 집계한 Metacritic 평균 평점은 99점이었다. 출시 직후의 반응과 평가는 대형 IP 신작에 대한 글로벌 콘솔 시장의 높은 관심을 보여준다.</span></div>
+    <div style="margin-top:8px;font-size:12px;">
+      <span class="txt-cn">Link｜</span><span class="txt-kr">Link｜</span><a href="https://www.3dmgame.com/news/202611/3960548.html" target="_blank" class="ext-link" style="font-size:12px;"><span class="txt-cn">3DM评测汇总</span><span class="txt-kr">3DM 리뷰 종합</span></a>
+    </div>
+  </div>
+
+
+</div><!-- /container -->
+
+<script>
+function setLang(lang){
+  document.body.className=lang==='kr'?'lang-kr':'';
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active',b.textContent.trim()===lang.toUpperCase());
+  });
+}
+function showTab(id){
+  document.querySelectorAll('.mkt-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.mkt-tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
